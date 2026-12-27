@@ -2,7 +2,22 @@
 
 .team-photo {
 	position: relative;
-	background: url("../assets/header_bg.jpg") center 58% / cover;
+	background: url("../assets/header_bg.jpg") center 100% / cover;
+
+	// The two ropes the sign hangs from.
+	&::before {
+		content: "";
+		position: absolute;
+		z-index: 1;
+		top: 0;
+		left: 50%;
+		width: min(52vw, 280px);
+		height: calc(var(--safe-top) + 26px);
+		border: solid var(--pine-deep);
+		border-width: 0 3px;
+		transform: translateX(-50%);
+		pointer-events: none;
+	}
 }
 
 .team-photo-shade {
@@ -31,7 +46,9 @@
 	pointer-events: none;
 	position: absolute;
 	left: 50%;
-	bottom: -20px;
+	z-index: 1;
+	// High up, over the trees, so the people below stay in view.
+	top: calc(var(--safe-top) + 18px);
 	padding: 8px min(6.5vw, 34px) 12px;
 	color: var(--pine-ink);
 	@include wood.plank(var(--pine-light), 4px, 1px, 4, var(--nail)); // a stretch without knots behind the text

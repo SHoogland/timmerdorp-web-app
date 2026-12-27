@@ -1,5 +1,8 @@
-import { useCallback, useRef } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+// Shared by all pages: the second tap of a double tap can land on the next page.
+let lastBack = -Infinity;
 
 /**
  * Goes back to the page you came from, exactly like the phone's own back
@@ -8,18 +11,17 @@ import { useLocation, useNavigate } from 'react-router-dom';
  */
 const useBack = (parent = '/') => {
 	const navigate = useNavigate();
-	const { key } = useLocation();
-	const leftKey = useRef<string | null>(null);
 
 	return useCallback(() => {
 		// A quick double tap must not go back two pages.
-		if (leftKey.current === key) return;
-		leftKey.current = key;
+		const now = performance.now();
+		if (now - lastBack < 300) return;
+		lastBack = now;
 
 		// React Router numbers the pages visited within the app in idx.
 		if (window.history.state?.idx > 0) navigate(-1);
 		else navigate(parent, { replace: true });
-	}, [key, navigate, parent]);
+	}, [navigate, parent]);
 };
 
 export default useBack;
