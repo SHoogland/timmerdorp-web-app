@@ -1,0 +1,9 @@
+// Little height left: a phone on its side, or the keyboard is open.
+@mixin short {
+	@media (max-height: 420px) {
+		@content;
+	}
+	html.keyboard-open & {
+		@content;
+	}
+}

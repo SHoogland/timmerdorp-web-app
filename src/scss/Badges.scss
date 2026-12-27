@@ -12,45 +12,103 @@
 	display: inline-flex;
 	align-items: flex-end;
 	justify-content: center;
-	width: 54px;
-	height: 54px;
-	padding-bottom: 8px;
+	// Sized in em, so the house grows with its number.
+	width: 2.84em;
+	height: 2.84em;
+	padding-bottom: 0.42em;
 	font-family: var(--font-display);
-	font-size: 1.1875rem;
+	font-size: min(1.1875rem, 6.6vw);
 	line-height: 1;
 	background: linear-gradient(to top, rgba(0, 0, 0, 0.2) 0 4px, transparent 4px), var(--hut);
 	color: var(--on-hut);
 	clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%);
 
 	&.is-large {
-		width: 96px;
-		height: 96px;
-		padding-bottom: 16px;
-		font-size: 2.125rem;
+		font-size: min(2.125rem, 9.4vw);
 	}
 }
 
+.band-back {
+	fill: color-mix(in srgb, var(--band) 72%, #000);
+}
+.band-front {
+	fill: var(--band);
+}
+
 .band-badge {
-	display: inline-flex;
-	align-items: center;
-	height: 28px;
-	// Room on the left for the two holes of the clasp.
-	padding: 0 12px 0 30px;
-	border-radius: 5px 14px 14px 5px;
+	--band: var(--n-200);
+	position: relative;
+	flex: 0 0 auto;
+	display: inline-block;
+	width: 4em;
+	height: 2.375em;
 	font-family: var(--font-display);
-	font-size: 1rem;
+	font-size: min(1rem, 5vw);
 	line-height: 1;
 	color: var(--n-900);
-	background:
-		radial-gradient(circle at 10px 50%, var(--c-surface) 0 3px, transparent 3.5px),
-		radial-gradient(circle at 20px 50%, var(--c-surface) 0 3px, transparent 3.5px),
-		var(--n-200);
 
-	&.is-empty {
-		padding-left: 0;
-		background: none;
-		font-family: var(--font-ui);
-		font-size: 0.9375rem;
-		color: var(--c-text-3);
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
 	}
+	.band-badge-nr {
+		position: absolute;
+		inset: 1.06em 0 auto;
+		text-align: center;
+	}
+}
+.band-badge-empty {
+	font-size: 0.9375rem;
+	color: var(--c-text-2);
+}
+
+.band-field {
+	--band: var(--wijk);
+	position: relative;
+	display: block;
+	container-type: inline-size;
+	width: 100%;
+	// Shrinks with the height too, so it never crowds out the button.
+	max-width: min(420px, 100dvh);
+	margin: 0 auto;
+
+	svg {
+		display: block;
+		width: 100%;
+		overflow: visible;
+	}
+	.band-front,
+	.band-back {
+		stroke: transparent;
+		stroke-width: 3;
+		stroke-linejoin: round;
+	}
+	.band-edge {
+		fill: rgba(0, 0, 0, 0.2);
+	}
+	.band-window {
+		fill: #fff;
+		stroke: #fff;
+		stroke-width: 12;
+		stroke-linejoin: round;
+	}
+	&:focus-within {
+		.band-front,
+		.band-back {
+			stroke: var(--wijk-ink);
+		}
+	}
+	input {
+		position: absolute;
+		inset: 39% 16% 16%;
+		max-width: 68%;
+		height: 45%;
+	}
+}
+
+// White bands would vanish into the white window and pale page.
+.theme-white .band-field {
+	--band: var(--n-400);
 }

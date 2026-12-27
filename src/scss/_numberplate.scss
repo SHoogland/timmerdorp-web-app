@@ -22,27 +22,3 @@
 		box-shadow: none;
 	}
 }
-
-// The band: holes on the left, round end on the right, white window inside.
-@mixin band {
-	position: relative;
-	display: block;
-	padding: 12px 22px 12px 74px;
-	border-radius: 12px 52px 52px 12px;
-	background:
-		radial-gradient(circle at 24px 50%, var(--c-bg) 0 8px, transparent 8.6px),
-		radial-gradient(circle at 52px 50%, var(--c-bg) 0 8px, transparent 8.6px),
-		linear-gradient(to top, rgba(0, 0, 0, 0.18) 0 6px, transparent 6px),
-		var(--wijk);
-
-	&:focus-within {
-		outline: 3px solid var(--wijk-ink);
-		outline-offset: 3px;
-	}
-
-	.band-window {
-		display: block;
-		border-radius: 8px 40px 40px 8px;
-		background: #fff;
-	}
-}

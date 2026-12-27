@@ -1,3 +1,5 @@
+@use "responsive";
+
 .search-page {
 	.search-bar {
 		position: sticky;
@@ -6,6 +8,13 @@
 		margin: calc(var(--s-5) * -1) calc(var(--gutter) * -1) var(--s-3);
 		padding: var(--s-4) var(--gutter) var(--s-3);
 		background: var(--c-bg);
+
+		// The app bar scrolls away then, the field you are typing in stays.
+		@include responsive.short {
+			top: 0;
+			padding-top: 6px;
+			padding-bottom: 6px;
+		}
 	}
 
 	.search-field {
@@ -26,8 +35,12 @@
 			appearance: none;
 			min-height: 60px;
 			padding-left: 54px;
-			font-size: 1.1875rem;
+			font-size: min(1.1875rem, 7vw);
 			font-weight: 600;
+
+			@include responsive.short {
+				min-height: 50px;
+			}
 
 			&::-webkit-search-cancel-button,
 			&::-webkit-search-decoration {
@@ -63,7 +76,7 @@
 		}
 		.result-name {
 			font-family: var(--font-display);
-			font-size: 1.25rem;
+			font-size: min(1.25rem, 7.5vw);
 			line-height: 1.15;
 			overflow-wrap: anywhere;
 		}

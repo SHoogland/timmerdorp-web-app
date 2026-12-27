@@ -48,7 +48,7 @@
 	// .auth-title), so it matches that size exactly.
 	h2 {
 		font-family: var(--font-display);
-		font-size: clamp(1.75rem, 8vw, 2.25rem);
+		font-size: min(2.25rem, 8vw);
 		font-weight: 700;
 		line-height: 1.05;
 		letter-spacing: 0.005em;
@@ -110,7 +110,7 @@
 .auth-title {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: clamp(1.75rem, 8vw, 2.25rem);
+	font-size: min(2.25rem, 8vw);
 	font-weight: 700;
 	line-height: 1.05;
 	letter-spacing: 0.005em;
@@ -273,7 +273,7 @@
 // Sized by class, not by input id, so it cannot leak into other forms.
 .name-row {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5em), 1fr));
 	gap: var(--s-3);
 	margin-bottom: var(--s-4);
 

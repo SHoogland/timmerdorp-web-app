@@ -1,18 +1,16 @@
 @use "numberplate";
+@use "responsive";
 
 .attendance-page {
 	display: flex;
 	flex-direction: column;
-	gap: var(--s-6);
+	gap: var(--s-5);
 	min-height: calc(100dvh - var(--appbar-h) - var(--safe-top) - var(--s-5));
 	margin-bottom: calc(-1 * (var(--s-8) + var(--safe-bottom)));
 
-	.attendance-band {
-		@include numberplate.band;
-	}
 	.attendance-input[type="tel"] {
-		@include numberplate.digits(3.75rem);
-		height: 88px;
+		@include numberplate.digits(17cqw);
+		min-height: 0;
 	}
 
 	.attendance-slot:empty {
@@ -43,7 +41,7 @@
 	}
 	.attendance-name {
 		margin: 0 0 var(--s-2);
-		font-size: 1.75rem;
+		font-size: min(1.75rem, 8vw);
 		line-height: 1.08;
 		overflow-wrap: anywhere;
 	}
@@ -78,14 +76,26 @@
 
 	.attendance-actionbar {
 		position: sticky;
-		bottom: 0;
+		bottom: var(--kb);
 		margin: auto calc(-1 * var(--gutter)) 0;
 		padding: var(--s-4) var(--gutter) calc(var(--s-5) + var(--safe-bottom));
 		background: var(--c-bg);
+
+		@include responsive.short {
+			padding-top: var(--s-1);
+			padding-bottom: var(--s-2);
+		}
 	}
 	.attendance-action {
 		min-height: 72px;
-		font-size: 1.5rem;
+		font-size: min(1.5rem, 8vw);
+
+		@include responsive.short {
+			min-height: 54px;
+			padding-top: 4px;
+			padding-bottom: 8px;
+			font-size: min(1.25rem, 8vw);
+		}
 
 		&:disabled {
 			opacity: 1;
@@ -112,12 +122,13 @@
 		}
 		li {
 			display: flex;
+			flex-wrap: wrap;
 			align-items: center;
-			gap: var(--s-3);
+			gap: var(--s-1) var(--s-3);
 			padding: var(--s-2) 0;
 		}
 		.attendance-recent-name {
-			flex: 1;
+			flex: 1 1 5em;
 			min-width: 0;
 			font-weight: 700;
 			line-height: 1.2;

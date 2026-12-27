@@ -20,6 +20,7 @@ import Wristband from './pages/Wristband.tsx';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import './scss/styles.scss';
 import initParse from './utils/initParse.ts';
+import trackKeyboard from './utils/keyboardInset.ts';
 import ForgotPassword from './pages/ForgotPassword.tsx';
 import NewPassword from './pages/NewPassword.tsx';
 import IsNoAdmin from './pages/IsNoAdmin.tsx';
@@ -41,6 +42,7 @@ if (import.meta.env.VITE_SENTRY_ENABLED === 'true') {
 }
 
 initParse();
+trackKeyboard();
 
 const router = createBrowserRouter([
   {

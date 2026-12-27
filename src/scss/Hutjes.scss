@@ -30,7 +30,7 @@
 		margin-bottom: var(--s-3);
 	}
 	.hut-input[type="tel"] {
-		@include numberplate.digits(3.25rem);
+		@include numberplate.digits(min(3.25rem, 13.5vw, 60px));
 		flex: 1;
 		min-width: 0;
 		height: 88px;
@@ -55,12 +55,12 @@
 	}
 	.hut-nav-btn {
 		--btn-edge: none;
-		flex: 0 0 68px;
+		flex: 0 0 min(68px, 20vw);
 		flex-direction: column;
 		gap: 2px;
 		height: 60px;
 		margin-top: 40px;
-		font-size: var(--t-small);
+		font-size: min(var(--t-small), 3.6vw, 17px);
 		padding: 0;
 		background: transparent;
 		color: var(--on-wijk);
@@ -112,6 +112,7 @@
 		min-width: 0;
 		font-weight: 700;
 		line-height: 1.2;
+		overflow-wrap: anywhere;
 	}
 	.kid-remove {
 		--btn-edge: none;
@@ -146,7 +147,7 @@
 
 	.modal-overlay {
 		position: fixed;
-		inset: 0;
+		inset: 0 0 var(--kb);
 		z-index: 300;
 		display: flex;
 		align-items: flex-end;
@@ -158,7 +159,7 @@
 		flex-direction: column;
 		width: 100%;
 		max-width: 560px;
-		height: 88dvh;
+		height: min(88dvh, calc(100dvh - var(--kb) - 8px));
 		background: var(--c-bg);
 		border-radius: var(--r-xl) var(--r-xl) 0 0;
 		box-shadow: var(--e-pop);
@@ -200,14 +201,15 @@
 	}
 	.result-item {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--s-3);
+		gap: var(--s-2) var(--s-3);
 		padding: var(--s-2) var(--s-3);
 		background: var(--c-surface);
 		border-radius: var(--r-md);
 	}
 	.result-info {
-		flex: 1;
+		flex: 1 1 5.5em;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;

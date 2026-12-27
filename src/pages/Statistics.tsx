@@ -323,21 +323,26 @@ function Statistics() {
 					<p className="section-intro">
 						Wie heeft de meeste kinderen aanwezig gemeld?
 					</p>
-					<ol className="leaderboard">
-						{admins.map((admin, index) => (
-							<li key={index} className={`hut-${admin.wijk}${admin.isYou ? ' is-you' : ''}`}>
-								<span className="leader-rank">{index + 1}</span>
-								<span className="leader-main">
-									<span className="leader-name">{admin.naam}{admin.isYou && ' (jij)'}</span>
-									<span className="leader-bar" style={{ width: `${(admin.total / admins[0].total) * 100}%` }} />
-									<span className="leader-days">
-										{DAYS.filter((d) => admin[d]).map((d) => `${d} ${admin[d]}`).join(', ')}
-									</span>
-								</span>
-								<span className="leader-total">{admin.total}</span>
-							</li>
-						))}
-					</ol>
+					<div className="table-wrap">
+						<table className="stats-table leaderboard">
+							<thead>
+								<tr>
+									<th scope="col">Naam</th>
+									{DAYS.map((d) => <th scope="col" key={d}>{d}</th>)}
+									<th scope="col">totaal</th>
+								</tr>
+							</thead>
+							<tbody>
+								{admins.map((admin, index) => (
+									<tr key={index} className={`hut-${admin.wijk || 'onbekend'}${admin.isYou ? ' is-own' : ''}`}>
+										<th scope="row"><span>{admin.naam}{admin.isYou && ' (jij)'}</span></th>
+										{DAYS.map((d) => <td key={d}>{admin[d] || 0}</td>)}
+										<td>{admin.total}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
 				</section>
 
 				<button type="button" title="Verversen" aria-label="Verversen" className="fab sticky bottom-right" onClick={refreshData}>

@@ -3,7 +3,7 @@ import Layout from '../layouts/layout';
 import { useNavigate } from 'react-router-dom';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
-import { BandBadge, HutBadge } from '../components/Badges';
+import { BandBadge, HutBadge, BandField } from '../components/Badges';
 import { useIsMounted } from '../utils/useIsMounted';
 
 interface Ticket {
@@ -228,7 +228,7 @@ function Wristband() {
 					</div>
 				)}
 				<div className="wristband-entry">
-					<span className="wristband-band"><span className="band-window"><input
+					<BandField><input
 						type="number"
 						maxLength={3}
 						title="Polsbandnummer"
@@ -239,7 +239,7 @@ function Wristband() {
 						placeholder="000"
 						className="wristband-number"
 						aria-label="Polsbandnummer"
-					/></span></span>
+					/></BandField>
 					<button
 						onClick={() => saveWristband()}
 						className="big"

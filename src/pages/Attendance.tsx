@@ -4,7 +4,7 @@ import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import { useNavigate } from 'react-router-dom';
 import LoadingIcon from '../components/LoadingIcon';
-import { HutBadge } from '../components/Badges';
+import { HutBadge, BandField } from '../components/Badges';
 import hutWijk from '../utils/hutWijk';
 
 interface Ticket {
@@ -179,7 +179,7 @@ function Attendance() {
 
 				<div className="attendance-entry">
 					<label htmlFor="searchInput">Polsbandnummer</label>
-					<span className="attendance-band"><span className="band-window"><input
+					<BandField><input
 						type="tel"
 						inputMode="numeric"
 						maxLength={3}
@@ -194,7 +194,7 @@ function Attendance() {
 						// Not when arriving from a ticket: the keyboard would cover the result.
 						autoFocus={!window.location.search.includes('bandje')}
 					/>
-					</span></span>
+					</BandField>
 				</div>
 
 				<div className="attendance-slot">

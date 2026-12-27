@@ -253,7 +253,7 @@ function Home() {
 			<TeamPhoto sign={`Timmerdorp ${currentYear}`} />
 
 			<main className="home-main">
-				<div className="home-info">
+				<div className="home-board home-info">
 					<button
 						type="button"
 						onClick={() => window.open('https://buienradar.nl/weer/heiloo/nl/2754516', '_blank')}
@@ -264,9 +264,9 @@ function Home() {
 						</span>
 						{weather?.msg || 'Weer laden…'}
 					</button>
-					<button type="button" onClick={() => navigate('statistieken')}>
+					<button type="button" onClick={() => navigate('statistieken')} aria-label={`${childrenCount} kinderen vandaag aanwezig, bekijk statistieken`}>
 						<span className="home-info-lead">{childrenCount}</span>
-						{childrenCount === 1 ? 'kind' : 'kinderen'} vandaag
+						aanwezig
 					</button>
 				</div>
 

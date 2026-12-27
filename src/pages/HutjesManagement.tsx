@@ -337,7 +337,7 @@ function HutjesManagement() {
 				{/* Add Child Modal */}
 				{showAddChildModal && (
 					<div className="modal-overlay" onClick={closeModal}>
-						<div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
+						<div className="modal-sheet" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
 							<div className="modal-header">
 								<h2>Toevoegen aan hutje {hutNummer}</h2>
 								<button

@@ -12,7 +12,7 @@
 	margin: 0;
 	padding: 7px 34px 12px;
 	white-space: nowrap;
-	font-size: clamp(1.625rem, 7.8vw, 2.125rem);
+	font-size: min(2.125rem, 7.8vw, 44px);
 	line-height: 1.1;
 	// The coloured login pages paint every h1 white.
 	color: var(--pine-ink) !important;

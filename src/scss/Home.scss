@@ -1,53 +1,91 @@
 @use "wood";
+@use "responsive";
 
-// The team photo, then today at a glance, then the menu as a stack of
-// painted planks within thumb reach.
+// Two things only: the photo, and a wooden wall under it. Everything you can
+// tap is a board in that wall, down to the tab bar, which is its lowest board.
+// All boards share one nail line, one icon column and one text column.
 
 .home {
+	--board-0: var(--wijk);
+	--board-1: color-mix(in srgb, var(--wijk) 94%, var(--wijk-ink));
+	--board-2: color-mix(in srgb, var(--wijk) 87%, var(--wijk-ink));
+	--board-3: color-mix(in srgb, var(--wijk) 80%, var(--wijk-ink));
+	--board-4: color-mix(in srgb, var(--wijk) 72%, var(--wijk-ink));
+	// Lines the text up in the middle on a tablet, while boards stay full width.
+	--inset: max(0px, (100% - 560px) / 2);
+
 	display: flex;
 	flex-direction: column;
-	height: 100dvh;
-	min-height: 540px;
-	overflow: hidden;
-	background: var(--c-bg);
+	min-height: 100dvh;
+	background: var(--wijk-ink);
 
-	// Takes whatever height the menu leaves over.
+	&.theme-white {
+		--board-1: #f3f5f8;
+		--board-2: #e9edf2;
+		--board-3: #dfe5ec;
+		--board-4: #d5dce5;
+	}
+	&.theme-yellow {
+		--board-3: color-mix(in srgb, var(--wijk) 84%, var(--wijk-ink));
+		--board-4: color-mix(in srgb, var(--wijk) 78%, var(--wijk-ink));
+	}
+
+	// Takes whatever height the wall leaves over.
 	.team-photo {
-		flex: 1;
-		min-height: 0;
+		flex: 1 0 auto;
+		min-height: clamp(84px, 24dvh, 220px);
+	}
+	.team-sign {
+		bottom: -14px;
+		z-index: 1;
 	}
 }
 
 .home-main {
 	flex: 0 0 auto;
-	width: 100%;
-	max-width: 560px;
-	margin: 0 auto;
-	padding: 26px var(--s-4) var(--s-4);
+}
+
+.home-board,
+.home-plank {
+	color: var(--on-wijk);
+	background-color: var(--board);
+	background-image:
+		linear-gradient(to top, rgba(0, 0, 0, 0.26) 0 4px, transparent 4px),
+		linear-gradient(rgba(255, 255, 255, 0.2) 0 2px, transparent 2px),
+		var(--nail), var(--nail), var(--grain);
+	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+	background-size: 100% 100%, 100% 100%, 12px 12px, 12px 12px, 640px 168px;
+	background-position: 0 0, 0 0, 8px 50%, calc(100% - 8px) 50%, var(--slice, 0 0);
 }
 
 .home-info {
+	--board: var(--board-0);
+	--slice: -60px -92px;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: space-between;
-	margin-bottom: var(--s-2);
+	// Clears the sign that hangs over the top edge.
+	padding: 22px calc(var(--inset) + 28px) 6px;
 
 	button {
 		--btn-edge: none;
-		gap: var(--s-2);
-		min-height: 48px;
-		padding: 0 var(--s-2);
+		gap: 7px;
+		padding: 0;
 		background: transparent;
-		color: var(--c-text);
+		color: inherit;
 		font-size: 0.9375rem;
-		font-weight: 600;
-		white-space: nowrap;
+		font-weight: 650;
+
+		&:focus-visible {
+			outline-color: currentColor;
+		}
 	}
 	.home-info-lead {
 		display: flex;
 		align-items: center;
 		gap: var(--s-1);
 		font-family: var(--font-display);
-		font-size: 1.5rem;
+		font-size: 1.375rem;
 		line-height: 1;
 	}
 	.material-icons {
@@ -55,67 +93,66 @@
 		font-size: 24px;
 	}
 
-	@media (max-width: 385px) {
-		button {
-			gap: var(--s-1);
-			padding: 0;
-			font-size: 0.875rem;
-		}
-	}
+	@media (max-width: 359px) {
+		column-gap: var(--s-3);
+		padding-left: 24px;
+		padding-right: 24px;
 
-	@media (max-width: 335px) {
 		button {
-			font-size: 0.75rem;
+			gap: 5px;
+			font-size: 0.8125rem;
+		}
+		.home-info-lead {
+			font-size: 1.125rem;
+		}
+		.material-icons {
+			font-size: 20px;
 		}
 	}
 }
 
 .home-planks {
-	display: flex;
-	flex-direction: column;
-	gap: 5px;
-	// Room for the boards that stick out.
-	padding: 0 6px;
-	// On the group: a shadow on a clipped board would be cut off.
-	filter: drop-shadow(0 3px 2px color-mix(in srgb, var(--wijk-ink) 28%, transparent));
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+
+	// On its side a phone has width to spare and no height.
+	@media (max-height: 480px) and (min-width: 520px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		--inset: 0px;
+	}
 }
 
 .home-plank {
 	--btn-edge: none;
+	--board: var(--board-1);
+	--slice: 0 0;
 	justify-content: flex-start;
 	gap: var(--s-4);
-	// Sawn by hand, so no two boards are quite the same length.
-	width: calc(100% + 14px);
-	margin-left: -7px;
-	height: clamp(60px, 9.6dvh, 82px);
-	padding: 0 var(--s-6) 4px 30px;
+	width: 100%;
+	min-height: clamp(58px, 9.6dvh, 84px);
+	padding: 8px calc(var(--inset) + 28px) 12px;
 	border-radius: 0;
-	color: var(--on-wijk);
 	text-align: left;
 	font-family: var(--font-display);
-	font-size: 1.375rem;
-	transform-origin: 14px 50%;
-	@include wood.plank(var(--wijk), 2px, 3px);
+	font-size: min(1.375rem, 6.8vw, 34px);
 
 	&:nth-child(2) {
-		width: calc(100% + 8px);
-		margin-left: -3px;
-		@include wood.plank(color-mix(in srgb, var(--wijk) 90%, var(--wijk-ink)), 0px, 1px, 1);
+		--board: var(--board-2);
+		--slice: -173px -61px;
 	}
 	&:nth-child(3) {
-		width: calc(100% + 17px);
-		margin-left: -9px;
-		@include wood.plank(color-mix(in srgb, var(--wijk) 95%, #fff), 1px, 4px, 4);
+		--board: var(--board-3);
+		--slice: -420px -140px;
 	}
 	&:nth-child(4) {
-		width: calc(100% + 11px);
-		margin-left: -6px;
-		@include wood.plank(color-mix(in srgb, var(--wijk) 93%, var(--wijk-ink)), 3px, 0px, 3);
+		--board: var(--board-4);
+		--slice: -519px -183px;
 	}
 
-	// The right-hand nail lets go and the board drops on the left one.
+	// Pushed in.
 	&:active {
-		transform: rotate(1.6deg);
+		transform: none;
+		background-color: color-mix(in srgb, var(--board) 85%, #000);
 	}
 	&:focus-visible {
 		outline: 3px solid currentColor;
@@ -128,25 +165,27 @@
 		font-size: 28px;
 	}
 	.home-plank-label {
-		flex: 1;
+		flex: 1 1 auto;
 		min-width: 0;
 	}
 	.home-plank-note {
 		font-family: var(--font-ui);
-		font-size: var(--t-small);
+		font-size: min(var(--t-small), 4.4vw);
 		font-weight: 650;
+		text-align: right;
 
-		@media (max-width: 359px) {
+		@media (max-width: 299px) {
 			display: none;
 		}
 	}
 }
 
-// White boards need the page behind them to be darker than they are.
-.home.theme-white {
-	background: #d3dbe5;
+.home .bottom-bar {
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
 
-	.home-plank:nth-child(2n) {
-		background-color: #f3f5f8;
+	@include responsive.short {
+		position: static;
 	}
 }

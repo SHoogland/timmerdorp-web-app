@@ -136,6 +136,16 @@
 
 	// Minimum comfortable tap target.
 	--tap: 44px;
+
+	// Height covered by the iOS keyboard, set by utils/keyboardInset.ts.
+	--kb: 0px;
+
+	@media (max-height: 420px) {
+		--appbar-h: 52px;
+	}
+	@media (max-width: 340px) {
+		--gutter: 14px;
+	}
 }
 
 // ---- Wijk themes ---------------------------------------------
@@ -226,5 +236,5 @@
 .hut-blue { --hut: var(--blue); --hut-soft: var(--blue-soft); --hut-ink: var(--blue-ink); --on-hut: #fff; }
 .hut-green { --hut: var(--green); --hut-soft: var(--green-soft); --hut-ink: var(--green-ink); --on-hut: #fff; }
 .hut-onbekend { --hut: var(--n-200); --hut-soft: var(--n-50); --hut-ink: var(--n-700); --on-hut: var(--n-700); }
-.hut-white { --hut: #fff; }
-.hut-fuchsia { --hut: var(--fuchsia); }
+.hut-white { --hut: #fff; --on-hut: var(--n-900); }
+.hut-fuchsia { --hut: var(--fuchsia); --on-hut: #fff; }

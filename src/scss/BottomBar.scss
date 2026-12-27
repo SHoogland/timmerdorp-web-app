@@ -1,11 +1,11 @@
-// The ground the hut stands on.
+// The lowest board of the wall on Home.
 .bottom-bar {
 	display: flex;
 	align-items: stretch;
 	width: 100%;
 	height: var(--tabbar-total);
 	padding: 0 var(--s-1) var(--safe-bottom);
-	background: var(--wijk-ink);
+	background: linear-gradient(rgba(255, 255, 255, 0.16) 0 2px, transparent 2px), var(--grain) -260px -40px, var(--wijk-ink);
 }
 
 .bottom-bar-btn {
@@ -33,19 +33,16 @@
 		border-radius: 10px;
 		background: var(--pine-light);
 		color: var(--pine-ink);
-		font-size: 0.8125rem;
+		font-size: 13px;
 		font-weight: 750;
 		line-height: 19px;
 	}
 
 	.bottom-bar-label {
-		font-size: 0.8125rem;
+		// Four labels share the width, so they cannot grow without limit.
+		font-size: min(0.8125rem, 3.5vw, 18px);
 		font-weight: 600;
 		line-height: 1;
-
-		@media (max-width: 359px) {
-			font-size: 0.6875rem;
-		}
 	}
 
 	&:focus-visible {
