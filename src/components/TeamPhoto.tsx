@@ -1,27 +1,26 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 
 interface TeamPhotoProps {
 	sign: string;
-	/** Shown on the photo, which is darkened for it. A tap on the photo clears both away. */
-	children?: ReactNode;
+	/** Darkens the photo until it is tapped, so the menu stands out. */
+	dimmed?: boolean;
 }
 
 /** The team photo, edge to edge, with a wooden sign nailed over its lower edge. */
-const TeamPhoto = ({ sign, children }: TeamPhotoProps) => {
+const TeamPhoto = ({ sign, dimmed }: TeamPhotoProps) => {
 	const [lit, setLit] = useState(false);
 
 	return (
 		<header className={`team-photo${lit ? ' is-lit' : ''}`}>
-			{children && (
+			{dimmed && (
 				<button
 					type="button"
 					className="team-photo-shade"
-					aria-label="Hele teamfoto tonen"
+					aria-label="Teamfoto lichter maken"
 					aria-pressed={lit}
 					onClick={() => setLit(!lit)}
 				/>
 			)}
-			{children}
 			<h1 className="team-sign">{sign}</h1>
 		</header>
 	);

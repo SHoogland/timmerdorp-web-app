@@ -1,7 +1,7 @@
 @use "wood";
 @use "responsive";
 
-// Two things only: the photo, and a wooden wall under it. Everything you can
+// The photo, a light strip with today at a glance, and a wooden wall. Everything you can
 // tap is a board in that wall, down to the tab bar, which is its lowest board.
 // All boards share one nail line, one icon column and one text column.
 
@@ -34,7 +34,7 @@
 		min-height: clamp(84px, 24dvh, 220px);
 	}
 	.team-sign {
-		bottom: -9px;
+		bottom: -14px;
 		z-index: 1;
 	}
 }
@@ -55,52 +55,68 @@
 	background-position: 0 0, 0 0, 8px calc(50% - 2px), calc(100% - 8px) calc(50% - 2px), var(--slice, 0 0);
 }
 
-// Today at a glance, in the two top corners of the photo.
+// Today at a glance: a light strip between the sign and the wall.
 .home-info {
-	position: absolute;
-	inset: 0 0 auto;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: space-between;
-	padding: 10px 14px;
-	// Taps between the two go to the photo.
-	pointer-events: none;
-	transition: opacity var(--d-3) var(--ease), visibility var(--d-3);
+	column-gap: var(--s-3);
+	// Clears the sign that hangs over the top edge.
+	padding: 22px calc(var(--inset) + 28px) 8px;
+	background: var(--c-bg);
 
-	.is-lit & {
-		opacity: 0;
-		visibility: hidden;
+	.theme-white & {
+		// White boards need something darker above them.
+		background: #d3dbe5;
 	}
 
 	button {
 		--btn-edge: none;
-		pointer-events: auto;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 3px;
-		padding: 4px 6px;
+		gap: 7px;
+		padding: 0;
 		background: transparent;
-		color: #fff;
+		color: var(--c-text);
 		font-size: min(0.9375rem, 5vw);
 		font-weight: 650;
-
-		&:last-child {
-			align-items: flex-end;
-		}
-		&:focus-visible {
-			outline-color: #fff;
-		}
 	}
 	.home-info-lead {
+		position: relative;
+		top: var(--display-drop);
 		display: flex;
 		align-items: center;
-		gap: 5px;
+		gap: var(--s-1);
 		font-family: var(--font-display);
-		font-size: min(1.875rem, 10vw);
+		font-size: min(1.5rem, 8vw);
 		line-height: 1;
 	}
 	.material-icons {
 		display: flex;
-		font-size: 0.87em;
+		margin-top: calc(-2 * var(--display-drop));
+		font-size: 1em;
+	}
+
+	@media (max-width: 385px) {
+		padding-left: 24px;
+		padding-right: 24px;
+
+		button {
+			gap: 5px;
+			font-size: min(0.875rem, 4.4vw);
+		}
+		.home-info-lead {
+			font-size: min(1.375rem, 7vw);
+		}
+	}
+	@media (max-width: 359px) {
+		button {
+			font-size: min(0.8125rem, 4.2vw);
+		}
+		.home-info-lead {
+			font-size: min(1.1875rem, 6.4vw);
+		}
+		.home-info-extra {
+			display: none;
+		}
 	}
 }
 
