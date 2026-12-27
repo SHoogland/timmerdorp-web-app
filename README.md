@@ -3,6 +3,7 @@ Web version of the Timmerdorp app
 
 - `npm i`
 - `npm run dev`
+- `npm run demo` runs the app on invented data: no login, and nothing reaches the server
 
 
 ## when codespace in vscode (localhost works)

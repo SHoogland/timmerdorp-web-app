@@ -17,6 +17,7 @@ import Statistics from './pages/Statistics.tsx';
 import Birthdays from './pages/Birthdays.tsx';
 import Settings from './pages/Settings.tsx';
 import Wristband from './pages/Wristband.tsx';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import './scss/styles.scss';
 import initParse from './utils/initParse.ts';
 import ForgotPassword from './pages/ForgotPassword.tsx';

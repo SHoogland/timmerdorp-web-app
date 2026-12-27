@@ -5,7 +5,8 @@ import apiCall from '../utils/apiCall.ts';
 import '../scss/Search.scss';
 import LoadingIcon from '../components/LoadingIcon.tsx';
 import Icon from '../components/Icon.tsx';
-import { FaChevronRight } from 'react-icons/fa';
+import { HutBadge, BandBadge } from '../components/Badges.tsx';
+import hutWijk from '../utils/hutWijk.ts';
 
 interface Ticket {
 	[key: string]: any;
@@ -20,19 +21,6 @@ function SearchPage() {
 	const [errorTitle, setErrorTitle] = useState('');
 	const [errorHelpText, setErrorHelpText] = useState('');
 		const [searchParams, setSearchParams] = useSearchParams();
-
-	// Function to get wijk color based on hut number
-	const getWijkColor = (hutNr: string): string => {
-		if (!hutNr) return 'onbekend';
-		const firstDigit = hutNr[0];
-		switch (firstDigit) {
-			case '0': return 'yellow';
-			case '1': return 'red';
-			case '2': return 'blue';
-			case '3': return 'green';
-			default: return 'onbekend';
-		}
-	};
 
 	const navigate = useNavigate();
 
@@ -148,43 +136,22 @@ function SearchPage() {
 
 					{searchResults.length > 0 && (
 						<div id="results" className="section">
-							<h2 className="section-title">Zoekresultaten ({searchResults.length})</h2>
+							<h2 className="section-title">{searchResults.length} {searchResults.length === 1 ? 'kind' : 'kinderen'} gevonden</h2>
 							<div className="result-list">
 								{searchResults.map((child) => (
 									<button
 										type="button"
 										key={child.id}
 										onClick={() => navigate('/bekijk-ticket?ticket-id=' + child.id + '&q=' + searchTerm)}
-										className={`result-card wijk-${getWijkColor(child.hutNr)}`}
+										className={`result-card hut-${hutWijk(child.hutNr)}`}
 									>
+										<HutBadge nr={child.hutNr} />
 										<span className="result-main">
 											<span className="result-name">
 												{child.firstName} {child.lastName}
 											</span>
-											<span className="result-meta">
-												{/* A chip with no number is noise; say so once instead of rendering
-												    two empty labels. */}
-												{!child.wristband && !child.hutNr ? (
-													<span className="chip chip-empty">Nog geen bandje of hutje</span>
-												) : (
-													<>
-														{child.wristband && (
-															<span className="chip">
-																<span className="chip-label">Bandje</span>
-																<span className="chip-value nums">{child.wristband}</span>
-															</span>
-														)}
-														{child.hutNr && (
-															<span className="chip">
-																<span className="chip-label">Hutje</span>
-																<span className="chip-value nums">{child.hutNr}</span>
-															</span>
-														)}
-													</>
-												)}
-											</span>
+											<BandBadge nr={child.wristband} />
 										</span>
-										<FaChevronRight className="result-icon" />
 									</button>
 								))}
 							</div>
@@ -193,13 +160,13 @@ function SearchPage() {
 
 					{searchResults.length === 0 && !loading && !errorTitle && !hasSearched && (
 						<div className="empty-state">
-							<p>Zoek kinderen op naam, polsband of hutje.</p>
+							<p>Typ minstens drie letters van een naam, of een polsband- of hutnummer.</p>
 						</div>
 					)}
 
 					{searchResults.length === 0 && hasSearched && !errorTitle && (
 						<div className="empty-state">
-							<p>Geen zoekresultaten! Je kunt zoeken op polsbandje-nummer, hutnummer of op voor- of achternaam.</p>
+							<p>Niemand gevonden voor "{searchTerm}". Controleer de spelling, of zoek op polsband- of hutnummer.</p>
 						</div>
 					)}
 

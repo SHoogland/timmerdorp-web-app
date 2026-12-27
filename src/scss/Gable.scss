@@ -1,0 +1,49 @@
+.gable {
+	position: relative;
+	height: 100%;
+	// Cuts the bottom only: the beams stick out at the sides on purpose.
+	clip-path: inset(-60px -60px 0 -60px);
+}
+
+.gable svg,
+.roof {
+	display: block;
+	width: 100%;
+	overflow: visible;
+
+	.beam,
+	.beam-edge {
+		fill: none;
+		stroke-width: 17;
+	}
+	.beam {
+		stroke: var(--pine);
+	}
+	.beam-edge {
+		stroke: var(--pine-deep);
+	}
+	.roof-wall {
+		fill: var(--wijk);
+	}
+}
+
+.gable .gable-sign {
+	position: absolute;
+	left: 50%;
+	bottom: 12px;
+	margin: 0;
+	padding: 7px 34px 12px;
+	white-space: nowrap;
+	font-size: clamp(1.625rem, 7.8vw, 2.125rem);
+	line-height: 1.1;
+	// The coloured login pages paint every h1 white.
+	color: var(--pine-ink) !important;
+	background:
+		var(--nail) 10px 50% / 12px 12px no-repeat,
+		var(--nail) calc(100% - 10px) 50% / 12px 12px no-repeat,
+		linear-gradient(to top, var(--pine-deep) 0 5px, transparent 5px),
+		var(--grain),
+		var(--pine-light);
+	clip-path: polygon(4px 0, 100% 2px, calc(100% - 3px) 100%, 0 calc(100% - 2px));
+	transform: translateX(-50%) rotate(-1.6deg);
+}

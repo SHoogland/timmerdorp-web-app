@@ -1,244 +1,148 @@
-@use "vars";
+@use "wood";
+@use "numberplate";
 
-// =============================================================
-//  Hutjes beheren
-//  Replaces the page's inline `styles` object.
-//  Everything is scoped under .hutjes-page so these fairly generic
-//  names (.modal-overlay, .result-item, …) cannot leak into, or be
-//  overwritten by, another page partial.
-// =============================================================
-
+// The page is the hut you looked up: number on the front, children inside.
 .hutjes-page {
-	padding-bottom: var(--s-10);
+	max-width: 480px;
+	margin: 0 auto;
 
-	.hut-search {
-		margin-bottom: var(--s-6);
-
-		label {
-			margin-bottom: var(--s-2);
-		}
-
-		// Wraps input + loading hammer so the hammer can sit inside the
-		// field instead of shoving the results down while it spins.
-		.hut-input-wrap {
-			position: relative;
-		}
-
-		.hut-input {
-			width: 100%;
-			height: 76px;
-			text-align: center;
-			font-size: 2rem;
-			font-weight: 750;
-			letter-spacing: 0.18em;
-			// A hut number is three digits — tabular figures stop the field
-			// jittering as the volunteer types.
-			font-variant-numeric: tabular-nums;
-			text-indent: 0.18em;
-		}
-
-		.loading-icon {
-			position: absolute;
-			top: 0;
-			right: var(--s-2);
-			bottom: 0;
-			width: auto;
-			padding: 0;
-			pointer-events: none;
-
-			img {
-				width: 52px;
-				height: 42px;
-			}
-		}
-
-		// Steps the numeric hut code by 1, so a volunteer can walk down a
-		// row of huts without retyping the number each time.
-		.hut-nav {
-			display: flex;
-			gap: var(--s-2);
-			margin-top: var(--s-2);
-		}
-
-		.hut-nav-btn {
-			flex: 1;
-			min-height: var(--tap);
-			font-size: var(--t-small);
-		}
+	.hut-house {
+		margin: 0 calc(var(--s-2) * -1) var(--s-8);
 	}
 
-	// ---- Error callout ------------------------------------------
-
-	.hut-error {
-		margin-bottom: var(--s-6);
-		padding: var(--s-4);
-		background: var(--red-soft);
-		border-left: 4px solid var(--red);
-		border-radius: var(--r-md);
-
-		h4 {
-			margin: 0 0 var(--s-1);
-			font-size: var(--t-h3);
-			color: var(--red-ink);
-		}
-
-		p {
-			margin: 0;
-			font-size: var(--t-small);
-			color: var(--red-ink);
-		}
-	}
-
-	// ---- Hut summary --------------------------------------------
-
-	.hut-summary {
-		display: flex;
-		align-items: center;
-		gap: var(--s-3);
-		margin-bottom: var(--s-4);
-
-		.hut-badge {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			flex: 0 0 auto;
-			min-width: 60px;
-			height: 60px;
-			padding: 0 var(--s-3);
-			border-radius: var(--r-md);
-			background: var(--wijk);
-			color: var(--on-wijk);
-			font-size: 1.375rem;
-			font-weight: 750;
-			font-variant-numeric: tabular-nums;
-		}
-
-		.hut-summary-text {
-			min-width: 0;
-
-			h2 {
-				margin: 0;
-				font-size: var(--t-h2);
-			}
-
-			p {
-				margin: 0;
-				font-size: var(--t-small);
-				color: var(--c-text-3);
-			}
-		}
-	}
-
-	// ---- Children in the hut ------------------------------------
-
-	.kid-list {
+	.hut-wall {
 		display: flex;
 		flex-direction: column;
 		gap: var(--s-2);
-		margin-bottom: var(--s-4);
+		margin: -2px 6.4% 0;
+		padding: 0 var(--s-3) var(--s-5);
+		color: var(--on-wijk);
+		background-color: var(--wijk);
+		background-image: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0 7px, transparent 7px), var(--grain);
+	}
+
+	.hut-door {
+		display: flex;
+		align-items: center;
+		gap: var(--s-2);
+		// Tucks the number plate up into the gable, where a real one hangs.
+		margin-top: -44px;
+		margin-bottom: var(--s-3);
+	}
+	.hut-input[type="tel"] {
+		@include numberplate.digits(3.25rem);
+		flex: 1;
+		min-width: 0;
+		height: 88px;
+		padding-bottom: 5px;
+		color: var(--pine-ink);
+		border-radius: 0;
+		background:
+			var(--nail) 8px 50% / 12px 12px no-repeat,
+			var(--nail) calc(100% - 8px) 50% / 12px 12px no-repeat,
+			linear-gradient(to top, var(--pine-deep) 0 6px, transparent 6px),
+			var(--grain),
+			var(--pine-light);
+		clip-path: polygon(3px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 2px));
+
+		&::placeholder {
+			color: color-mix(in srgb, var(--pine-ink) 40%, var(--pine-light));
+		}
+		&:focus {
+			outline: 3px solid var(--pine-ink);
+			outline-offset: -7px;
+		}
+	}
+	.hut-nav-btn {
+		--btn-edge: none;
+		flex: 0 0 68px;
+		flex-direction: column;
+		gap: 2px;
+		height: 60px;
+		margin-top: 40px;
+		font-size: var(--t-small);
+		padding: 0;
+		background: transparent;
+		color: var(--on-wijk);
+
+		svg {
+			width: 20px;
+			height: 20px;
+		}
+		&:disabled {
+			opacity: 0.35;
+		}
+	}
+
+	.hut-hint {
+		margin: 0;
+		padding: var(--s-4) var(--s-2);
+		text-align: center;
+		color: inherit;
+		font-weight: 600;
+	}
+	.hut-error {
+		padding: var(--s-3) var(--s-4);
+		border-radius: var(--r-md);
+		background: #fff;
+		color: var(--red-ink);
+
+		p {
+			margin: 0;
+			color: inherit;
+		}
+	}
+	.hut-count {
+		margin: 0 0 var(--s-1);
+		text-align: center;
+		color: inherit;
 	}
 
 	.kid-item {
 		display: flex;
 		align-items: center;
-		gap: var(--s-3);
-		padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+		gap: var(--s-2);
+		padding: var(--s-1) 0 var(--s-1) var(--s-4);
+		border-radius: var(--r-sm);
 		background: var(--c-surface);
-		border-radius: var(--r-md);
-		box-shadow: var(--e-1);
-		cursor: pointer;
-		animation: fadeUp var(--d-2) var(--ease) both;
-		transition: box-shadow var(--d-2) var(--ease);
-
-		&:active {
-			box-shadow: var(--e-2);
-		}
-
-		.kid-name {
-			flex: 1;
-			min-width: 0;
-			font-weight: 600;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-
-		.kid-meta {
-			flex: 0 0 auto;
-			font-size: var(--t-small);
-			color: var(--c-text-3);
-			font-variant-numeric: tabular-nums;
-		}
-
-		.kid-remove {
-			flex: 0 0 auto;
-			width: var(--tap);
-			height: var(--tap);
-			min-height: var(--tap);
-			padding: 0;
-			border-radius: var(--r-full);
-			background: transparent;
-			color: var(--c-text-3);
-			font-size: 1.5rem;
-			font-weight: 400;
-			line-height: 1;
-
-			&:hover {
-				background: var(--red-soft);
-				color: var(--red);
-			}
-		}
+		color: var(--c-text);
+	}
+	.kid-name {
+		flex: 1;
+		min-width: 0;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+	.kid-remove {
+		--btn-edge: none;
+		flex: 0 0 var(--tap);
+		padding: 0;
+		background: transparent;
+		color: var(--c-text-2);
+		font-size: 1.625rem;
+		font-weight: 400;
 	}
 
 	.add-child-btn {
-		.add-child-plus {
-			font-size: 1.35em;
-			font-weight: 700;
-			line-height: 1;
-		}
-	}
-
-	.empty-state {
-		margin-bottom: var(--s-4);
-		padding: var(--s-8) var(--s-5);
-		background: var(--c-surface);
-		border-radius: var(--r-lg);
-		box-shadow: var(--e-1);
-	}
-
-	// ---- History -------------------------------------------------
-
-	.hut-history {
-		margin-top: var(--s-8);
-
-		.empty-state {
-			margin-bottom: 0;
-		}
+		margin-top: var(--s-2);
+		background: var(--wijk-ink);
+		color: #fff;
 	}
 
 	.history-list {
-		display: flex;
-		flex-direction: column;
-		gap: 1px;
-		background: var(--c-border);
 		border-radius: var(--r-md);
-		overflow: hidden;
+		background: var(--c-surface);
+		box-shadow: var(--e-1);
 	}
-
 	.history-item {
 		padding: var(--s-3) var(--s-4);
-		background: var(--c-surface);
-		font-size: var(--t-small);
-		color: var(--c-text-2);
+		font-size: 0.9375rem;
 		line-height: 1.45;
 
-		u {
-			text-decoration-color: var(--wijk);
-			text-underline-offset: 2px;
+		& + & {
+			border-top: 1px solid var(--c-border);
 		}
 	}
-
-	// ---- Add-child modal ------------------------------------------
 
 	.modal-overlay {
 		position: fixed;
@@ -247,98 +151,45 @@
 		display: flex;
 		align-items: flex-end;
 		justify-content: center;
-		background: rgba(24, 20, 14, 0.5);
-		backdrop-filter: blur(3px);
-		-webkit-backdrop-filter: blur(3px);
-		animation: hutjesFadeIn var(--d-2) var(--ease) both;
+		background: color-mix(in srgb, var(--wijk-ink) 72%, transparent);
 	}
-
-	// A bottom sheet, not a centred dialog — thumbs live at the bottom
-	// of the phone and the keyboard opens from there too.
 	.modal-sheet {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
 		max-width: 560px;
-		max-height: 88dvh;
-		background: var(--c-surface);
+		height: 88dvh;
+		background: var(--c-bg);
 		border-radius: var(--r-xl) var(--r-xl) 0 0;
 		box-shadow: var(--e-pop);
 		animation: hutjesSheetUp var(--d-3) var(--ease) both;
-		overflow: hidden;
-
-		@media (min-width: 600px) {
-			margin-bottom: var(--s-8);
-			border-radius: var(--r-xl);
-		}
 	}
-
 	.modal-header {
 		display: flex;
 		align-items: center;
-		gap: var(--s-2);
-		flex: 0 0 auto;
-		padding: var(--s-3) var(--s-3) var(--s-3) var(--s-5);
-		border-bottom: 1px solid var(--c-border);
+		padding: var(--s-3) var(--s-2) 0 var(--s-5);
 
 		h2 {
 			flex: 1;
-			min-width: 0;
 			margin: 0;
-			font-size: var(--t-h2);
-		}
-
-		.modal-close {
-			flex: 0 0 auto;
-			width: var(--tap);
-			height: var(--tap);
-			min-height: var(--tap);
-			padding: 0;
-			border-radius: var(--r-full);
-			background: var(--c-surface-sunken);
-			color: var(--c-text-2);
-			font-size: 1.5rem;
-			font-weight: 400;
-			line-height: 1;
 		}
 	}
-
+	.modal-close {
+		--btn-edge: none;
+		width: 48px;
+		height: 48px;
+		padding: 0;
+		background: transparent;
+		color: var(--c-text);
+		font-size: 1.875rem;
+		font-weight: 400;
+	}
 	.modal-body {
 		flex: 1;
 		min-height: 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		-webkit-overflow-scrolling: touch;
-		padding: var(--s-5);
-		// Clear the home indicator when the sheet is flush with the
-		// bottom of the screen.
-		padding-bottom: calc(var(--s-5) + var(--safe-bottom));
-
-		> .loading-icon {
-			padding: var(--s-2) 0 0;
-
-			img {
-				width: 52px;
-				height: 42px;
-			}
-		}
-	}
-
-	.child-search-input {
-		// The field turns wijk-coloured once the term is long enough to
-		// actually be searched, so the volunteer sees the cutoff.
-		&.is-active {
-			border-color: var(--wijk);
-		}
-	}
-
-	.result-section {
-		margin-top: var(--s-5);
-
-		h3 {
-			margin: 0;
-			font-size: var(--t-h3);
-		}
+		padding: var(--s-3) var(--s-5) calc(var(--s-5) + var(--safe-bottom));
 	}
 
 	.result-list {
@@ -347,79 +198,44 @@
 		gap: var(--s-2);
 		margin-top: var(--s-4);
 	}
-
 	.result-item {
 		display: flex;
 		align-items: center;
 		gap: var(--s-3);
-		padding: var(--s-3);
-		background: var(--c-surface-2);
-		border: 1px solid var(--c-border);
+		padding: var(--s-2) var(--s-3);
+		background: var(--c-surface);
 		border-radius: var(--r-md);
+	}
+	.result-info {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--s-1);
+	}
+	.result-name {
+		font-weight: 700;
+		line-height: 1.2;
 
-		.result-info {
-			flex: 1;
-			min-width: 0;
+		mark {
+			background: var(--yellow);
+			color: var(--n-900);
 		}
+	}
+	.result-add {
+		flex: 0 0 auto;
+		min-height: var(--tap);
 
-		.result-name {
-			display: block;
-			font-weight: 600;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-
-			// The matched substring arrives wrapped in <mark>.
-			mark {
-				background: color-mix(in srgb, var(--yellow) 45%, transparent);
-				color: inherit;
-				border-radius: 3px;
-				padding: 0 2px;
-			}
-		}
-
-		.result-meta {
-			display: block;
-			font-size: var(--t-small);
-			color: var(--c-text-3);
-			font-variant-numeric: tabular-nums;
-		}
-
-		.result-add {
-			flex: 0 0 auto;
-			min-height: var(--tap);
-			min-width: 104px;
-			border-radius: var(--r-md);
-
-			// Keep the spinning hammer inside the button footprint.
-			.loading-icon {
-				padding: 0;
-
-				img {
-					width: 40px;
-					height: 32px;
-				}
-			}
+		.loading-icon img {
+			width: 40px;
+			height: 32px;
 		}
 	}
 }
 
 @keyframes hutjesSheetUp {
 	from {
-		transform: translateY(24px);
-		opacity: 0;
-	}
-	to {
-		transform: none;
-		opacity: 1;
-	}
-}
-
-@keyframes hutjesFadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
+		transform: translateY(40%);
 	}
 }

@@ -14,13 +14,13 @@
 	--blue-soft: #e9f0fe;
 	--blue-ink: #12377f;
 
-	--red: #e14434;
+	--red: #d93a2a;
 	--red-deep: #b32e20;
 	--red-soft: #fdeceb;
 	--red-ink: #7e2016;
 
-	--green: #1fa45c;
-	--green-deep: #157a43;
+	--green: #16874a;
+	--green-deep: #0f6636;
 	--green-soft: #e6f6ed;
 	--green-ink: #0c4a29;
 
@@ -40,34 +40,29 @@
 	--fuchsia-soft: #fce9f3;
 	--fuchsia-ink: #6e1350;
 
-	// ---- Warm neutrals ----------------------------------------
-	// Slightly warm so the app reads like paper and timber rather
-	// than a cold dashboard.
+	// ---- Neutrals ----------------------------------------------
+	// Plain greys with a trace of blue. Page tints come from the wijk
+	// (see "Derived from the wijk" below), not from here.
 	--n-0: #ffffff;
-	--n-25: #fbfaf7;
-	--n-50: #f7f5f1;
-	--n-100: #efece6;
-	--n-200: #e6e1d8;
-	--n-300: #d3ccc0;
-	--n-400: #aca595;
-	--n-500: #8a8377;
-	--n-600: #665f57;
-	--n-700: #47423b;
-	--n-800: #2c2823;
-	--n-900: #1e1c19;
+	--n-25: #f8f9fb;
+	--n-50: #f1f3f6;
+	--n-100: #e6e9ee;
+	--n-200: #d5dae2;
+	--n-300: #b9c0cb;
+	--n-400: #8f98a6;
+	--n-500: #677080;
+	--n-600: #4d5563;
+	--n-700: #373d49;
+	--n-800: #242933;
+	--n-900: #161a22;
 
-	// ---- Semantic surfaces ------------------------------------
-	--c-bg: var(--n-50);
-	--c-surface: var(--n-0);
-	--c-surface-2: var(--n-25);
-	--c-surface-sunken: var(--n-100);
-	--c-border: var(--n-200);
-	--c-border-strong: var(--n-300);
-
-	--c-text: var(--n-900);
-	--c-text-2: var(--n-600);
-	--c-text-3: var(--n-500);
-	--c-text-inverse: var(--n-0);
+	// ---- Timber ------------------------------------------------
+	// Unpainted wood: roof beams, signs, and anything that is part of
+	// the building rather than part of a wijk.
+	--pine: #f0c583;
+	--pine-light: #f9dcaa;
+	--pine-deep: #c98d47;
+	--pine-ink: #4a2c0d;
 
 	--c-danger: var(--red);
 	--c-success: var(--green);
@@ -80,10 +75,11 @@
 	--on-wijk: #ffffff;
 
 	// ---- Type -------------------------------------------------
-	--font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-		"Helvetica Neue", Arial, sans-serif;
+	// Drawn for legibility at a glance, which is what a phone in the sun needs.
+	--font-ui: "Atkinson Hyperlegible Next Variable", -apple-system,
+		BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	--font-display: "Mikado-Bold", var(--font-ui);
-	--font-num: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+	--font-num: var(--font-ui);
 
 	--t-display: clamp(2rem, 9vw, 2.75rem);
 	--t-h1: 1.625rem;
@@ -108,18 +104,21 @@
 	--gutter: 20px;
 
 	// ---- Radius -----------------------------------------------
-	--r-sm: 8px;
-	--r-md: 12px;
-	--r-lg: 16px;
-	--r-xl: 20px;
+	--r-sm: 5px;
+	--r-md: 7px;
+	--r-lg: 9px;
+	--r-xl: 14px;
 	--r-full: 999px;
 
 	// ---- Elevation --------------------------------------------
-	// Warm-tinted shadows; grey shadows on warm surfaces look dirty.
-	--e-1: 0 1px 2px rgba(40, 32, 20, 0.05), 0 1px 3px rgba(40, 32, 20, 0.04);
-	--e-2: 0 2px 4px rgba(40, 32, 20, 0.04), 0 6px 16px -6px rgba(40, 32, 20, 0.12);
-	--e-3: 0 8px 28px -8px rgba(40, 32, 20, 0.18), 0 2px 6px rgba(40, 32, 20, 0.05);
-	--e-pop: 0 16px 48px -12px rgba(40, 32, 20, 0.28);
+	// Boards have thickness, not a glow: a hard lower edge in the tone of
+	// the wijk. Only things that truly float (sheets) get a soft shadow.
+	--e-pop: 0 16px 48px -12px rgba(10, 14, 24, 0.45);
+
+	// ---- Wood --------------------------------------------------
+	// Grain is transparent black, so it works on any paint colour.
+	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='80' fill='none' stroke='%23000' stroke-opacity='.1' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 12c90-7 150 6 250 1s190-7 270-1M0 28c60 4 104-5 160-3s60 12 104 12 60-12 110-12 90 5 146 3M150 40c40-8 60-4 110-4s80-4 118 4c-38 10-70 7-118 7s-76 3-110-7zM196 41c30-4 90-4 132 0M0 54c70-4 120 6 200 6s190-10 320-6M0 70c120 4 190-6 290-2s150 6 230 2'/%3E%3C/svg%3E");
+	--nail: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.5) 0 2.4px, rgba(255, 255, 255, 0.45) 2.6px 3.3px, transparent 3.8px);
 
 	// ---- Motion -----------------------------------------------
 	--ease: cubic-bezier(0.2, 0, 0, 1);
@@ -129,8 +128,8 @@
 	--d-3: 320ms;
 
 	// ---- Chrome sizing ----------------------------------------
-	--appbar-h: 56px;
-	--tabbar-h: 60px;
+	--appbar-h: 64px;
+	--tabbar-h: 66px;
 	--safe-top: env(safe-area-inset-top, 0px);
 	--safe-bottom: env(safe-area-inset-bottom, 0px);
 	--tabbar-total: calc(var(--tabbar-h) + var(--safe-bottom));
@@ -178,8 +177,8 @@
 // White / EHBO.
 .theme-white {
 	--wijk: #ffffff;
-	--wijk-deep: var(--n-200);
-	--wijk-soft: var(--n-50);
+	--wijk-deep: var(--n-300);
+	--wijk-soft: var(--n-100);
 	--wijk-ink: var(--n-800);
 	--on-wijk: var(--n-900);
 }
@@ -192,3 +191,38 @@
 	--wijk-ink: var(--fuchsia-ink);
 	--on-wijk: #ffffff;
 }
+
+// ---- Derived from the wijk -----------------------------------
+// Declared on the theme classes as well as :root, because a custom property
+// that references --wijk is resolved where it is declared.
+:root,
+[class*="theme-"] {
+	--c-bg: color-mix(in srgb, var(--wijk) 15%, #fff);
+	--c-surface: #ffffff;
+	--c-surface-2: color-mix(in srgb, var(--wijk) 5%, #fff);
+	--c-surface-sunken: color-mix(in srgb, var(--wijk) 11%, #fff);
+	--c-border: color-mix(in srgb, var(--wijk-ink) 16%, #fff);
+	--c-border-strong: color-mix(in srgb, var(--wijk-ink) 38%, #fff);
+
+	--c-text: color-mix(in srgb, var(--wijk-ink) 45%, #0b0d12);
+	--c-text-2: color-mix(in srgb, var(--wijk-ink) 40%, #434a57);
+	--c-text-3: color-mix(in srgb, var(--wijk-ink) 30%, #5b6371);
+	--c-text-inverse: #ffffff;
+
+	--e-1: 0 3px 0 color-mix(in srgb, var(--wijk-ink) 20%, transparent);
+	--e-2: 0 4px 0 color-mix(in srgb, var(--wijk-ink) 28%, transparent);
+	--e-3: 0 5px 0 color-mix(in srgb, var(--wijk-ink) 40%, transparent);
+}
+
+.theme-white {
+	--c-bg: var(--n-100);
+	--c-surface-2: var(--n-25);
+	--c-surface-sunken: var(--n-50);
+}
+
+// The colour of a hut, for anything that shows a child or hut from any wijk.
+.hut-yellow { --hut: var(--yellow); --hut-soft: var(--yellow-soft); --hut-ink: var(--yellow-ink); --on-hut: #3a2a03; }
+.hut-red { --hut: var(--red); --hut-soft: var(--red-soft); --hut-ink: var(--red-ink); --on-hut: #fff; }
+.hut-blue { --hut: var(--blue); --hut-soft: var(--blue-soft); --hut-ink: var(--blue-ink); --on-hut: #fff; }
+.hut-green { --hut: var(--green); --hut-soft: var(--green-soft); --hut-ink: var(--green-ink); --on-hut: #fff; }
+.hut-onbekend { --hut: var(--n-200); --hut-soft: var(--n-50); --hut-ink: var(--n-700); --on-hut: var(--n-700); }

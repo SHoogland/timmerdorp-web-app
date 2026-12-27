@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
+import { BandBadge, HutBadge } from '../components/Badges';
 import { useNavigate } from 'react-router-dom';
 
 interface Ticket {
@@ -104,20 +105,16 @@ function EditTicket() {
 	const displayName = [ticket.firstName, ticket.lastName].filter(Boolean).join(' ');
 
 	return (
-		<Layout title="" noPadding={true} onBack={cancel} theme={getWijkThemeClass(ticket.hutNr).replace('theme-', '')}>
+		<Layout title="Ticket bewerken" noPadding={true} onBack={cancel} theme={getWijkThemeClass(ticket.hutNr).replace('theme-', '')}>
 			<LoadingIcon shown={loading} />
 			{!loading &&
 				<div className={'ticketCard ticket-edit ' + getWijkThemeClass(ticket.hutNr)}>
-					<h1 className="ticket-name">{displayName || 'Ticket bewerken'}</h1>
-
-					{/* Same identity chips as the view page; they track what you type. */}
-					<div className="ticket-subline">
-						{ticket.wristband
-							? <span className="ticket-chip">Bandje {ticket.wristband}</span>
-							: <span className="ticket-chip neutral">Nog geen bandje</span>}
-						{ticket.hutNr
-							? <span className="ticket-chip">Hutje {ticket.hutNr}</span>
-							: <span className="ticket-chip neutral">Nog geen hutje</span>}
+					<div className="ticket-head">
+						<HutBadge nr={ticket.hutNr} large />
+						<div>
+							<h1 className="ticket-name">{displayName || 'Ticket bewerken'}</h1>
+							<BandBadge nr={ticket.wristband} />
+						</div>
 					</div>
 
 					<div className="ticket-group">

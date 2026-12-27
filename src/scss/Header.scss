@@ -1,68 +1,51 @@
-@use "vars";
+@use "wood";
 
-// =============================================================
-//  App bar
-//  Wijk-coloured so a volunteer can tell at a glance which wijk
-//  the app is set to, even from arm's length in bright sun.
-// =============================================================
-
+// The app bar is a painted board across the top of the page, slightly out
+// of square along its lower edge.
 header.appbar {
 	position: sticky;
 	top: 0;
 	z-index: 50;
 	display: flex;
 	align-items: center;
-	gap: var(--s-2);
+	gap: var(--s-1);
 	height: calc(var(--appbar-h) + var(--safe-top));
-	padding: var(--safe-top) var(--s-2) 0;
-	background: var(--wijk);
+	padding: var(--safe-top) var(--s-4) 5px var(--s-1);
 	color: var(--on-wijk);
-	// Keeps the bar readable while content scrolls under it.
-	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 2px 12px -6px rgba(40, 32, 20, 0.25);
+	@include wood.plank(var(--wijk));
+	// No nails here: they would sit under the back button.
+	background-image: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0 7px, transparent 7px), var(--grain);
+	background-repeat: no-repeat, repeat;
+	background-size: 100% 100%, 520px 80px;
+	background-position: 0 0;
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), 62% 100%, 0 calc(100% - 2px));
 
 	.appbar-btn {
+		--btn-edge: none;
 		flex: 0 0 auto;
-		width: var(--tap);
-		height: var(--tap);
-		min-height: var(--tap);
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
+		width: 48px;
+		height: 48px;
+		padding: 0;
 		background: transparent;
 		color: inherit;
-		border-radius: var(--r-full);
-		padding: 0;
 
 		svg {
 			width: 21px;
 			height: 21px;
 		}
 
-		&:hover {
-			background: rgba(255, 255, 255, 0.16);
+		&:focus-visible {
+			outline-color: currentColor;
+			outline-offset: -4px;
 		}
-
-		&:active {
-			transform: scale(0.9);
-		}
-	}
-
-	// Yellow and white wijken need dark chrome on the tint.
-	&.yellow .appbar-btn:hover,
-	&.white .appbar-btn:hover {
-		background: rgba(0, 0, 0, 0.08);
 	}
 
 	h1 {
 		flex: 1;
 		min-width: 0;
 		margin: 0;
-		font-family: var(--font-display);
-		font-weight: 700;
-		font-size: 1.3125rem;
-		line-height: 1.15;
-		letter-spacing: 0.01em;
-		text-align: center;
+		font-size: 1.5rem;
+		line-height: 1.1;
 		color: inherit;
 		white-space: nowrap;
 		overflow: hidden;
@@ -71,34 +54,20 @@ header.appbar {
 		.small {
 			display: block;
 			font-family: var(--font-ui);
-			font-size: 0.6875rem;
+			font-size: var(--t-micro);
 			font-weight: 600;
-			letter-spacing: 0.04em;
-			opacity: 0.75;
-			margin-top: 1px;
-		}
-
-		@media (max-width: 360px) {
-			font-size: 1.1875rem;
 		}
 	}
 
 	.appbar-logo {
 		flex: 0 0 auto;
-		width: 46px;
-		height: 34px;
+		width: 52px;
+		height: 38px;
 		object-fit: contain;
-		margin-right: var(--s-2);
 	}
 
-	// Keeps the title optically centred when only one side has a control.
 	.appbar-spacer {
 		flex: 0 0 auto;
-		width: var(--tap);
+		width: var(--s-3);
 	}
-}
-
-.theme-yellow header.appbar,
-.theme-white header.appbar {
-	box-shadow: 0 1px 0 var(--c-border), 0 2px 12px -8px rgba(40, 32, 20, 0.3);
 }

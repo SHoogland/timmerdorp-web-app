@@ -4,6 +4,8 @@ import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import { useNavigate } from 'react-router-dom';
 import LoadingIcon from '../components/LoadingIcon';
+import { HutBadge } from '../components/Badges';
+import hutWijk from '../utils/hutWijk';
 
 interface Ticket {
 	[key: string]: any;
@@ -114,19 +116,6 @@ function Attendance() {
 		}
 	}
 
-	// Function to get wijk color based on hut number
-	const getWijkColor = (hutNr: string): string => {
-		if (!hutNr) return 'onbekend';
-		const firstDigit = hutNr[0];
-		switch (firstDigit) {
-			case '0': return 'yellow';
-			case '1': return 'red';
-			case '2': return 'blue';
-			case '3': return 'green';
-			default: return 'onbekend';
-		}
-	};
-
 	const search = (wristband: number | string, dayOverride?: string) => {
 		// Wristbands are zero-padded 3-digit strings ("007", "042", ...) and
 		// the backend matches on the exact string, so this must never round
@@ -169,16 +158,15 @@ function Attendance() {
 
 	// --- purely derived display values, no state or behaviour involved
 	const hutNr = foundChild.hutNr;
-	const hutWijk = getWijkColor(hutNr);
 	const isPresentToday = !!foundChild['aanwezig_' + weekday];
 	// btnColor wins so the "Opgeslagen!" flash stays green; otherwise the
 	// button wears the colour of the state it will move the child *into*.
 	const actionTone = btnColor || (foundChildIsAlreadyPresent ? 'red' : 'green');
 
 	return (
-		<Layout title="Aanwezigheid">
+		<Layout title={outsideEventDays ? 'Aanwezigheid' : `Aanwezigheid <<${weekdayDisplayname}>>`}>
 			<div className="attendance-page">
-				<h2 className="attendance-day">Aanwezigheid registreren voor {weekdayDisplayname}</h2>
+
 
 				{outsideEventDays && (
 					<div className="attendance-closed">
@@ -188,7 +176,7 @@ function Attendance() {
 
 				<div className="attendance-entry">
 					<label htmlFor="searchInput">Polsbandnummer</label>
-					<input
+					<span className="attendance-band"><span className="band-window"><input
 						type="tel"
 						inputMode="numeric"
 						maxLength={3}
@@ -199,8 +187,11 @@ function Attendance() {
 						onKeyUp={(e) => e.key == 'Enter' ? togglePresence() : null}
 						placeholder="000"
 						className="attendance-input"
-					disabled={outsideEventDays}
+						disabled={outsideEventDays}
+						// Not when arriving from a ticket: the keyboard would cover the result.
+						autoFocus={!window.location.search.includes('bandje')}
 					/>
+					</span></span>
 				</div>
 
 				<div className="attendance-slot">
@@ -212,33 +203,15 @@ function Attendance() {
 					)}
 
 					{hasSearched && hasFoundChild && (
-						<div className="attendance-result">
-							<h3 className="attendance-name display">{foundChild.firstName} {foundChild.lastName}</h3>
-
-							<div className="attendance-facts">
-								<div className="attendance-fact">
-									<span className="fact-label">Polsbandnummer</span>
-									<span className="fact-value">{wristbandNumber}</span>
-								</div>
-
-								{/* Tinted in the hut's own wijk colour: at a glance you see
-								    which wijk the child belongs to, not just a small dot. */}
-								<div className={`attendance-fact${hutNr ? ` is-wijk hut-${hutWijk}` : ''}`}>
-									<span className="fact-label">Hutnummer</span>
-									{hutNr ? (
-										<span className="fact-value">{hutNr}</span>
-									) : (
-										<span className="fact-value is-empty">Niet toegewezen</span>
-									)}
-								</div>
-							</div>
-
-							<div className={`attendance-presence ${isPresentToday ? 'is-present' : 'is-absent'}`}>
-								{isPresentToday ? <MdCheckCircle aria-hidden="true" /> : <MdRemoveCircleOutline aria-hidden="true" />}
-								<span className="presence-copy">
-									<span className="presence-label">Aanwezig vandaag</span>
-									<span className="presence-value">{isPresentToday ? 'Ja' : 'Nee'}</span>
-								</span>
+						<div className={`attendance-result hut-${hutWijk(hutNr)}`}>
+							<HutBadge nr={hutNr} large />
+							<div className="attendance-child">
+								<h2 className="attendance-name">{foundChild.firstName} {foundChild.lastName}</h2>
+								{!hutNr && <p className="attendance-nohut">Nog geen hutje</p>}
+								<p className={`attendance-presence ${isPresentToday ? 'is-present' : 'is-absent'}`}>
+									{isPresentToday ? <MdCheckCircle aria-hidden="true" /> : <MdRemoveCircleOutline aria-hidden="true" />}
+									{isPresentToday ? 'Is vandaag aanwezig' : 'Nog niet aangemeld'}
+								</p>
 							</div>
 						</div>
 					)}
@@ -247,7 +220,7 @@ function Attendance() {
 						<div className="card bg-red attendance-error">
 							<MdErrorOutline className="icon" aria-hidden="true" />
 							<div className="text-content">
-								<p className="card-header">Geen kind gevonden met dit polsbandnummer!</p>
+								<p className="card-header">Geen kind gevonden met polsband {wristbandNumber}</p>
 							</div>
 						</div>
 					)}
@@ -256,7 +229,7 @@ function Attendance() {
 				<div className="attendance-actionbar">
 					<button
 						onClick={togglePresence}
-						className={`attendance-action big ${actionTone} ${togglePresenceIsLoading ? "with-loading-icon" : ""}`}
+						className={`attendance-action big ${actionTone} ${btnColor ? 'is-saved' : ''} ${togglePresenceIsLoading ? "with-loading-icon" : ""}`}
 						disabled={outsideEventDays || !hasFoundChild || togglePresenceIsLoading}
 					>
 						<LoadingIcon color="white" shown={togglePresenceIsLoading} />

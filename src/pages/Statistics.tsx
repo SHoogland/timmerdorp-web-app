@@ -5,6 +5,7 @@ import * as am4core from '@amcharts/amcharts4/core';
 import * as am4charts from '@amcharts/amcharts4/charts';
 import am4themes_animated from '@amcharts/amcharts4/themes/animated';
 import am4themes_kelly from '@amcharts/amcharts4/themes/kelly';
+import Village from '../components/Village';
 import LoadingIcon from '../components/LoadingIcon';
 import { FaSyncAlt } from 'react-icons/fa';
 import '../scss/Statistics.scss';
@@ -285,6 +286,7 @@ function Statistics() {
 
 				<section className={`section ${(isLoadingStats && !isRefreshing) ? 'hidden' : ''}`}>
 					<h2 className="section-title">Aanwezigheid per wijk</h2>
+					<Village quarters={statistieken.quarters} />
 					<div className="table-wrap">
 						<table className="stats-table left-column-fixed withHeader">
 							<tbody>
@@ -374,7 +376,7 @@ function Statistics() {
 					</div>
 				</section>
 
-				<button type="button" title="verversen" className="fab sticky bottom-right" onClick={refreshData}>
+				<button type="button" title="Verversen" aria-label="Verversen" className="fab sticky bottom-right" onClick={refreshData}>
 					<FaSyncAlt className={isRefreshing ? 'isRotating' : ''} />
 				</button>
 			</div>

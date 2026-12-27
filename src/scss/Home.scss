@@ -1,310 +1,188 @@
-@use "vars";
+@use "wood";
 
 // =============================================================
-//  Home
-//  Keeps the original architecture — full-bleed photo hero over a
-//  zero-radius edge-to-edge grid of wijk-coloured rows. No cards,
-//  no gutters, nothing floating. The polish is in the type, the
-//  hairlines, the scrim and the press states.
+//  Home is a hut. The team photo sits in the gable, the menu is the
+//  wall of planks below it, and the tab bar is the ground.
 // =============================================================
 
 .home {
-	position: relative;
 	display: flex;
 	flex-direction: column;
+	align-items: center;
 	height: 100dvh;
+	min-height: 540px;
 	overflow: hidden;
-	background: var(--wijk);
+	background: linear-gradient(color-mix(in srgb, var(--wijk) 48%, #fff), color-mix(in srgb, var(--wijk) 12%, #fff) 60%);
 }
 
-// ---- Hero -----------------------------------------------------
+.theme-white .home {
+	background: linear-gradient(#b9d3ea, #eef4f9 60%);
+}
 
-.home-hero {
+// Everything that is the building. The width follows the height too, so the
+// roof keeps its pitch on short phones instead of being squashed.
+.home-hut {
 	position: relative;
-	flex: 1 1 auto;
-	// Lets the hero shrink to nothing on very short screens rather than
-	// pushing the action rows off the bottom.
+	flex: 1;
 	min-height: 0;
 	display: flex;
-	align-items: center;
-	justify-content: center;
-	background-image: url("../assets/header_bg.jpg");
-	background-size: cover;
-	background-position: center;
-
-	// Two-stop scrim: heavy at the very bottom so the glass strip and the
-	// wijk rows have something to sit against, light in the middle so the
-	// photo is still a photo.
-	&::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		background:
-			linear-gradient(
-				to top,
-				rgba(18, 14, 9, 0.88) 0%,
-				rgba(18, 14, 9, 0.55) 22%,
-				rgba(18, 14, 9, 0.22) 48%,
-				rgba(18, 14, 9, 0.34) 100%
-			);
-	}
+	flex-direction: column;
+	justify-content: flex-end;
+	width: 100%;
+	max-width: 520px;
+	padding-top: calc(var(--safe-top) + var(--s-4));
 }
 
-.home-title {
+.home-roof {
 	position: relative;
-	z-index: 2;
-	margin: 0;
-	padding: 0 var(--s-6);
-	// Flex centres the text *box*, but the box reserves descender space under
-	// "2026" that no glyph uses, so the ink reads ~0.06em high. Nudge it back
-	// down in em so the correction scales with the fluid font size.
-	transform: translateY(0.06em);
-	text-align: center;
-	font-family: var(--font-display);
-	font-size: clamp(2.25rem, 12vw, 3.5rem);
-	line-height: 0.94;
-	letter-spacing: 0.005em;
-	color: #fff;
-	text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
-
-	.home-year {
-		display: block;
-		font-size: 0.98em;
-		// The year is the same weight but held back slightly, so the
-		// wordmark still leads.
-		opacity: 0.86;
-	}
-
-	@media (max-height: 680px) {
-		font-size: clamp(1.875rem, 9vw, 2.5rem);
-	}
+	// Short phones give up some of the lower photo, never the menu.
+	flex: 0 1 auto;
+	min-height: 0;
+	z-index: 1;
 }
 
-// ---- Info strip -----------------------------------------------
-// A solid band in the wijk's deep tone, sitting between the photo and
-// the action rows. Deliberately NOT frosted glass: translucency over a
-// busy photo reads muddy, loses contrast in sunlight, and looks generic.
-// A solid block continues the stacked-colour architecture instead.
-
-.home-info {
-	position: relative;
+// The two corners of sky beside the gable.
+.home-sky {
+	--btn-edge: none;
+	position: absolute;
+	top: calc(var(--safe-top) + var(--s-3));
 	z-index: 2;
-	flex: 0 0 auto;
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	background: color-mix(in srgb, var(--wijk) 62%, #000);
-}
-
-.home-info-card {
-	display: flex;
-	align-items: center;
-	gap: var(--s-3);
-	height: 72px;
-	padding: 0 var(--s-4);
-	border-radius: 0;
-	text-align: left;
-	color: var(--on-wijk);
+	flex-direction: column;
+	gap: 0;
+	min-height: var(--tap);
+	padding: var(--s-1) var(--s-2);
 	background: transparent;
-	transition: background-color var(--d-1) var(--ease);
+	color: var(--c-text);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.15;
 
-	// One hairline between the two halves, drawn on the first cell only so
-	// it can never double up at the seam.
-	&:first-child {
-		box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.14);
+	&.is-left {
+		left: var(--s-3);
+		align-items: flex-start;
+		text-align: left;
+	}
+	&.is-right {
+		right: var(--s-3);
+		align-items: flex-end;
+		text-align: right;
 	}
 
-	&:active {
-		transform: none;
-		background: rgba(0, 0, 0, 0.16);
-	}
-
-	.material-icons {
-		flex: 0 0 auto;
-		font-size: 24px;
-		opacity: 0.9;
-	}
-}
-
-.theme-yellow .home-info {
-	background: color-mix(in srgb, var(--wijk) 68%, #000);
-
-	// Yellow's --on-wijk is dark ink, which is right on the bright rows but
-	// unreadable on this darkened band. The band needs light type.
-	.home-info-card {
-		color: #fff;
-	}
-
-	.home-info-sub {
-		color: rgba(255, 255, 255, 0.75);
-	}
-}
-
-.theme-white .home-info {
-	background: var(--n-100);
-
-	.home-info-card:first-child {
-		box-shadow: inset -1px 0 0 var(--c-border);
-	}
-}
-
-.home-info-text {
-	min-width: 0;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 1px;
-
-	.home-info-lead {
-		font-size: 1.0625rem;
-		font-weight: 700;
-		line-height: 1.15;
-		letter-spacing: -0.01em;
-		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.home-info-sub {
-		font-size: 0.75rem;
-		font-weight: 550;
-		line-height: 1.25;
-		color: rgba(255, 255, 255, 0.72);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-}
-
-// ---- Action rows ----------------------------------------------
-// Full-bleed, square, stacked. The chunky edge-to-edge feel is the
-// point; the refinement is in the hairlines and the pressed state.
-
-.home-rows {
-	flex: 0 0 auto;
-	display: flex;
-	flex-direction: column;
-}
-
-.home-row {
-	position: relative;
-	display: flex;
-	align-items: center;
-	gap: var(--s-4);
-	height: 76px;
-	min-height: 76px;
-	padding: 0 var(--s-5);
-	border-radius: 0;
-	background: var(--wijk);
-	color: var(--on-wijk);
-	text-align: left;
-	// Hairline between rows, drawn in the tint's own ink so it never
-	// looks like a grey line laid on top of colour.
-	box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.11);
-	transition: background-color var(--d-1) var(--ease);
-
-	// Alternating shade, as before, but computed from the live token so
-	// it holds up across all five wijk themes.
-	&:nth-child(2n) {
-		background: color-mix(in srgb, var(--wijk) 93%, #000);
-	}
-
-	&:active {
-		transform: none;
-		background: color-mix(in srgb, var(--wijk) 84%, #000);
-	}
-
-	.material-icons {
-		flex: 0 0 auto;
-		font-size: 25px;
-		// Optical alignment: the material glyphs sit a hair high.
-		position: relative;
-		top: 1px;
-		opacity: 0.95;
-	}
-
-	.home-row-label {
-		flex: 1;
-		min-width: 0;
-		font-size: 1.0625rem;
-		font-weight: 680;
-		letter-spacing: -0.005em;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	// Quiet affordance that the row leads somewhere.
-	.home-row-chevron {
-		flex: 0 0 auto;
+	.home-sky-lead {
 		display: flex;
 		align-items: center;
-		font-size: 15px;
-		opacity: 0.42;
+		gap: var(--s-1);
+		font-family: var(--font-display);
+		font-size: 1.75rem;
+		line-height: 1.1;
+	}
+	.material-icons {
+		display: flex;
+		font-size: 24px;
+	}
+	.home-sky-sub {
+		max-width: 92px;
 	}
 }
 
-// Yellow and white need their hairlines lighter or they look dirty.
-.theme-yellow .home-row,
-.theme-white .home-row {
-	box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.09);
-}
-
-.theme-white .home-row {
-	&:nth-child(2n) {
-		background: var(--n-50);
-	}
-
-	&:active {
-		background: var(--n-100);
-	}
-}
-
-// ---- Tab bar override on Home ---------------------------------
-// The shared frosted-neutral bar would read as a seam here, so on Home
-// it continues the wijk block instead.
-
-.home .bottom-bar {
+.home-wall {
 	position: relative;
-	height: calc(var(--tabbar-h) + var(--safe-bottom));
-	background: color-mix(in srgb, var(--wijk) 78%, #000);
-	backdrop-filter: none;
-	-webkit-backdrop-filter: none;
-	border-top: none;
-	box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.14);
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	// Lines up with the wall edges drawn in the gable.
+	margin: -2px 6.4% 0;
+	padding: 3px 0 0;
+	background: var(--wijk-ink);
+}
 
-	.bottom-bar-btn {
-		color: color-mix(in srgb, var(--on-wijk) 74%, transparent);
+.home-plank {
+	--btn-edge: none;
+	justify-content: flex-start;
+	gap: var(--s-4);
+	// Sawn by hand, so no two boards are quite the same length.
+	width: calc(100% + 14px);
+	margin-left: -7px;
+	height: clamp(60px, 9.6dvh, 82px);
+	padding: 0 var(--s-6) 4px 30px;
+	border-radius: 0;
+	color: var(--on-wijk);
+	text-align: left;
+	font-family: var(--font-display);
+	font-size: 1.375rem;
+	transform-origin: 14px 50%;
+	@include wood.plank(var(--wijk), 2px, 3px);
 
-		&.active {
-			color: var(--on-wijk);
-		}
+	&:nth-child(2) {
+		width: calc(100% + 8px);
+		margin-left: -3px;
+		@include wood.plank(color-mix(in srgb, var(--wijk) 90%, #000), 0px, 1px);
+	}
+	&:nth-child(3) {
+		width: calc(100% + 17px);
+		margin-left: -9px;
+		@include wood.plank(color-mix(in srgb, var(--wijk) 95%, #fff), 1px, 4px);
+	}
+	&:nth-child(4) {
+		width: calc(100% + 11px);
+		margin-left: -6px;
+		@include wood.plank(color-mix(in srgb, var(--wijk) 93%, #000), 3px, 0px);
+	}
 
-		// Same problem as the info band: the bar is a darkened wijk tone, so
-		// yellow's dark ink loses against it.
-		.theme-yellow & {
-			color: rgba(255, 255, 255, 0.8);
+	// The right-hand nail lets go and the board drops on the left one.
+	&:active {
+		transform: rotate(1.6deg);
+	}
+	&:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: -7px;
+	}
 
-			&.active {
-				color: #fff;
-			}
-		}
+	.material-icons {
+		display: flex;
+		flex: 0 0 auto;
+		font-size: 28px;
+	}
+	.home-plank-label {
+		flex: 1;
+		min-width: 0;
+	}
+	.home-plank-note {
+		font-family: var(--font-ui);
+		font-size: var(--t-small);
+		font-weight: 650;
 
-		&:active .material-icons {
-			transform: scale(0.86);
+		@media (max-width: 359px) {
+			display: none;
 		}
 	}
 }
 
-.theme-white .home .bottom-bar,
-.home.theme-white .bottom-bar {
-	background: var(--n-100);
-
-	.bottom-bar-btn {
-		color: var(--c-text-3);
-
-		&.active {
-			color: var(--c-text);
+// Once per session the hut is built: boards drop into place, then the roof.
+.home.is-building {
+	.home-plank {
+		animation: plankDrop 260ms cubic-bezier(0.3, 0, 0.3, 1.25) both;
+	}
+	@for $i from 1 through 4 {
+		.home-plank:nth-child(#{$i}) {
+			animation-delay: #{(4 - $i) * 45}ms;
 		}
+	}
+	.home-roof {
+		animation: roofDrop 300ms 160ms cubic-bezier(0.3, 0, 0.3, 1.15) both;
+	}
+}
+
+@keyframes plankDrop {
+	from {
+		opacity: 0;
+		transform: translateY(-70px) rotate(-5deg);
+	}
+}
+@keyframes roofDrop {
+	from {
+		opacity: 0;
+		transform: translateY(-120px);
 	}
 }

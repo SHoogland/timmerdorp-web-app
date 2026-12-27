@@ -291,9 +291,9 @@ body.page-with-blue-background,
 body.page-with-red-background {
 	.auth-page button.big.auth-secondary,
 	.auth-page .form > button.auth-secondary {
-		background: rgba(255, 255, 255, 0.16);
-		color: var(--n-0);
-		box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+		--btn-edge: inset 0 0 0 2px #fff;
+		background: transparent;
+		color: #fff;
 	}
 
 	.auth-page .auth-copy {
@@ -323,5 +323,18 @@ body.page-with-red-background {
 		.card-text {
 			color: rgba(255, 255, 255, 0.86);
 		}
+	}
+}
+
+.auth-login {
+	padding-top: var(--safe-top);
+
+	.gable {
+		// Shows roof, faces and sign; leaves the form above the keyboard.
+		height: auto;
+		aspect-ratio: 406 / 262;
+	}
+	.card {
+		max-width: none;
 	}
 }

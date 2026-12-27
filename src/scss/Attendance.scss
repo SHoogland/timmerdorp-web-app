@@ -1,325 +1,107 @@
-// =============================================================
-//  Aanwezigheid
-//  The highest-frequency screen of the event: type three digits,
-//  read one name, hit one big button. Everything here is sized for
-//  a thumb, in sunlight, while standing up.
-// =============================================================
+@use "numberplate";
 
 .attendance-page {
 	display: flex;
 	flex-direction: column;
-	gap: var(--s-5);
-
-	// Fill the viewport so the action rail always lands at the bottom
-	// of the screen, even when only the input is on the page.
+	gap: var(--s-6);
 	min-height: calc(100dvh - var(--appbar-h) - var(--safe-top) - var(--s-5));
-	// Cancel the shell's bottom padding so the rail sits flush.
 	margin-bottom: calc(-1 * (var(--s-8) + var(--safe-bottom)));
 
-	.attendance-day {
-		margin: 0;
-		font-size: var(--t-h2);
-		color: var(--c-text);
+	.attendance-band {
+		@include numberplate.band;
+	}
+	.attendance-input[type="tel"] {
+		@include numberplate.digits(3.75rem);
+		height: 88px;
 	}
 
-	// ---- Number entry -----------------------------------------
-
-	.attendance-entry {
-		label {
-			text-align: center;
-			margin-bottom: var(--s-2);
-		}
-	}
-
-	.attendance-input {
-		width: 100%;
-		height: 78px;
-		min-height: 78px;
-		padding: 0;
-		text-align: center;
-		font-size: 2.5rem;
-		font-weight: 700;
-		line-height: 1;
-		// Wide tracking keeps the three digits legible at a glance.
-		letter-spacing: 0.2em;
-		// Half the tracking back, so the trailing gap does not pull the
-		// digits off-centre.
-		text-indent: 0.1em;
-		font-variant-numeric: tabular-nums;
-		border-radius: var(--r-lg);
-		box-shadow: var(--e-1);
-		caret-color: var(--wijk);
-
-		&::placeholder {
-			color: var(--n-300);
-			font-weight: 700;
-		}
-	}
-
-	// ---- Result slot ------------------------------------------
-	// Collapses entirely when nothing has been searched yet, so the
-	// flex gap does not leave a hole above the action rail.
 	.attendance-slot:empty {
 		display: none;
 	}
 
 	.attendance-loading {
-		display: flex;
-		align-items: center;
-		gap: var(--s-2);
-		padding: var(--s-3) var(--s-4);
-		background: var(--c-surface);
-		border: 1px solid var(--c-border);
-		border-radius: var(--r-lg);
-		box-shadow: var(--e-1);
-
-		.loading-icon {
-			width: auto;
-			flex: 0 0 auto;
-			padding: 0;
-
-			img {
-				width: 52px;
-				height: 42px;
-			}
-		}
+		text-align: center;
 
 		p {
-			margin: 0;
 			font-weight: 600;
-			color: var(--c-text-2);
 		}
 	}
 
+	// The child, standing next to their hut.
 	.attendance-result {
-		padding: var(--s-5);
-		background: var(--c-surface);
-		border: 1px solid var(--c-border);
-		border-radius: var(--r-lg);
-		box-shadow: var(--e-2);
-		animation: fadeUp var(--d-2) var(--ease) both;
-	}
-
-	// The name is the thing the volunteer is actually checking.
-	.attendance-name {
-		margin: 0 0 var(--s-4);
-		font-size: clamp(1.75rem, 8vw, 2.25rem);
-		color: var(--c-text);
-		overflow-wrap: anywhere;
-	}
-
-	.attendance-facts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--s-2);
-		margin-bottom: var(--s-4);
-	}
-
-	.attendance-fact {
-		flex: 1 1 140px;
-		min-width: 0;
-		padding: var(--s-3);
-		background: var(--c-surface-2);
-		border: 1px solid var(--c-border);
-		border-radius: var(--r-md);
-
-		// One of the few places all four wijk colours can appear at once, so
-		// the raw hue tokens are used directly rather than --wijk.
-		&.is-wijk {
-			background: var(--hut-soft);
-			border-color: color-mix(in srgb, var(--hut) 35%, transparent);
-
-			.fact-label {
-				color: var(--hut-ink);
-				opacity: 0.75;
-			}
-
-			.fact-value {
-				color: var(--hut-ink);
-			}
-		}
-
-		&.hut-yellow {
-			--hut: var(--yellow);
-			--hut-soft: var(--yellow-soft);
-			--hut-ink: var(--yellow-ink);
-		}
-		&.hut-red {
-			--hut: var(--red);
-			--hut-soft: var(--red-soft);
-			--hut-ink: var(--red-ink);
-		}
-		&.hut-blue {
-			--hut: var(--blue);
-			--hut-soft: var(--blue-soft);
-			--hut-ink: var(--blue-ink);
-		}
-		&.hut-green {
-			--hut: var(--green);
-			--hut-soft: var(--green-soft);
-			--hut-ink: var(--green-ink);
-		}
-		&.hut-onbekend {
-			--hut: var(--n-400);
-			--hut-soft: var(--c-surface-sunken);
-			--hut-ink: var(--c-text-2);
-		}
-	}
-
-	.fact-label {
-		display: block;
-		font-size: var(--t-small);
-		font-weight: 600;
-		color: var(--c-text-2);
-		margin-bottom: var(--s-1);
-	}
-
-	.fact-value {
 		display: flex;
 		align-items: center;
-		gap: var(--s-2);
-		font-size: 1.375rem;
-		font-weight: 700;
-		line-height: 1.2;
-		color: var(--c-text);
-		font-variant-numeric: tabular-nums;
-
-		&.is-empty {
-			font-size: var(--t-body);
-			font-weight: 600;
-			color: var(--c-text-3);
-		}
+		gap: var(--s-5);
+		padding: var(--s-5);
+		background: var(--c-surface);
+		border-radius: var(--r-lg);
+		box-shadow: var(--e-2);
 	}
-
-	// A hut number encodes its wijk in the first digit, so this is the
-	// one place all four wijk colours legitimately appear at once.
-	.hut-dot {
-		flex: 0 0 auto;
-		width: 12px;
-		height: 12px;
-		border-radius: var(--r-full);
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-text) 16%, transparent);
-
-		&.hut-yellow {
-			background: var(--yellow);
-		}
-		&.hut-red {
-			background: var(--red);
-		}
-		&.hut-blue {
-			background: var(--blue);
-		}
-		&.hut-green {
-			background: var(--green);
-		}
-		&.hut-onbekend {
-			background: var(--n-300);
-		}
+	.attendance-child {
+		flex: 1;
+		min-width: 0;
 	}
-
-	// ---- Presence state ----------------------------------------
-	// Icon + word + colour, so it still reads in glare or without
-	// colour vision.
+	.attendance-name {
+		margin: 0 0 var(--s-2);
+		font-size: 1.75rem;
+		line-height: 1.08;
+		overflow-wrap: anywhere;
+	}
+	.attendance-nohut {
+		margin: 0 0 var(--s-1);
+	}
 	.attendance-presence {
 		display: flex;
 		align-items: center;
-		gap: var(--s-3);
-		min-height: var(--tap);
-		padding: var(--s-3) var(--s-4);
-		border-radius: var(--r-md);
+		gap: 6px;
+		margin: 0;
+		font-weight: 700;
 
 		svg {
 			flex: 0 0 auto;
-			width: 28px;
-			height: 28px;
+			width: 22px;
+			height: 22px;
 		}
-
-		.presence-copy {
-			min-width: 0;
-		}
-
-		.presence-label {
-			display: block;
-			font-size: var(--t-small);
-			font-weight: 600;
-		}
-
-		.presence-value {
-			display: block;
-			font-size: 1.25rem;
-			font-weight: 700;
-			line-height: 1.2;
-		}
-
 		&.is-present {
-			background: var(--green-soft);
-			color: var(--green-ink);
-		}
-
-		&.is-absent {
-			background: var(--c-surface-sunken);
-			color: var(--c-text-2);
-
-			.presence-value {
-				color: var(--c-text);
-			}
+			color: var(--green-deep);
 		}
 	}
-
-	// ---- Not found ---------------------------------------------
 
 	.attendance-error {
 		margin: 0;
 		max-width: none;
-		animation: fadeUp var(--d-2) var(--ease) both;
 
 		.card-header {
 			margin: 0;
 		}
 	}
 
-	// ---- Action rail -------------------------------------------
-	// Sticks to the bottom of the screen so the primary action is
-	// always under a thumb, however long the page gets.
 	.attendance-actionbar {
 		position: sticky;
 		bottom: 0;
-		margin-top: auto;
-		// Bleed past the page gutter so the frosted panel spans the shell.
-		margin-left: calc(-1 * var(--gutter));
-		margin-right: calc(-1 * var(--gutter));
-		padding: var(--s-4) var(--gutter) calc(var(--s-4) + var(--safe-bottom));
-		background: color-mix(in srgb, var(--c-bg) 86%, transparent);
-		backdrop-filter: saturate(180%) blur(16px);
-		-webkit-backdrop-filter: saturate(180%) blur(16px);
-		border-top: 1px solid var(--c-border);
+		margin: auto calc(-1 * var(--gutter)) 0;
+		padding: var(--s-4) var(--gutter) calc(var(--s-5) + var(--safe-bottom));
+		background: var(--c-bg);
 	}
-
 	.attendance-action {
-		width: 100%;
-		min-height: 58px;
-		font-size: 1.125rem;
-		border-radius: var(--r-lg);
-		box-shadow: var(--e-2);
+		min-height: 72px;
+		font-size: 1.5rem;
 
 		&:disabled {
-			box-shadow: none;
+			opacity: 1;
+			background: var(--c-border);
+			color: var(--c-text-2);
+			--btn-edge: none;
+		}
+		&.with-loading-icon:disabled,
+		&.is-saved:disabled {
+			background: var(--green);
+			color: #fff;
 		}
 	}
 
-	// Shown when the page is opened outside Tuesday-Friday. Calm and
-	// explanatory: the old behaviour was an alert() plus a redirect home.
-	.attendance-closed {
-		margin-bottom: var(--s-5);
-		padding: var(--s-4);
-		border-radius: var(--r-lg);
-		background: var(--c-surface-sunken);
-		border-left: 4px solid var(--c-border-strong);
-
-		p {
-			margin: 0;
-			font-size: var(--t-small);
-			color: var(--c-text-2);
-		}
+	.attendance-closed p {
+		margin: 0;
+		font-size: 1.0625rem;
 	}
 }

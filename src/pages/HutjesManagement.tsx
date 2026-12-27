@@ -5,6 +5,9 @@ import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
+import { Roof } from '../components/Gable';
+import { BandBadge, HutBadge } from '../components/Badges';
+import hutWijk from '../utils/hutWijk';
 import generateGebeurtenisDescription from '../utils/generateGebeurtenisDescription';
 
 interface Ticket {
@@ -36,10 +39,9 @@ function HutjesManagement() {
 	const [addChildToHutIsLoading, setAddChildToHutIsLoading] = useState(false);
 	const [hutHistory, setHutHistory] = useState<Parse.Object[]>([]);
 
-	// Hut numbers encode their wijk in the first digit.
 	const hutTheme = (hutNr: string): string | undefined => {
-		if (!hutNr || hutNr.length < 1) return undefined;
-		return ({ '0': 'yellow', '1': 'red', '2': 'blue', '3': 'green' } as Record<string, string>)[hutNr[0]];
+		const wijk = hutWijk(hutNr);
+		return wijk === 'onbekend' ? undefined : wijk;
 	};
 
 	// hutNrOverride lets callers (vorige/volgende) search a specific hut
@@ -236,110 +238,89 @@ function HutjesManagement() {
 	return (
 		<Layout title='Hutjes beheren' theme={hutTheme(hutNummer)}>
 			<div className="hutjes-page">
-				<div className="hut-search">
-					<label htmlFor="hutNummerInput">Hutnummer zoeken</label>
-					<div className="hut-input-wrap">
-						<input
-							type="tel"
-							id="hutNummerInput"
-							className="hut-input"
-							title="Hutnummer"
-							maxLength={3}
-							onChange={changeHutNummer}
-							value={hutNummer}
-							placeholder="000"
-						/>
-						<LoadingIcon shown={loading} />
-					</div>
-
-					<div className="hut-nav">
-						<button
-							type="button"
-							className="btn-secondary hut-nav-btn"
-							onClick={() => goToAdjacentHut(-1)}
-							disabled={!canGoToPreviousHut}
-						>
-							<FaChevronLeft aria-hidden="true" />
-							Vorige
-						</button>
-						<button
-							type="button"
-							className="btn-secondary hut-nav-btn"
-							onClick={() => goToAdjacentHut(1)}
-							disabled={!canGoToNextHut}
-						>
-							Volgende
-							<FaChevronRight aria-hidden="true" />
-						</button>
-					</div>
-				</div>
-
-				{errorTitle && (
-					<div className="hut-error">
-						<h4>{errorTitle}</h4>
-						<p>{errorHelpText}</p>
-					</div>
-				)}
-
-				{hutIsOpen && (
-					<div className="section">
-						<div className="hut-summary">
-							<span className="hut-badge">{kidsInHut.length}</span>
-							<div className="hut-summary-text">
-								<h2>Kinderen in hut {hutNummer}</h2>
-								<p>Tik op een kind om het uit dit hutje te halen.</p>
-							</div>
+				<div className={`hut-house${hutIsOpen ? ' is-open' : ''}`}>
+					<Roof />
+					<div className="hut-wall">
+						<div className="hut-door">
+							<button
+								type="button"
+								className="hut-nav-btn"
+								aria-label="Vorige hut"
+								onClick={() => goToAdjacentHut(-1)}
+								disabled={!canGoToPreviousHut}
+							>
+								<FaChevronLeft aria-hidden="true" />
+								Vorige
+							</button>
+							<input
+								type="tel"
+								inputMode="numeric"
+								className="hut-input"
+								aria-label="Hutnummer"
+								maxLength={3}
+								onChange={changeHutNummer}
+								value={hutNummer}
+								placeholder="000"
+								autoFocus={!hutNummer}
+							/>
+							<button
+								type="button"
+								className="hut-nav-btn"
+								aria-label="Volgende hut"
+								onClick={() => goToAdjacentHut(1)}
+								disabled={!canGoToNextHut}
+							>
+								<FaChevronRight aria-hidden="true" />
+								Volgende
+							</button>
 						</div>
 
-						{kidsInHut.length > 0 ? (
-							<div className="kid-list">
+						{loading && <LoadingIcon shown={true} color={hutTheme(hutNummer) === 'yellow' ? undefined : 'white'} />}
+
+						{!loading && !hutIsOpen && !errorTitle && (
+							<p className="hut-hint">Vul een hutnummer in om te zien wie erin zit.</p>
+						)}
+
+						{errorTitle && (
+							<div className="hut-error" role="alert">
+								<b>{errorTitle}</b>
+								<p>{errorHelpText}</p>
+							</div>
+						)}
+
+						{hutIsOpen && !loading && (
+							<>
+								<h2 className="hut-count">
+									{kidsInHut.length === 0 ? 'Deze hut is nog leeg' : `${kidsInHut.length} ${kidsInHut.length === 1 ? 'kind' : 'kinderen'}`}
+								</h2>
 								{kidsInHut.map((kid) => (
-									<div
-										key={kid.id}
-										className="kid-item"
-										onClick={() => removeKidFromHut(kid)}
-									>
+									<div key={kid.id} className="kid-item">
 										<span className="kid-name">{kid.firstName} {kid.lastName}</span>
-										{kid.wristband && (
-											<span className="kid-meta">#{kid.wristband}</span>
-										)}
+										{kid.wristband && <BandBadge nr={kid.wristband} />}
 										<button
 											type="button"
 											className="kid-remove"
 											aria-label={`${kid.firstName} ${kid.lastName} uit hutje halen`}
-											onClick={(e) => {
-												e.stopPropagation();
-												removeKidFromHut(kid);
-											}}
+											onClick={() => removeKidFromHut(kid)}
 										>
 											&times;
 										</button>
 									</div>
 								))}
-							</div>
-						) : (
-							<div className="empty-state">
-								<p>Nog geen kinderen in hutje.</p>
-							</div>
+								<button onClick={() => setShowAddChildModal(true)} type="button" className="big add-child-btn">
+									Kind toevoegen
+								</button>
+							</>
 						)}
-
-						<button
-							onClick={() => setShowAddChildModal(true)}
-							type="button"
-							className="big add-child-btn"
-						>
-							<span className="add-child-plus">+</span>
-							Kind toevoegen aan hutje
-						</button>
 					</div>
-				)}
+				</div>
 
 				{hutIsOpen && (
 					<div className="hut-history">
-						<h2 className="section-title">Hut-geschiedenis</h2>
+						<h2 className="section-title">Geschiedenis</h2>
 						{hutHistory.length === 0 ? (
 							<div className="empty-state">
-								<p>Er zijn nog geen kinderen toegevoegd/verwijderd uit deze hut.</p>
+								<p>Er is nog niemand toegevoegd aan of verwijderd uit deze hut.</p>
 							</div>
 						) : (
 							<div className="history-list">
@@ -358,7 +339,7 @@ function HutjesManagement() {
 					<div className="modal-overlay" onClick={closeModal}>
 						<div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
 							<div className="modal-header">
-								<h2>Kind toevoegen aan hutje {hutNummer}</h2>
+								<h2>Toevoegen aan hutje {hutNummer}</h2>
 								<button
 									type="button"
 									className="modal-close"
@@ -370,33 +351,31 @@ function HutjesManagement() {
 							</div>
 
 							<div className="modal-body">
-								<label htmlFor="hutjeChildSearch">Zoek op naam of polsbandnummer:</label>
+								<label htmlFor="hutjeChildSearch">Naam of polsbandnummer</label>
 								<input
 									type="text"
 									id="hutjeChildSearch"
 									className={`child-search-input${searchTerm.length >= 2 ? ' is-active' : ''}`}
 									value={searchTerm}
 									onChange={(e) => setSearchTerm(e.target.value)}
-									placeholder="Voer naam of nummer in..."
+									placeholder="Bijvoorbeeld Noor of 142"
+									autoFocus
 								/>
 								<LoadingIcon shown={searchLoading} />
 
 								{/* Search Results */}
 								{searchResults.length > 0 && (
 									<div className="result-section">
-										<h3>Zoekresultaten:</h3>
 										<div className="result-list">
 											{searchResults.map((result, index) => (
 												<div key={index} className="result-item">
+													<HutBadge nr={result.ticket.hutNr} />
 													<div className="result-info">
 														<span
 															className="result-name"
 															dangerouslySetInnerHTML={{ __html: result.highlightedText }}
 														/>
-														<span className="result-meta">
-															#{result.ticket.wristband}
-															{result.ticket.hutNr && ` (hut ${result.ticket.hutNr})`}
-														</span>
+														<BandBadge nr={result.ticket.wristband} />
 													</div>
 													<button
 														type="button"

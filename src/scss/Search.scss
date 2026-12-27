@@ -1,51 +1,11 @@
-@use "vars";
-
-// =============================================================
-//  Zoek kinderen
-//  The search field is the page: it sticks under the app bar and
-//  the results scroll underneath it.
-// =============================================================
-
 .search-page {
-	// Per-hut colour dot. One of the few views that shows all four
-	// wijk colours at once, so the raw palette is allowed here.
-	.wijk-yellow {
-		--hut: var(--yellow);
-		--hut-soft: var(--yellow-soft);
-		--hut-ink: var(--yellow-ink);
-	}
-	.wijk-red {
-		--hut: var(--red);
-		--hut-soft: var(--red-soft);
-		--hut-ink: var(--red-ink);
-	}
-	.wijk-blue {
-		--hut: var(--blue);
-		--hut-soft: var(--blue-soft);
-		--hut-ink: var(--blue-ink);
-	}
-	.wijk-green {
-		--hut: var(--green);
-		--hut-soft: var(--green-soft);
-		--hut-ink: var(--green-ink);
-	}
-	.wijk-onbekend {
-		--hut: var(--c-border-strong);
-		--hut-soft: var(--c-surface-sunken);
-		--hut-ink: var(--c-text-2);
-	}
-
-	// ---- Sticky search bar -------------------------------------
 	.search-bar {
 		position: sticky;
-		// Sits directly under the app bar, which is itself sticky.
 		top: calc(var(--appbar-h) + var(--safe-top));
 		z-index: 30;
-		// Full-bleed so results do not peek out beside the bar.
-		margin: calc(var(--s-5) * -1) calc(var(--gutter) * -1) var(--s-5);
-		padding: var(--s-3) var(--gutter);
+		margin: calc(var(--s-5) * -1) calc(var(--gutter) * -1) var(--s-3);
+		padding: var(--s-4) var(--gutter) var(--s-3);
 		background: var(--c-bg);
-		border-bottom: 1px solid var(--c-border);
 	}
 
 	.search-field {
@@ -57,154 +17,66 @@
 			top: 50%;
 			transform: translateY(-50%);
 			display: flex;
-			font-size: 22px;
-			color: var(--c-text-3);
+			font-size: 26px;
+			color: var(--wijk-ink);
 			pointer-events: none;
-			transition: color var(--d-2) var(--ease);
 		}
 
 		input[type="search"] {
-			-webkit-appearance: none;
 			appearance: none;
-			min-height: 56px;
-			padding-left: var(--s-12);
-			padding-right: var(--s-4);
-			border-radius: var(--r-full);
-			font-size: 1.0625rem;
+			min-height: 60px;
+			padding-left: 54px;
+			font-size: 1.1875rem;
 			font-weight: 600;
-			box-shadow: var(--e-1);
 
 			&::-webkit-search-cancel-button,
 			&::-webkit-search-decoration {
 				-webkit-appearance: none;
 			}
-
-			&::placeholder {
-				font-weight: 500;
-			}
-		}
-
-		&:focus-within .search-field-icon {
-			color: var(--wijk);
 		}
 	}
 
-	// ---- Results -----------------------------------------------
 	.result-list {
 		display: flex;
 		flex-direction: column;
-		gap: var(--s-2);
+		gap: var(--s-3);
 	}
 
 	.result-card {
-		display: flex;
-		align-items: center;
-		gap: var(--s-3);
+		--btn-edge: var(--e-1);
+		justify-content: flex-start;
+		gap: var(--s-4);
 		width: 100%;
-		min-height: 72px;
-		padding: var(--s-3) var(--s-4);
+		min-height: 80px;
+		padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3);
 		text-align: left;
 		background: var(--c-surface);
 		color: var(--c-text);
-		border-radius: var(--r-lg);
-		border-left: 4px solid var(--hut, var(--c-border-strong));
-		box-shadow: var(--e-1);
-		font-weight: 400;
-
-		&:hover {
-			background: var(--c-surface-2);
-			box-shadow: var(--e-2);
-		}
 
 		.result-main {
 			flex: 1;
 			min-width: 0;
 			display: flex;
 			flex-direction: column;
-			gap: var(--s-2);
+			align-items: flex-start;
+			gap: 6px;
 		}
-
 		.result-name {
-			font-size: var(--t-h3);
-			font-weight: 700;
-			line-height: 1.2;
-			letter-spacing: -0.01em;
-			color: var(--c-text);
-			// Long double names wrap rather than overflow the card.
+			font-family: var(--font-display);
+			font-size: 1.25rem;
+			line-height: 1.15;
 			overflow-wrap: anywhere;
-		}
-
-		.result-meta {
-			display: flex;
-			flex-wrap: wrap;
-			gap: var(--s-2);
-		}
-
-		.chip {
-			display: inline-flex;
-			align-items: baseline;
-			gap: var(--s-1);
-			padding: 2px var(--s-2);
-			border-radius: var(--r-full);
-			background: var(--c-surface-sunken);
-			font-size: var(--t-micro);
-			line-height: 1.5;
-			color: var(--c-text-2);
-
-			.chip-value {
-				font-weight: 700;
-				color: var(--c-text);
-			}
-
-			// The hut chip carries the wijk colour, so the dot on the
-			// left edge is repeated where the number actually is.
-			&:last-child {
-				background: var(--hut-soft, var(--c-surface-sunken));
-				color: var(--hut-ink, var(--c-text-2));
-
-				.chip-value {
-					color: var(--hut-ink, var(--c-text));
-				}
-			}
-		}
-
-		// A chevron, not an info badge: tapping the row navigates, so the
-		// affordance should say "goes somewhere", quietly.
-		.result-icon {
-			display: flex;
-			flex: 0 0 auto;
-			width: 14px;
-			height: 14px;
-			color: var(--c-border-strong);
-			transition: transform var(--d-2) var(--ease);
-		}
-
-		&:active .result-icon {
-			transform: translateX(2px);
-		}
-
-		// Shown when a child has neither a wristband nor a hut yet.
-		.chip.chip-empty {
-			background: transparent;
-			padding-left: 0;
-			color: var(--c-text-3);
-			font-weight: 550;
-			font-style: italic;
 		}
 	}
 
-	// ---- Error --------------------------------------------------
 	.search-error {
 		padding: var(--s-4);
-		border-radius: var(--r-lg);
+		border-radius: var(--r-md);
 		background: var(--red-soft);
 		color: var(--red-ink);
-		font-size: var(--t-small);
 
 		b {
 			display: block;
-			margin-bottom: var(--s-1);
-			font-size: var(--t-body);
 		}
 	}
 }

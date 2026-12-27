@@ -1,4 +1,4 @@
-@use "vars";
+@use "wood";
 
 // =============================================================
 //  Wijk picker
@@ -7,100 +7,46 @@
 // =============================================================
 
 .wijk-grid {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: var(--s-3);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
 	width: 100%;
 	max-width: 420px;
 	margin: 0 auto;
 }
 
-.wijk-option {
-	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	text-align: center;
-	min-height: 96px;
-	padding: var(--s-4);
-	border-radius: var(--r-lg);
-	background: var(--swatch);
-	color: var(--swatch-ink, #fff);
+.wijk-grid .wijk-option {
+	--btn-edge: none;
+	justify-content: space-between;
+	width: 100%;
+	min-height: 72px;
+	padding: 0 40px 4px 36px;
+	border-radius: 0;
 	font-family: var(--font-display);
-	font-size: 1.25rem;
-	font-weight: 700;
-	letter-spacing: 0.01em;
-	box-shadow: inset 0 0 0 3px transparent;
-	transition:
-		box-shadow var(--d-2) var(--ease),
-		transform var(--d-2) var(--ease);
+	font-size: 1.375rem;
+	color: var(--swatch-ink, #fff);
+	@include wood.plank(var(--swatch), 2px, 3px);
 
-	&:active {
-		transform: scale(0.97);
+	&:nth-child(2n) {
+		clip-path: polygon(0 2px, calc(100% - 1px) 0, calc(100% - 4px) 100%, 3px 100%);
 	}
-
-	// The currently active wijk, so the page shows where you already are.
-	&.is-current {
-		box-shadow:
-			inset 0 0 0 3px var(--c-surface),
-			0 8px 24px -10px rgba(40, 32, 20, 0.55);
+	&:focus-visible {
+		outline-color: currentColor;
+		outline-offset: -7px;
 	}
 
 	.wijk-check {
-		position: absolute;
-		top: var(--s-2);
-		right: var(--s-2);
 		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 24px;
-		height: 24px;
-		border-radius: var(--r-full);
-		background: var(--c-surface);
-		color: var(--n-900);
-		font-size: 11px;
+		font-size: 22px;
 	}
 
-	&.blue {
-		--swatch: var(--blue);
-	}
-	&.green {
-		--swatch: var(--green);
-	}
-	&.red {
-		--swatch: var(--red);
-	}
-	&.yellow {
-		--swatch: var(--yellow);
-		--swatch-ink: var(--yellow-ink);
-	}
-	&.fuchsia {
-		--swatch: var(--fuchsia);
-	}
-
-	// Wit/EHBO gets the full width: it is the odd one out, and a white tile
-	// beside a coloured one otherwise reads as an empty slot.
-	&.white {
-		--swatch: var(--c-surface);
-		--swatch-ink: var(--n-900);
-		grid-column: span 2;
-		min-height: 68px;
-		box-shadow: inset 0 0 0 1px var(--c-border);
-
-		&.is-current {
-			box-shadow:
-				inset 0 0 0 3px var(--n-900),
-				0 8px 24px -10px rgba(40, 32, 20, 0.55);
-		}
-
-		.wijk-check {
-			background: var(--n-900);
-			color: var(--c-surface);
-		}
-	}
+	&.blue { --swatch: var(--blue); }
+	&.green { --swatch: var(--green); }
+	&.red { --swatch: var(--red); }
+	&.yellow { --swatch: var(--yellow); --swatch-ink: #3a2a03; }
+	&.fuchsia { --swatch: var(--fuchsia); }
+	&.white { --swatch: #fff; --swatch-ink: var(--n-900); }
 }
-
-// ---- "Wijk wijzigen" page --------------------------------------
 
 .wijk-page {
 	padding: var(--s-5) var(--gutter);
@@ -117,7 +63,7 @@
 	justify-content: center;
 	padding: var(--s-8) var(--gutter);
 	padding-bottom: calc(var(--s-8) + var(--safe-bottom));
-	background: var(--n-900);
+	background: #17336b;
 	color: #fff;
 	transition: opacity var(--d-3) var(--ease);
 
@@ -136,13 +82,10 @@
 
 	.wijk-choice-sub {
 		text-align: center;
-		color: rgba(255, 255, 255, 0.6);
+		color: rgba(255, 255, 255, 0.85);
 		margin-bottom: var(--s-8);
 	}
 
 	// On the dark overlay the "current" ring would be invisible against
 	// white tiles, and nothing is selected yet anyway.
-	.wijk-option.white {
-		box-shadow: none;
-	}
 }

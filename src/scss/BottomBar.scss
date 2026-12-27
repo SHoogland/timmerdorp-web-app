@@ -1,78 +1,55 @@
-@use "vars";
-
-// =============================================================
-//  Tab bar
-//  A frosted neutral surface rather than a slab of wijk colour:
-//  it keeps the accent meaningful (only the active tab wears it)
-//  and stops the bar competing with page content.
-// =============================================================
-
+// The ground the hut stands on.
 .bottom-bar {
-	position: fixed;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	z-index: 60;
 	display: flex;
 	align-items: stretch;
+	width: 100%;
 	height: var(--tabbar-total);
-	padding-bottom: var(--safe-bottom);
-	background: color-mix(in srgb, var(--c-surface) 82%, transparent);
-	backdrop-filter: saturate(180%) blur(20px);
-	-webkit-backdrop-filter: saturate(180%) blur(20px);
-	border-top: 1px solid var(--c-border);
+	padding: 0 var(--s-1) var(--safe-bottom);
+	background: var(--wijk-ink);
 }
 
 .bottom-bar-btn {
+	--btn-edge: none;
 	flex: 1;
+	position: relative;
 	min-width: 0;
-	min-height: 0;
-	display: flex;
 	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 3px;
-	padding: 0 var(--s-1);
+	gap: 5px;
+	padding: 0;
 	background: transparent;
-	border-radius: 0;
-	color: var(--c-text-3);
-	transition: color var(--d-2) var(--ease);
+	color: #fff;
 
 	.material-icons {
-		font-size: 22px;
-		transition: transform var(--d-2) var(--ease-spring);
+		display: flex;
+		font-size: 24px;
+	}
+
+	.bottom-bar-count {
+		position: absolute;
+		top: 7px;
+		left: calc(50% + 7px);
+		min-width: 19px;
+		padding: 0 5px;
+		border-radius: 10px;
+		background: var(--pine-light);
+		color: var(--pine-ink);
+		font-size: 0.8125rem;
+		font-weight: 750;
+		line-height: 19px;
 	}
 
 	.bottom-bar-label {
-		font-size: 0.625rem;
-		font-weight: 650;
-		letter-spacing: 0.01em;
+		font-size: 0.8125rem;
+		font-weight: 600;
 		line-height: 1;
-		max-width: 100%;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
 
-	&:active {
-		transform: none;
-
-		.material-icons {
-			transform: scale(0.86);
+		@media (max-width: 359px) {
+			font-size: 0.6875rem;
 		}
 	}
 
-	&.active {
-		color: var(--wijk);
-	}
-
 	&:focus-visible {
-		outline: none;
-		background: var(--wijk-soft);
+		outline-color: #fff;
+		outline-offset: -4px;
 	}
-}
-
-// White/EHBO has no usable accent of its own — fall back to ink.
-.theme-white .bottom-bar-btn.active {
-	color: var(--c-text);
 }

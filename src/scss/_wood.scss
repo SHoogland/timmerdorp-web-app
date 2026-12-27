@@ -1,0 +1,11 @@
+// A painted board: grain, a nail at each end, a sawn (not quite square) end
+// and a darker lower edge for thickness. The edge is painted inside the
+// element because clip-path would cut a box-shadow off.
+@mixin plank($paint, $left: 0px, $right: 0px) {
+	background-color: $paint;
+	background-image: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0 5px, transparent 5px), var(--nail), var(--nail), var(--grain);
+	background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+	background-size: 100% 100%, 12px 12px, 12px 12px, 520px 80px;
+	background-position: 0 0, 9px 50%, calc(100% - 9px) 50%, 0 0;
+	clip-path: polygon($left 0, calc(100% - #{$right}) 1px, 100% 100%, 2px calc(100% - 1px));
+}

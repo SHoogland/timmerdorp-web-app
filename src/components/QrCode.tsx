@@ -45,7 +45,7 @@ const QrCode = (props: QrCodeProps) => {
 
     return (
         <>
-        {loading && <div>Loading...</div>}
+        {loading && <div>Camera starten…</div>}
         <div id="qrscanner" />
         </>
     );

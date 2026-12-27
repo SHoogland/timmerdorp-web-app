@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
+import Icon from '../components/Icon';
+import { MdPhone } from 'react-icons/md';
+import { BandBadge, HutBadge } from '../components/Badges';
 import { useNavigate } from 'react-router-dom';
 import generateGebeurtenisDescription from '../utils/generateGebeurtenisDescription';
 
@@ -48,15 +51,15 @@ function ViewTicket() {
 
 	const tableCategories = [
 		{
-			name: 'Gegevens Kind',
-			props: ['birthdate', 'opmerkingen', 'hasSole']
+			name: 'Kind',
+			props: ['birthdate', 'hasSole']
 		},
 		{
-			name: 'Gegevens huisarts',
+			name: 'Huisarts',
 			props: ['naam_huisarts', 'tel_huisarts']
 		},
 		{
-			name: 'Contactgegevens ouders/verzorgers',
+			name: 'Ouders/verzorgers',
 			props: ['tel1', 'tel2', 'parent_email']
 		},
 	];
@@ -122,22 +125,52 @@ function ViewTicket() {
 	const history = ticket.history || [];
 
 	return (
-		<Layout title="" noPadding={true} onBack={goBack} theme={getWijkThemeClass(ticket.hutNr).replace('theme-', '')}>
+		<Layout title="Ticket" noPadding={true} onBack={goBack} theme={getWijkThemeClass(ticket.hutNr).replace('theme-', '')}>
 			<LoadingIcon shown={loading} />
 			{!loading &&
 				<div className={'ticketCard ' + getWijkThemeClass(ticket.hutNr)}>
-					<h1 className="ticket-name">
-						{ticket.firstName} {ticket.lastName}
-					</h1>
-
-					<div className="ticket-subline">
-						{ticket.wristband
-							? <span className="ticket-chip">Bandje {ticket.wristband}</span>
-							: <span className="ticket-chip neutral">Nog geen bandje</span>}
-						{ticket.hutNr
-							? <span className="ticket-chip">Hutje {ticket.hutNr}</span>
-							: <span className="ticket-chip neutral">Nog geen hutje</span>}
+					<div className="ticket-head">
+						<HutBadge nr={ticket.hutNr} large />
+						<div>
+							<h1 className="ticket-name">{ticket.firstName} {ticket.lastName}</h1>
+							<BandBadge nr={ticket.wristband} />
+						</div>
 					</div>
+
+					<div className="ticket-actions">
+						<button
+							disabled={!ticket.wristband}
+							onClick={() => navigate('/aanwezigheid?bandje=' + ticket.wristband)}
+						>
+							<Icon name="how_to_reg" />
+							Aanwezigheid
+						</button>
+						{ticket.tel1 ? (
+							<a className="ticket-call" href={'tel:' + ticket.tel1}>
+								<MdPhone aria-hidden="true" />
+								Bel ouder
+							</a>
+						) : (
+							<button className="btn-neutral" disabled><MdPhone aria-hidden="true" />Geen nummer</button>
+						)}
+						<button
+							className="btn-neutral"
+							onClick={() => navigate('/polsbandje?ticket-id=' + ticket.id + '&origin=ticket')}
+						>
+							{ticket.wristband ? 'Ander polsbandje' : 'Polsbandje geven'}
+						</button>
+						<button
+							className="btn-neutral"
+							disabled={!ticket.hutNr}
+							onClick={() => navigate('/hutjes?hutNr=' + ticket.hutNr)}
+						>
+							Naar hutje
+						</button>
+					</div>
+
+					{ticket.opmerkingen && (
+						<p className="ticket-remark"><b>Opmerking:</b> {ticket.opmerkingen}</p>
+					)}
 
 					{tableCategories.map((cat) => (
 						<div className="ticket-group" key={cat.name}>
@@ -149,6 +182,12 @@ function ViewTicket() {
 							</table>
 						</div>
 					))}
+
+					{canEditTickets && (
+						<button className="btn-neutral block ticket-edit-btn" onClick={() => navigate('/bewerk-ticket?ticket-id=' + ticket.id)}>
+							Gegevens bewerken
+						</button>
+					)}
 
 					<div className="ticket-group">
 						<h3>Gebeurtenissen</h3>
@@ -163,46 +202,10 @@ function ViewTicket() {
 							: (
 								<div className="panel">
 									<div className="empty-state">
-										<p>nog geen gebeurtenissen over dit kind gevonden</p>
+										<p>Er is nog niets gebeurd met dit kind.</p>
 									</div>
 								</div>
 							)}
-					</div>
-
-					<div className="ticket-actions">
-						{canEditTickets && (
-							<button
-								className="span-2"
-								onClick={() => navigate('/bewerk-ticket?ticket-id=' + ticket.id)}
-							>
-								Bewerken
-							</button>
-						)}
-						<button
-							className="btn-secondary"
-							onClick={() => navigate('/polsbandje?ticket-id=' + ticket.id + '&origin=ticket')}
-						>
-							Polsbandje wijzigen
-						</button>
-						<button
-							className="btn-secondary"
-							disabled={!ticket.hutNr}
-							onClick={() => navigate('/hutjes?hutNr=' + ticket.hutNr)}
-						>
-							Naar hutje
-						</button>
-						<button
-							className="btn-secondary"
-							onClick={() => navigate('/aanwezigheid?bandje=' + ticket.wristband)}
-						>
-							Naar aanwezigheid
-						</button>
-						<button
-							className="btn-neutral"
-							onClick={() => navigate('/')}
-						>
-							Terug naar homepagina
-						</button>
 					</div>
 				</div>}
 		</Layout >

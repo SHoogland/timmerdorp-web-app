@@ -1,0 +1,56 @@
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.hut-badge-house {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: flex-end;
+	justify-content: center;
+	width: 54px;
+	height: 54px;
+	padding-bottom: 8px;
+	font-family: var(--font-display);
+	font-size: 1.1875rem;
+	line-height: 1;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.2) 0 4px, transparent 4px), var(--hut);
+	color: var(--on-hut);
+	clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%);
+
+	&.is-large {
+		width: 96px;
+		height: 96px;
+		padding-bottom: 16px;
+		font-size: 2.125rem;
+	}
+}
+
+.band-badge {
+	display: inline-flex;
+	align-items: center;
+	height: 28px;
+	// Room on the left for the two holes of the clasp.
+	padding: 0 12px 0 30px;
+	border-radius: 5px 14px 14px 5px;
+	font-family: var(--font-display);
+	font-size: 1rem;
+	line-height: 1;
+	color: var(--n-900);
+	background:
+		radial-gradient(circle at 10px 50%, var(--c-surface) 0 3px, transparent 3.5px),
+		radial-gradient(circle at 20px 50%, var(--c-surface) 0 3px, transparent 3.5px),
+		var(--n-200);
+
+	&.is-empty {
+		padding-left: 0;
+		background: none;
+		font-family: var(--font-ui);
+		font-size: 0.9375rem;
+		color: var(--c-text-3);
+	}
+}

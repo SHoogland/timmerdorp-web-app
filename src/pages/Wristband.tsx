@@ -221,7 +221,7 @@ function Wristband() {
 
 				{wristbandSuggestions[0] != '' && <p className="wristband-suggestions"><b>Wil je soms <a onClick={() => saveWristband(wristbandSuggestions[0])}>bandje {wristbandSuggestions[0]}</a> of <a onClick={() => saveWristband(wristbandSuggestions[1])}>bandje {wristbandSuggestions[1]}</a> toewijzen?</b></p>}
 				<div className="wristband-entry">
-					<input
+					<span className="wristband-band"><span className="band-window"><input
 						type="number"
 						maxLength={3}
 						title="Polsbandnummer"
@@ -231,7 +231,8 @@ function Wristband() {
 						onKeyUp={(e) => e.key == 'Enter' ? saveWristband() : null}
 						placeholder="000"
 						className="wristband-number"
-					/>
+						aria-label="Polsbandnummer"
+					/></span></span>
 					<button
 						onClick={() => saveWristband()}
 						className="big"

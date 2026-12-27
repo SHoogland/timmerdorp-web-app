@@ -1,3 +1,4 @@
+@use "numberplate";
 @use "vars";
 
 // =============================================================
@@ -15,42 +16,33 @@
 	padding: 0 var(--gutter) calc(var(--s-10) + var(--safe-bottom));
 }
 
-.ticket-name {
-	margin: var(--s-2) 0 var(--s-1);
-	font-family: var(--font-display);
-	font-size: 1.875rem;
-	line-height: 1.1;
-	letter-spacing: 0.005em;
-}
-
-.ticket-subline {
+.ticket-head {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--s-2);
-	margin-bottom: var(--s-6);
+	gap: var(--s-5);
+	margin: var(--s-1) 0 var(--s-5);
 }
 
-.ticket-chip {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--s-1);
-	height: 30px;
-	padding: 0 var(--s-3);
-	border-radius: var(--r-full);
-	background: var(--wijk-soft);
-	color: var(--wijk-ink);
-	font-size: var(--t-micro);
-	font-weight: 700;
-	font-variant-numeric: tabular-nums;
-
-	&.neutral {
-		background: var(--c-surface-sunken);
-		color: var(--c-text-2);
-	}
+.ticket-name {
+	margin: 0 0 var(--s-2);
+	font-size: 1.875rem;
+	line-height: 1.08;
+	overflow-wrap: anywhere;
 }
 
-// ---- Property groups ------------------------------------------
+// An allergy must not be something you scroll past.
+.ticket-remark {
+	margin: 0 0 var(--s-6);
+	padding: var(--s-4);
+	border-radius: var(--r-md);
+	background: var(--yellow);
+	color: var(--n-900);
+	font-size: 1.0625rem;
+}
+
+.ticket-edit-btn {
+	margin-bottom: var(--s-8);
+}
 
 .ticket-group {
 	margin-bottom: var(--s-6);
@@ -88,8 +80,8 @@
 	// Label column stays narrow and quiet; the value is what matters.
 	td:first-child {
 		width: 42%;
-		color: var(--c-text-3);
-		font-weight: 600;
+		color: var(--c-text-2);
+		font-weight: 500;
 	}
 
 	td:last-child {
@@ -104,8 +96,8 @@
 	}
 
 	a {
-		color: var(--wijk);
-		font-weight: 650;
+		display: inline-block;
+		padding: 4px 0;
 	}
 }
 
@@ -242,16 +234,30 @@
 .ticket-actions {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
-	gap: var(--s-2);
-	margin-top: var(--s-8);
+	gap: var(--s-3);
+	margin-bottom: var(--s-6);
 
-	button {
-		min-height: 50px;
-		font-size: var(--t-small);
+	button,
+	.ticket-call {
+		min-height: 56px;
+		padding: 0 var(--s-2);
 	}
-
-	.span-2 {
-		grid-column: span 2;
+	svg {
+		width: 22px;
+		height: 22px;
+	}
+	.material-icons {
+		display: flex;
+	}
+	.ticket-call {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--s-2);
+		border-radius: var(--r-md);
+		background: var(--wijk-ink);
+		color: #fff;
+		text-decoration: none;
 	}
 }
 
@@ -343,31 +349,25 @@
 
 	td:first-child {
 		width: 44%;
-		color: var(--c-text-3);
-		font-weight: 600;
+		color: var(--c-text-2);
+		font-weight: 500;
 	}
 }
 
 .wristband-entry {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--s-3);
 	max-width: 480px;
 	margin: 0 auto;
 
-	.wristband-number {
-		width: 108px;
-		min-width: 108px;
-		height: 60px;
-		min-height: 60px;
-		font-size: 1.75rem;
-		border-radius: var(--r-lg);
+	.wristband-band {
+		@include numberplate.band;
 	}
-
+	.wristband-number[type="number"] {
+		@include numberplate.digits(3.5rem);
+		height: 80px;
+	}
 	button.big {
-		width: auto;
-		flex: 1;
-		min-height: 60px;
+		min-height: 66px;
+		margin-top: var(--s-4);
+		font-size: 1.375rem;
 	}
 }
