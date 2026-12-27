@@ -85,6 +85,10 @@ h6 {
 	font-weight: 700;
 	line-height: 1.2;
 	color: var(--c-text);
+	// The face sits high in its line; this puts capitals in the middle, so a
+	// heading lines up with the icon or button beside it.
+	position: relative;
+	top: var(--display-drop);
 }
 
 h1 {

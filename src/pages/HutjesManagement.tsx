@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import Layout from '../layouts/layout';
+import useBack from '../utils/useBack';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
-import Roof from '../components/Roof';
+import HutFront from '../components/HutFront';
 import { BandBadge, HutBadge } from '../components/Badges';
 import hutWijk from '../utils/hutWijk';
 import generateGebeurtenisDescription from '../utils/generateGebeurtenisDescription';
@@ -32,7 +33,12 @@ function HutjesManagement() {
 	const [errorTitle, setErrorTitle] = useState('');
 	const [errorHelpText, setErrorHelpText] = useState('');
 	const [lastSearchedHut, setLastSearchedHut] = useState('');
-	const [showAddChildModal, setShowAddChildModal] = useState(false);
+	// Opening the sheet is a step in the history, so the phone's back button
+	// closes it instead of leaving the page.
+	const navigate = useNavigate();
+	const location = useLocation();
+	const addingChild = !!location.state?.addingChild;
+	const closeModal = useBack();
 	const [searchTerm, setSearchTerm] = useState('');
 	const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
 	const [searchLoading, setSearchLoading] = useState(false);
@@ -224,8 +230,8 @@ function HutjesManagement() {
 		}
 	};
 
-	const closeModal = () => {
-		setShowAddChildModal(false);
+	const openModal = () => {
+		navigate(location.pathname + location.search, { state: { addingChild: true } });
 		setSearchTerm('');
 		setSearchResults([]);
 	};
@@ -238,8 +244,10 @@ function HutjesManagement() {
 	return (
 		<Layout title='Hutjes beheren' theme={hutTheme(hutNummer)}>
 			<div className="hutjes-page">
-				<div className={`hut-house${hutIsOpen ? ' is-open' : ''}`}>
-					<Roof />
+				<div className={`hut-house${hutIsOpen ? ' is-open' : ''}${hutTheme(hutNummer) ? ' is-painted' : ''}`}>
+					{/* Bare wood, with the paint as a second layer over it. */}
+					<HutFront />
+					<HutFront painted />
 					<div className="hut-wall">
 						<div className="hut-door">
 							<button
@@ -295,8 +303,10 @@ function HutjesManagement() {
 								</h2>
 								{kidsInHut.map((kid) => (
 									<div key={kid.id} className="kid-item">
-										<span className="kid-name">{kid.firstName} {kid.lastName}</span>
-										{kid.wristband && <BandBadge nr={kid.wristband} />}
+										<span className="kid-info">
+											<span className="kid-name">{kid.firstName} {kid.lastName}</span>
+											<BandBadge nr={kid.wristband} />
+										</span>
 										<button
 											type="button"
 											className="kid-remove"
@@ -307,7 +317,7 @@ function HutjesManagement() {
 										</button>
 									</div>
 								))}
-								<button onClick={() => setShowAddChildModal(true)} type="button" className="big add-child-btn">
+								<button onClick={() => openModal()} type="button" className="big add-child-btn">
 									Kind toevoegen
 								</button>
 							</>
@@ -335,7 +345,7 @@ function HutjesManagement() {
 				)}
 
 				{/* Add Child Modal */}
-				{showAddChildModal && (
+				{addingChild && hutIsOpen && (
 					<div className="modal-overlay" onClick={closeModal}>
 						<div className="modal-sheet" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
 							<div className="modal-header">

@@ -3,9 +3,10 @@ import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
 import Icon from '../components/Icon';
-import { MdPhone } from 'react-icons/md';
-import { BandBadge, HutBadge } from '../components/Badges';
+import { MdEdit, MdPhone, MdPin } from 'react-icons/md';
+import { BandBadge, HutBadge, HutIcon } from '../components/Badges';
 import { useNavigate } from 'react-router-dom';
+import useBack from '../utils/useBack';
 import generateGebeurtenisDescription from '../utils/generateGebeurtenisDescription';
 
 interface Ticket {
@@ -48,6 +49,7 @@ function ViewTicket() {
 	const [ticketPropertiesMap, setTicketPropertiesMap] = useState<TicketPropertiesMap>({});
 	const [canEditTickets, setCanEditTickets] = useState(false);
 	const navigate = useNavigate();
+	const goBack = useBack('/zoek');
 
 	const tableCategories = [
 		{
@@ -69,14 +71,14 @@ function ViewTicket() {
 		const ticketId = urlParams.get('ticket-id');
 
 		if (!ticketId) {
-			navigate('/zoek');
+			navigate('/zoek', { replace: true });
 		} else {
 			apiCall('findChildById', { id: ticketId }).then((result) => {
 				setLoading(false);
 
 				if (!result || result.response !== 'success' || !result.ticket) {
 					alert('Ticket niet gevonden');
-					navigate('/zoek');
+					navigate('/zoek', { replace: true });
 					return;
 				}
 
@@ -117,11 +119,6 @@ function ViewTicket() {
 		)
 	}
 
-	const goBack = () => {
-		// navigate back
-		window.history.back();
-	}
-
 	const history = ticket.history || [];
 
 	return (
@@ -157,13 +154,15 @@ function ViewTicket() {
 							className="btn-neutral"
 							onClick={() => navigate('/polsbandje?ticket-id=' + ticket.id + '&origin=ticket')}
 						>
-							{ticket.wristband ? 'Ander polsbandje' : 'Polsbandje geven'}
+							<MdPin aria-hidden="true" />
+							{ticket.wristband ? 'Polsbandje' : 'Polsbandje geven'}
 						</button>
 						<button
 							className="btn-neutral"
 							disabled={!ticket.hutNr}
 							onClick={() => navigate('/hutjes?hutNr=' + ticket.hutNr)}
 						>
+							<HutIcon />
 							Naar hutje
 						</button>
 					</div>
@@ -185,6 +184,7 @@ function ViewTicket() {
 
 					{canEditTickets && (
 						<button className="btn-neutral block ticket-edit-btn" onClick={() => navigate('/bewerk-ticket?ticket-id=' + ticket.id)}>
+							<MdEdit aria-hidden="true" />
 							Gegevens bewerken
 						</button>
 					)}

@@ -18,14 +18,14 @@ function VerifyEmail() {
 
 		if (!email || !code) {
 			alert('Er is iets misgegaan. Probeer het later opnieuw.');
-			navigate('/email-niet-bevestigd');
+			navigate('/email-niet-bevestigd', { replace: true });
 		} else {
 			try {
 				email = atob(email);
 				code = atob(code);
 			} catch (e) {
 				alert('Er is iets misgegaan. Probeer het later opnieuw.');
-				navigate('/email-niet-bevestigd');
+				navigate('/email-niet-bevestigd', { replace: true });
 				return;
 			}
 			setLoading(true);
@@ -33,16 +33,16 @@ function VerifyEmail() {
 				setLoading(false);
 				if (result === 'not-signed-in') {
 					logOut().then(() => {
-						navigate('/login');
+						navigate('/login', { replace: true });
 					});
 				} else if (result === 'success' || result === 'already_verified') {
 					setSuccess(true);
 					setTimeout(() => {
-						navigate('/is-geen-beheerder');
+						navigate('/is-geen-beheerder', { replace: true });
 					}, 5000);
 				} else {
 					alert('Er is iets misgegaan. Probeer het later opnieuw. ' + JSON.stringify(result));
-					navigate('/email-niet-bevestigd');
+					navigate('/email-niet-bevestigd', { replace: true });
 				}
 			});
 		}

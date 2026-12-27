@@ -3,7 +3,7 @@
 
 // Two things only: the photo with its sign, and a wooden wall under it. Everything you can
 // tap is a board in that wall, down to the tab bar, which is its lowest board.
-// All boards share one nail line, one icon column and one text column.
+// All boards share one icon column and one text column.
 
 .home {
 	--board-1: var(--wijk);
@@ -47,12 +47,12 @@
 	color: var(--on-wijk);
 	background-color: var(--board);
 	background-image:
-		linear-gradient(to top, rgba(0, 0, 0, 0.26) 0 4px, transparent 4px),
+		linear-gradient(to top, var(--edge) 0 4px, transparent 4px),
 		linear-gradient(rgba(255, 255, 255, 0.2) 0 2px, transparent 2px),
-		var(--nail), var(--nail), var(--grain);
-	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
-	background-size: 100% 100%, 100% 100%, 12px 12px, 12px 12px, 640px 168px;
-	background-position: 0 0, 0 0, 8px calc(50% - 2px), calc(100% - 8px) calc(50% - 2px), var(--slice, 0 0);
+		var(--grain);
+	background-repeat: no-repeat, no-repeat, repeat;
+	background-size: 100% 100%, 100% 100%, 640px 168px;
+	background-position: 0 0, 0 0, var(--slice, 0 0);
 }
 
 // Today at a glance, on the sign. It is as wide as the title above it, so its
@@ -126,13 +126,14 @@
 	--btn-edge: none;
 	--board: var(--board-1);
 	--slice: 0 0;
+	--edge: rgba(0, 0, 0, 0.26);
 	justify-content: flex-start;
 	gap: var(--s-4);
 	width: 100%;
 	min-height: clamp(58px, 9.6dvh, 84px);
-	// The 4px lower edge does not count: contents and nails share the middle
-	// of the face above it.
-	padding: 8px calc(var(--inset) + 28px) 12px;
+	// The 4px lower edge does not count: contents sit in the middle of
+	// the face above it.
+	padding: 8px calc(var(--inset) + 22px) 12px;
 	border-radius: 0;
 	text-align: left;
 	font-family: var(--font-display);
@@ -149,6 +150,18 @@
 	&:nth-child(4) {
 		--board: var(--board-4);
 		--slice: -519px -183px;
+		// The tab bar is dark enough to end the wall without a line.
+		--edge: transparent;
+		padding-top: 10px;
+		padding-bottom: 10px;
+	}
+
+	@media (max-height: 480px) and (min-width: 520px) {
+		&:nth-child(3) {
+			--edge: transparent;
+			padding-top: 10px;
+			padding-bottom: 10px;
+		}
 	}
 
 	// Pushed in.

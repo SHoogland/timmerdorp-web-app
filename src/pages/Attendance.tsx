@@ -4,7 +4,7 @@ import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import { useNavigate } from 'react-router-dom';
 import LoadingIcon from '../components/LoadingIcon';
-import { HutBadge, BandField } from '../components/Badges';
+import { HutBadge } from '../components/Badges';
 import hutWijk from '../utils/hutWijk';
 
 interface Ticket {
@@ -140,7 +140,7 @@ function Attendance() {
 				if (result.response === 'unauthorized') {
 					// one of two reasons: either the user is not logged in, or the user is not an admin
 					// at /is-geen-beheerder both cases are handled
-					navigate('/is-geen-beheerder');
+					navigate('/is-geen-beheerder', { replace: true });
 					return;
 				}
 				setHasFoundChild(false);
@@ -178,8 +178,8 @@ function Attendance() {
 				)}
 
 				<div className="attendance-entry">
-					<label htmlFor="searchInput">Polsbandnummer</label>
-					<BandField><input
+					<label htmlFor="searchInput" className="section-title">Polsbandnummer</label>
+					<input
 						type="tel"
 						inputMode="numeric"
 						maxLength={3}
@@ -194,7 +194,6 @@ function Attendance() {
 						// Not when arriving from a ticket: the keyboard would cover the result.
 						autoFocus={!window.location.search.includes('bandje')}
 					/>
-					</BandField>
 				</div>
 
 				<div className="attendance-slot">

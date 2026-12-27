@@ -20,7 +20,7 @@ function Register() {
 
 	useEffect(() => {
 		if (Parse.User.current()) {
-			navigate('/');
+			navigate('/', { replace: true });
 		}
 	}, []);
 
@@ -58,7 +58,7 @@ function Register() {
 		}).then(async function (result) {
 			if (result === 'success') {
 				await Parse.User.logIn(email.toLowerCase().replace(' ', ''), password)
-				navigate('/email-niet-bevestigd')
+				navigate('/email-niet-bevestigd', { replace: true })
 			}
 			setLoading(false)
 		})

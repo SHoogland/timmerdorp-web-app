@@ -12,13 +12,13 @@ function IsNoAdmin() {
 	const refresh = async () => {
 		const response = await apiCall('checkIfLoggedIn', { wantsToBecomeAdmin: true });
 		if (!response.result) {
-			navigate('/login');
+			navigate('/login', { replace: true });
 		}
 		if (!response.emailConfirmed) {
-			navigate('/email-niet-bevestigd');
+			navigate('/email-niet-bevestigd', { replace: true });
 		}
 		if (response.admin) {
-			navigate('/');
+			navigate('/', { replace: true });
 		}
 	}
 
@@ -27,7 +27,7 @@ function IsNoAdmin() {
 		if (user) {
 			setEmail(user.get('username'));
 		} else {
-			navigate('/login');
+			navigate('/login', { replace: true });
 		}
 
 		const refreshInterval = setInterval(refresh, 5000);

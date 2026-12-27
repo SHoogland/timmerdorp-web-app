@@ -9,8 +9,8 @@
 	margin-bottom: calc(-1 * (var(--s-8) + var(--safe-bottom)));
 
 	.attendance-input[type="tel"] {
-		@include numberplate.digits(17cqw);
-		min-height: 0;
+		@include numberplate.field;
+		margin: 0;
 	}
 
 	.attendance-slot:empty {

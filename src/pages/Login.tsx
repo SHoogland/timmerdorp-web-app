@@ -18,7 +18,7 @@ function Login() {
 
 	useEffect(() => {
 		if (Parse.User.current()) {
-			navigate('/');
+			navigate('/', { replace: true });
 		}
 	}, []);
 
@@ -43,9 +43,9 @@ function Login() {
 					}
 					if (location.href.includes('redirect-to')) {
 						const redirect = location.href.split('redirect-to=')[1].split('&')[0];
-						navigate(decodeURIComponent(redirect));
+						navigate(decodeURIComponent(redirect), { replace: true });
 					} else {
-						navigate('/');
+						navigate('/', { replace: true });
 					}
 				} else {
 					setErrorTitle('Inloggen mislukt');

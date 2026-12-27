@@ -102,7 +102,7 @@
 	color: var(--pine-ink);
 	margin-bottom: var(--s-4);
 	transform: rotate(-1.6deg);
-	@include wood.plank(var(--pine-light), 3px, 1px, 1);
+	@include wood.plank(var(--pine-light), 3px, 1px, 1, var(--nail));
 }
 
 // What this particular screen is. Quieter than the wordmark above it.

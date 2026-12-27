@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiCall from '../utils/apiCall';
-import { FaShareAlt } from 'react-icons/fa';
+import { FaChevronRight, FaShareAlt } from 'react-icons/fa';
 import { HutBadge } from '../components/Badges';
 import hutWijk from '../utils/hutWijk';
 import Layout from '../layouts/layout';
@@ -28,7 +28,7 @@ const Birthdays: React.FC = () => {
 					if (result.response === 'unauthorized') {
 						// one of two reasons: either the user is not logged in, or the user is not an admin
 						// at /is-geen-beheerder both cases are handled
-						navigate('/is-geen-beheerder');
+						navigate('/is-geen-beheerder', { replace: true });
 						return;
 					}
 					setError(true);
@@ -120,6 +120,7 @@ const Birthdays: React.FC = () => {
 												<span className="birthday-age-label">wordt</span>
 												{bday.newAge}
 											</span>
+											<FaChevronRight className="card-chevron" aria-hidden="true" />
 										</button>
 									))}
 								</div>

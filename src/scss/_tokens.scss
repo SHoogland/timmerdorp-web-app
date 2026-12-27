@@ -120,7 +120,7 @@
 	// ---- Wood --------------------------------------------------
 	// Grain is transparent black, so it works on any paint colour.
 	--grain: url("../assets/grain.svg");
-	--nail: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.5) 0 2.4px, rgba(255, 255, 255, 0.45) 2.6px 3.3px, transparent 3.8px);
+	--nail: radial-gradient(circle at 50% 50%, rgba(60, 35, 5, 0.6) 0 2.6px, transparent 3.2px);
 
 	// ---- Motion -----------------------------------------------
 	--ease: cubic-bezier(0.2, 0, 0, 1);

@@ -34,11 +34,13 @@
 	bottom: -20px;
 	padding: 8px min(6.5vw, 34px) 12px;
 	color: var(--pine-ink);
-	@include wood.plank(var(--pine-light), 4px, 1px, 4); // a stretch without knots behind the text
+	@include wood.plank(var(--pine-light), 4px, 1px, 4, var(--nail)); // a stretch without knots behind the text
 	transform: translateX(-50%) rotate(-1.6deg);
 
 	h1 {
 		margin: 0;
+		// Moved down by padding here, so the sign grows along.
+		top: 0;
 		padding-top: calc(2 * var(--display-drop));
 		white-space: nowrap;
 		text-align: center;

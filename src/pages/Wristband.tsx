@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import Layout from '../layouts/layout';
 import { useNavigate } from 'react-router-dom';
+import useBack from '../utils/useBack';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
-import { BandBadge, HutBadge, BandField } from '../components/Badges';
+import { BandBadge, HutBadge } from '../components/Badges';
 import { useIsMounted } from '../utils/useIsMounted';
 
 interface Ticket {
@@ -20,6 +21,7 @@ function Wristband() {
 	const [errorHelp, setErrorHelp] = useState('');
 	const [ticket, setTicket] = useState<Ticket>({});
 	const navigate = useNavigate();
+	const goBack = useBack();
 	const isMountedRef = useIsMounted();
 
 	const formatWristbandNr = (num: number | string) => {
@@ -46,7 +48,7 @@ function Wristband() {
 					if (result.response === 'unauthorized') {
 						// one of two reasons: either the user is not logged in, or the user is not an admin
 						// at /is-geen-beheerder both cases are handled
-						navigate('/is-geen-beheerder');
+						navigate('/is-geen-beheerder', { replace: true });
 						return;
 					}
 					setErrorTitle(result.error || result.response);
@@ -61,7 +63,8 @@ function Wristband() {
 				const cameFromExplicitAction = new URLSearchParams(window.location.search).has('origin');
 				if (result.ticket.wristband) {
 					if (!cameFromExplicitAction && !confirm('Dit kind heeft al een polsbandje. Wil je een nieuw polsbandje toewijzen?')) {
-						navigate('/');
+						goBack();
+						return;
 					}
 					// Prefill de textbox met het bestaande polsbandnummer
 					setWristbandNumber(result.ticket.wristband);
@@ -93,7 +96,7 @@ function Wristband() {
 				}
 			});
 		} else {
-			navigate('/');
+			navigate('/', { replace: true });
 		}
 	}, []);
 
@@ -129,7 +132,7 @@ function Wristband() {
 			}
 			localStorage.setItem('lastWristbandAssignmentDate', '' + +new Date()); // save unix timestamp as string
 			localStorage.setItem('lastAssignedWristband', newWristbandNumber);
-			navigate('/');
+			goBack();
 		}).catch((error) => {
 			// Handle any errors that might occur
 			console.error('Error saving wristband:', error);
@@ -228,7 +231,8 @@ function Wristband() {
 					</div>
 				)}
 				<div className="wristband-entry">
-					<BandField><input
+					<label htmlFor="wristbandInput" className="section-title">Polsbandnummer</label>
+					<input
 						type="number"
 						maxLength={3}
 						title="Polsbandnummer"
@@ -238,8 +242,7 @@ function Wristband() {
 						onKeyUp={(e) => e.key == 'Enter' ? saveWristband() : null}
 						placeholder="000"
 						className="wristband-number"
-						aria-label="Polsbandnummer"
-					/></BandField>
+					/>
 					<button
 						onClick={() => saveWristband()}
 						className="big"

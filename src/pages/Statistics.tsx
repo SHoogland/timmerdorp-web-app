@@ -282,7 +282,7 @@ function Statistics() {
 								<tr>
 									<th scope="col">Aanwezig</th>
 									{DAYS.map((d) => <th scope="col" key={d}>{d}</th>)}
-									<th scope="col">van</th>
+									<th scope="col">totaal</th>
 								</tr>
 							</thead>
 							<tbody>

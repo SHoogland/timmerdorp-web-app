@@ -11,10 +11,9 @@ header.appbar {
 	align-items: center;
 	gap: var(--s-1);
 	height: calc(var(--appbar-h) + var(--safe-top));
-	padding: var(--safe-top) var(--s-4) 5px var(--s-1);
+	padding: var(--safe-top) var(--s-4) 7px var(--s-1);
 	color: var(--on-wijk);
 	@include wood.plank(var(--wijk));
-	// No nails here: they would sit under the back button.
 	background-image: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0 7px, transparent 7px), var(--grain);
 	background-repeat: no-repeat, repeat;
 	background-size: 100% 100%, 640px 168px;

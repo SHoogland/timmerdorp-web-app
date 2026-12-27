@@ -1,10 +1,10 @@
-import { useNavigate } from 'react-router-dom';
+import useBack from '../utils/useBack';
 import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import WijkPicker from '../components/WijkPicker';
 
 function ChangeWijk() {
-	const navigate = useNavigate();
+	const goBack = useBack('/instellingen');
 	const currentWijk = localStorage.getItem('wijkName') || '';
 
 	const changeWijk = async (wijk: string) => {
@@ -23,11 +23,11 @@ function ChangeWijk() {
 		// Dispatch custom event to notify statusbar color update
 		window.dispatchEvent(new CustomEvent('wijkChanged', { detail: { wijk } }));
 
-		navigate('/instellingen');
+		goBack();
 	}
 
 	return (
-		<Layout title="Wijk wijzigen" theme={currentWijk || undefined}>
+		<Layout title="Wijk wijzigen" onBack={goBack} theme={currentWijk || undefined}>
 			<div className="wijk-page">
 				<WijkPicker value={currentWijk} onSelect={changeWijk} />
 			</div>

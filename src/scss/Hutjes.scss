@@ -6,19 +6,95 @@
 	max-width: 480px;
 	margin: 0 auto;
 
+	// Bare wood until a number is typed; its first digit paints the hut, beams
+	// and number plate included, in the colour of that wijk.
 	.hut-house {
+		--on-wall: #fff;
+		--plate: var(--pine-light);
+		--plate-edge: var(--pine-deep);
+		--plate-ink: var(--pine-ink);
+		position: relative;
 		margin: 0 calc(var(--s-2) * -1) var(--s-8);
+
+		// Keeps the height of the roof free; the front itself lies behind.
+		&::before {
+			content: "";
+			display: block;
+			aspect-ratio: 406 / 146;
+		}
+		&.is-painted {
+			--on-wall: var(--on-wijk);
+			--plate: color-mix(in srgb, var(--wijk) 12%, #fff);
+			--plate-edge: color-mix(in srgb, var(--wijk) 45%, #fff);
+			--plate-ink: var(--wijk-ink);
+		}
+	}
+
+	.hut-front {
+		--wall: #8b5a2b;
+		--beam: var(--pine);
+		--beam-edge: var(--pine-deep);
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+
+		.roof {
+			flex: 0 0 auto;
+			display: block;
+			width: 100%;
+			overflow: visible;
+		}
+		.roof-wall {
+			fill: var(--wall);
+		}
+		.beam,
+		.beam-edge {
+			fill: none;
+			stroke: var(--beam);
+			stroke-width: 17;
+		}
+		.beam-edge {
+			stroke: var(--beam-edge);
+		}
+		.front-wall {
+			flex: 1;
+			margin: -2px 6.4% 0;
+			background-color: var(--wall);
+			background-image: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0 7px, transparent 7px), var(--grain);
+		}
+
+		// One stroke of paint from top to bottom, with an uneven wet edge.
+		// Clearing the number shows the bare wood again at once.
+		&.is-paint {
+			--wall: var(--wijk);
+			--beam: var(--wijk-ink);
+			--beam-edge: color-mix(in srgb, var(--wijk-ink) 65%, #000);
+			clip-path: polygon(-5% -5%, 105% -5%, 105% -9%, 82% -5%, 64% -10%, 45% -6%, 24% -11%, 8% -6%, -5% -10%);
+		}
+	}
+	.is-painted .hut-front.is-paint {
+		clip-path: polygon(-5% -5%, 105% -5%, 105% 110%, 82% 116%, 64% 109%, 45% 115%, 24% 108%, 8% 114%, -5% 109%);
+		transition: clip-path 0.5s ease-in-out;
 	}
 
 	.hut-wall {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		gap: var(--s-2);
-		margin: -2px 6.4% 0;
+		margin: 0 6.4%;
 		padding: 0 var(--s-3) var(--s-5);
-		color: var(--on-wijk);
-		background-color: var(--wijk);
-		background-image: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0 7px, transparent 7px), var(--grain);
+		color: var(--on-wall);
+	}
+	.is-painted .hut-wall,
+	.is-painted .hut-input {
+		transition: color 0.3s, background-color 0.3s;
+	}
+	// A number that belongs to no wijk: the button is plain wood too.
+	.hut-house:not(.is-painted) .add-child-btn {
+		--paint: var(--pine);
+		color: var(--pine-ink);
 	}
 
 	.hut-door {
@@ -34,23 +110,22 @@
 		flex: 1;
 		min-width: 0;
 		height: 88px;
-		padding-bottom: 5px;
-		color: var(--pine-ink);
+		// Centres the figures on the face of the plate, above its lower edge.
+		padding: calc(2 * var(--display-drop)) 0 6px;
+		color: var(--plate-ink);
 		border-radius: 0;
 		background:
-			var(--nail) 8px 50% / 12px 12px no-repeat,
-			var(--nail) calc(100% - 8px) 50% / 12px 12px no-repeat,
-			linear-gradient(to top, var(--pine-deep) 0 6px, transparent 6px),
-			var(--grain),
-			var(--pine-light);
+			linear-gradient(to top, var(--plate-edge) 0 6px, transparent 6px),
+			var(--grain) -519px -183px,
+			var(--plate);
 		clip-path: polygon(3px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 2px));
 
 		&::placeholder {
-			color: color-mix(in srgb, var(--pine-ink) 40%, var(--pine-light));
+			color: color-mix(in srgb, var(--plate-ink) 40%, var(--plate));
 		}
+		// The only field on the page, and the plate itself shows the cursor.
 		&:focus {
-			outline: 3px solid var(--pine-ink);
-			outline-offset: -7px;
+			outline: 0;
 		}
 	}
 	.hut-nav-btn {
@@ -63,7 +138,7 @@
 		font-size: min(var(--t-small), 3.6vw, 17px);
 		padding: 0;
 		background: transparent;
-		color: var(--on-wijk);
+		color: inherit;
 
 		svg {
 			width: 20px;
@@ -102,14 +177,18 @@
 		display: flex;
 		align-items: center;
 		gap: var(--s-2);
-		padding: var(--s-1) 0 var(--s-1) var(--s-4);
+		padding: 6px 0 6px var(--s-4);
 		border-radius: var(--r-sm);
 		background: var(--c-surface);
 		color: var(--c-text);
 	}
-	.kid-name {
+	.kid-info {
 		flex: 1;
 		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.kid-name {
 		font-weight: 700;
 		line-height: 1.2;
 		overflow-wrap: anywhere;

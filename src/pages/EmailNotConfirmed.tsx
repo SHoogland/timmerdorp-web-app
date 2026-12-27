@@ -14,13 +14,13 @@ function EmailNotConfirmed() {
 	const refresh = async () => {
 		const response = await apiCall('checkIfLoggedIn', { wantsToBecomeAdmin: true });
 		if (!response.result) {
-			navigate('/login');
+			navigate('/login', { replace: true });
 		}
 		if (response.emailConfirmed) {
 			if (response.isAdmin) {
-				navigate('/');
+				navigate('/', { replace: true });
 			} else {
-				navigate('/is-geen-beheerder');
+				navigate('/is-geen-beheerder', { replace: true });
 			}
 		}
 	}
@@ -30,7 +30,7 @@ function EmailNotConfirmed() {
 		if (user) {
 			setEmail(user.get('username'));
 		} else {
-			navigate('/login');
+			navigate('/login', { replace: true });
 		}
 
 		const refreshInterval = setInterval(refresh, 5000);

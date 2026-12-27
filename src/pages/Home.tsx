@@ -81,12 +81,12 @@ function Home() {
 		apiCall('checkIfLoggedIn', { wantsToBecomeAdmin: wantsAdmin }).then((response) => {
 			if (!response.result) {
 				logOut().then(() => {
-					navigate('/login');
+					navigate('/login', { replace: true });
 				});
 			}
 			if (!response.admin) {
 				localStorage.setItem('isAdmin', 'false');
-				navigate('/is-geen-beheerder');
+				navigate('/is-geen-beheerder', { replace: true });
 			}
 
 			if (!response.wijk) {
@@ -95,7 +95,7 @@ function Home() {
 		}).catch((error) => {
 			if (error.message == 'Invalid session token') {
 				logOut().then(() => {
-					navigate('/login');
+					navigate('/login', { replace: true });
 				});
 			}
 		});
@@ -197,7 +197,7 @@ function Home() {
 			// Sits right next to Instellingen, so an accidental tap is likely.
 			if (!confirm('Wil je uitloggen?')) return;
 			logOut().then(() => {
-				navigate('/login');
+				navigate('/login', { replace: true });
 			});
 			return;
 		}

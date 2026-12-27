@@ -5,6 +5,7 @@ import apiCall from '../utils/apiCall.ts';
 import '../scss/Search.scss';
 import LoadingIcon from '../components/LoadingIcon.tsx';
 import Icon from '../components/Icon.tsx';
+import { FaChevronRight } from 'react-icons/fa';
 import { HutBadge, BandBadge } from '../components/Badges.tsx';
 import hutWijk from '../utils/hutWijk.ts';
 
@@ -41,7 +42,7 @@ function SearchPage() {
 				if (result.response === 'unauthorized') {
 					// one of two reasons: either the user is not logged in, or the user is not an admin
 					// at /is-geen-beheerder both cases are handled
-					navigate('/is-geen-beheerder');
+					navigate('/is-geen-beheerder', { replace: true });
 					return;
 				}
 				setErrorTitle(result.errorTitle || result.response);
@@ -137,6 +138,7 @@ function SearchPage() {
 					{searchResults.length > 0 && (
 						<div id="results" className="section">
 							<h2 className="section-title">{searchResults.length} {searchResults.length === 1 ? 'kind' : 'kinderen'} gevonden</h2>
+							<p className="result-hint">Tik op een kind voor alle gegevens.</p>
 							<div className="result-list">
 								{searchResults.map((child) => (
 									<button
@@ -152,6 +154,7 @@ function SearchPage() {
 											</span>
 											<BandBadge nr={child.wristband} />
 										</span>
+										<FaChevronRight className="card-chevron" aria-hidden="true" />
 									</button>
 								))}
 							</div>

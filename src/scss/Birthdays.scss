@@ -43,6 +43,8 @@
 	}
 
 	.birthday-name {
+		position: relative;
+		top: var(--display-drop);
 		flex: 1;
 		min-width: 0;
 		font-family: var(--font-display);
@@ -53,6 +55,8 @@
 
 	// The new age is the news, so it is the biggest thing on the card.
 	.birthday-age {
+		position: relative;
+		top: var(--display-drop);
 		flex: 0 0 auto;
 		text-align: center;
 		font-family: var(--font-display);

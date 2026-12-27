@@ -50,14 +50,15 @@
 			border-bottom: 1px solid var(--c-border);
 		}
 		th:first-child {
-			width: 36%;
+			width: 33%;
 			padding-left: var(--s-3);
 			text-align: left;
 			white-space: nowrap;
 		}
 		td:last-child,
 		th:last-child {
-			padding-right: var(--s-3);
+			width: 18%;
+			padding-right: 6px;
 			color: var(--c-text-2);
 		}
 		.is-own > * {

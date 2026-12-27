@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import useBack from '../utils/useBack';
 import logo from '../assets/logo.png';
 import '../scss/Header.scss';
 import { FaChevronLeft } from 'react-icons/fa';
@@ -9,13 +9,12 @@ interface HeaderProps {
 	disableBackButton?: boolean;
 	disableLogo?: boolean;
 	color?: string;
-	// Defaults to going home. Detail pages pass navigate(-1) so back returns
-	// to the list you came from with its search term still in place.
+	// Defaults to the page you came from, or home when there is none.
 	onBack?: () => void;
 }
 
 const Header: React.FC<HeaderProps> = ({ title, disableBackButton, color, disableLogo, onBack }) => {
-	const navigate = useNavigate();
+	const goBack = useBack();
 
 	// A title may carry a subtitle as `Main <<sub>>`, rendered underneath.
 	let headerElement = <>{title}</>;
@@ -35,7 +34,7 @@ const Header: React.FC<HeaderProps> = ({ title, disableBackButton, color, disabl
 			{disableBackButton ? (
 				<span className="appbar-spacer" />
 			) : (
-				<button type="button" className="appbar-btn" aria-label="Terug" onClick={onBack || (() => navigate('/'))}>
+				<button type="button" className="appbar-btn" aria-label="Terug" onClick={onBack || goBack}>
 					<FaChevronLeft />
 				</button>
 			)}

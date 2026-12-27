@@ -20,7 +20,7 @@ function NewPassword() {
 
 		if (!email || !code) {
 			alert('Er is iets misgegaan. Probeer het later opnieuw.');
-			navigate('/login');
+			navigate('/login', { replace: true });
 		} else {
 			setEmail(atob(email));
 			setCode(atob(code));

@@ -1,5 +1,5 @@
-// Three-digit entry fields. The page draws the object the number is on (a
-// house plate, a wristband); the input itself is just large figures.
+// Three-digit entry fields. For a hut the page draws the plate the number is
+// on, so the input itself is just large figures.
 @mixin digits($size) {
 	width: 100%;
 	min-height: 0;
@@ -20,5 +20,23 @@
 	}
 	&:focus {
 		box-shadow: none;
+	}
+}
+
+// A wristband number is typed in an ordinary field, only much larger.
+@mixin field {
+	@include digits(min(3.25rem, 17vw));
+	box-sizing: border-box;
+	height: clamp(72px, 12dvh, 100px);
+	// Centres the figures, which sit high in their line.
+	padding-top: calc(2 * var(--display-drop));
+	border: 3px solid var(--wijk);
+	border-radius: var(--r-md);
+	background: var(--c-surface);
+	color: var(--c-text);
+
+	&:focus {
+		border-color: var(--wijk-ink);
+		box-shadow: 0 0 0 4px color-mix(in srgb, var(--wijk) 35%, transparent);
 	}
 }

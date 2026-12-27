@@ -41,6 +41,15 @@
 	font-size: 1.0625rem;
 }
 
+.ticket-actions,
+.ticket-edit-btn {
+	svg {
+		flex: 0 0 auto;
+		width: 1.375em;
+		height: 1.375em;
+	}
+}
+
 .ticket-edit-btn {
 	margin-bottom: var(--s-8);
 }
@@ -241,7 +250,8 @@
 			content: "";
 			position: absolute;
 			left: var(--s-4);
-			top: 1.15em;
+			// Level with the middle of the first line.
+			top: calc(var(--s-3) + 0.725em - 3px);
 			width: 7px;
 			height: 7px;
 			border-radius: var(--r-full);
@@ -255,7 +265,8 @@
 .ticket-actions {
 	display: grid;
 	// Two by two, or one below the other when the words would not fit.
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+	// Two by two, or one below the other when the text needs the width.
+	grid-template-columns: repeat(auto-fit, minmax(max(9.75em, 40%), 1fr));
 	gap: var(--s-3);
 	margin-bottom: var(--s-6);
 
@@ -310,6 +321,7 @@
 			font-weight: 650;
 		}
 		button {
+			padding-top: calc(2 * var(--display-drop));
 			font-family: var(--font-display);
 			font-size: 1.25rem;
 		}
@@ -366,9 +378,8 @@
 	margin: 0 auto;
 
 	.wristband-number[type="number"] {
-		@include numberplate.digits(17cqw);
+		@include numberplate.field;
 		min-width: 0;
-		min-height: 0;
 		margin: 0;
 	}
 	button.big {
