@@ -40,13 +40,10 @@
 		flex-direction: column;
 
 		.roof {
-			flex: 0 0 auto;
-			display: block;
+			position: absolute;
+			top: 0;
 			width: 100%;
 			overflow: visible;
-		}
-		.roof-wall {
-			fill: var(--wall);
 		}
 		.beam,
 		.beam-edge {
@@ -57,25 +54,34 @@
 		.beam-edge {
 			stroke: var(--beam-edge);
 		}
+		// The grain ends on a whole tile at the foot of the gable and starts
+		// afresh on the wall, so it runs on without a seam.
+		.front-gable {
+			flex: 0 0 auto;
+			aspect-ratio: 354 / 146;
+			margin: 0 6.4%;
+			background: var(--grain) 0 100% var(--wall);
+			clip-path: polygon(50% 13.7%, 100% 93.8%, 100% 100%, 0 100%, 0 93.8%);
+		}
 		.front-wall {
 			flex: 1;
-			margin: -2px 6.4% 0;
+			margin: -0.5px 6.4% 0;
 			background-color: var(--wall);
 			background-image: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0 7px, transparent 7px), var(--grain);
 		}
 
 		// One stroke of paint from top to bottom, with an uneven wet edge.
-		// Clearing the number shows the bare wood again at once.
+		// Clearing the number takes it off again the same way, back up.
 		&.is-paint {
 			--wall: var(--wijk);
 			--beam: var(--wijk-ink);
 			--beam-edge: color-mix(in srgb, var(--wijk-ink) 65%, #000);
 			clip-path: polygon(-5% -5%, 105% -5%, 105% -9%, 82% -5%, 64% -10%, 45% -6%, 24% -11%, 8% -6%, -5% -10%);
+			transition: clip-path 0.5s ease-in-out;
 		}
 	}
 	.is-painted .hut-front.is-paint {
 		clip-path: polygon(-5% -5%, 105% -5%, 105% 110%, 82% 116%, 64% 109%, 45% 115%, 24% 108%, 8% 114%, -5% 109%);
-		transition: clip-path 0.5s ease-in-out;
 	}
 
 	.hut-wall {
@@ -87,8 +93,8 @@
 		padding: 0 var(--s-3) var(--s-5);
 		color: var(--on-wall);
 	}
-	.is-painted .hut-wall,
-	.is-painted .hut-input {
+	.hut-wall,
+	.hut-input {
 		transition: color 0.3s, background-color 0.3s;
 	}
 	// A number that belongs to no wijk: the button is plain wood too.
@@ -99,15 +105,14 @@
 
 	.hut-door {
 		display: flex;
-		align-items: center;
-		gap: var(--s-2);
+		justify-content: center;
 		// Tucks the number plate up into the gable, where a real one hangs.
-		margin-top: -44px;
+		margin-top: -38px;
 		margin-bottom: var(--s-3);
 	}
 	.hut-input[type="tel"] {
 		@include numberplate.digits(min(3.25rem, 13.5vw, 60px));
-		flex: 1;
+		flex: 0 0 58%;
 		min-width: 0;
 		height: 88px;
 		// Centres the figures on the face of the plate, above its lower edge.
@@ -128,27 +133,6 @@
 			outline: 0;
 		}
 	}
-	.hut-nav-btn {
-		--btn-edge: none;
-		flex: 0 0 min(68px, 20vw);
-		flex-direction: column;
-		gap: 2px;
-		height: 60px;
-		margin-top: 40px;
-		font-size: min(var(--t-small), 3.6vw, 17px);
-		padding: 0;
-		background: transparent;
-		color: inherit;
-
-		svg {
-			width: 20px;
-			height: 20px;
-		}
-		&:disabled {
-			opacity: 0.35;
-		}
-	}
-
 	.hut-hint {
 		margin: 0;
 		padding: var(--s-4) var(--s-2);

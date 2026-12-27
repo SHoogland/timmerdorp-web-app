@@ -1,7 +1,6 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import Layout from '../layouts/layout';
 import useBack from '../utils/useBack';
 import apiCall from '../utils/apiCall';
@@ -50,22 +49,17 @@ function HutjesManagement() {
 		return wijk === 'onbekend' ? undefined : wijk;
 	};
 
-	// hutNrOverride lets callers (vorige/volgende) search a specific hut
-	// immediately, without waiting on the debounced effect below and
-	// without reading the hutNummer state — which, right after a
-	// setHutNummer() call in the same handler, wouldn't have updated yet.
-	const search = async (hutNrOverride?: string) => {
-		const targetHut = hutNrOverride || hutNummer;
+	const search = async () => {
 		setKidsInHut([]);
 		setErrorTitle('');
 		setErrorHelpText('');
-		if (targetHut.length < 3) {
+		if (hutNummer.length < 3) {
 			return;
 		}
 		setLoading(true);
 
 		try {
-			const result = await apiCall('searchHut', { hutNr: targetHut });
+			const result = await apiCall('searchHut', { hutNr: hutNummer });
 			setLoading(false);
 
 			if (!result || result.response !== 'success') {
@@ -75,7 +69,7 @@ function HutjesManagement() {
 			}
 
 			setHasSearchedForHut(true);
-			setLastSearchedHut(targetHut);
+			setLastSearchedHut(hutNummer);
 			setHutHistory(result.history);
 			setKidsInHut(result.tickets.sort((a: Ticket, b: Ticket) => a.firstName.localeCompare(b.firstName)));
 		} catch (e) {
@@ -105,26 +99,6 @@ function HutjesManagement() {
 		setHutNummer(newhutNummer);
 		setHasSearchedForHut(false);
 		setLastSearchedHut('');
-	};
-
-	// Vorige/volgende: step the 3-digit hut number by 1, clamped to a valid
-	// 3-digit code (000-999). Hut numbers aren't validated against a fixed
-	// list anywhere else in the app either, so this just walks the numeric
-	// sequence rather than trying to skip to the next *occupied* hut.
-	const goToAdjacentHut = (delta: number) => {
-		if (hutNummer.length !== 3 || loading) return;
-		const current = parseInt(hutNummer, 10);
-		if (isNaN(current)) return;
-
-		const nextHutNr = String(Math.min(999, Math.max(0, current + delta))).padStart(3, '0');
-		// Mark the target hut as already "searched" before hutNummer updates,
-		// so the debounced effect below (which also watches hutNummer) sees
-		// its own guard satisfied and doesn't schedule a second, redundant
-		// fetch 500ms after the one triggered directly below.
-		setHasSearchedForHut(true);
-		setLastSearchedHut(nextHutNr);
-		setHutNummer(nextHutNr);
-		search(nextHutNr);
 	};
 
 	const removeKidFromHut = (kid: Ticket) => {
@@ -236,30 +210,22 @@ function HutjesManagement() {
 		setSearchResults([]);
 	};
 
+	// Kept after the number is cleared, so the paint comes off in its own colour.
+	const hutPaint = hutTheme(hutNummer);
+	const lastPaint = useRef(hutPaint);
+	if (hutPaint) lastPaint.current = hutPaint;
+
 	const hutIsOpen = hasSearchedForHut && !errorTitle;
-	const currentHutAsNumber = hutNummer.length === 3 ? parseInt(hutNummer, 10) : NaN;
-	const canGoToPreviousHut = !loading && !isNaN(currentHutAsNumber) && currentHutAsNumber > 0;
-	const canGoToNextHut = !loading && !isNaN(currentHutAsNumber) && currentHutAsNumber < 999;
 
 	return (
-		<Layout title='Hutjes beheren' theme={hutTheme(hutNummer)}>
+		<Layout title='Hutjes beheren' theme={hutPaint}>
 			<div className="hutjes-page">
-				<div className={`hut-house${hutIsOpen ? ' is-open' : ''}${hutTheme(hutNummer) ? ' is-painted' : ''}`}>
+				<div className={`hut-house${hutIsOpen ? ' is-open' : ''}${hutPaint ? ' is-painted' : ''}`}>
 					{/* Bare wood, with the paint as a second layer over it. */}
 					<HutFront />
-					<HutFront painted />
+					<HutFront isPaint paint={lastPaint.current} />
 					<div className="hut-wall">
 						<div className="hut-door">
-							<button
-								type="button"
-								className="hut-nav-btn"
-								aria-label="Vorige hut"
-								onClick={() => goToAdjacentHut(-1)}
-								disabled={!canGoToPreviousHut}
-							>
-								<FaChevronLeft aria-hidden="true" />
-								Vorige
-							</button>
 							<input
 								type="tel"
 								inputMode="numeric"
@@ -271,16 +237,6 @@ function HutjesManagement() {
 								placeholder="000"
 								autoFocus={!hutNummer}
 							/>
-							<button
-								type="button"
-								className="hut-nav-btn"
-								aria-label="Volgende hut"
-								onClick={() => goToAdjacentHut(1)}
-								disabled={!canGoToNextHut}
-							>
-								<FaChevronRight aria-hidden="true" />
-								Volgende
-							</button>
 						</div>
 
 						{loading && <LoadingIcon shown={true} color={hutTheme(hutNummer) === 'yellow' ? undefined : 'white'} />}
