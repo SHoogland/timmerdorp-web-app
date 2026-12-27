@@ -91,11 +91,10 @@
 			opacity: 1;
 			background: var(--c-border);
 			color: var(--c-text-2);
-			--btn-edge: none;
 		}
 		&.with-loading-icon:disabled,
 		&.is-saved:disabled {
-			background: var(--green);
+			background-color: var(--green);
 			color: #fff;
 		}
 	}
@@ -103,5 +102,43 @@
 	.attendance-closed p {
 		margin: 0;
 		font-size: 1.0625rem;
+	}
+
+	.attendance-recent {
+		ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+		li {
+			display: flex;
+			align-items: center;
+			gap: var(--s-3);
+			padding: var(--s-2) 0;
+		}
+		.attendance-recent-name {
+			flex: 1;
+			min-width: 0;
+			font-weight: 700;
+			line-height: 1.2;
+		}
+		.is-present,
+		.is-absent {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			font-size: 0.9375rem;
+			font-weight: 650;
+		}
+		.is-present {
+			color: var(--green-deep);
+		}
+		.is-absent {
+			color: var(--red-deep);
+		}
+		svg {
+			width: 20px;
+			height: 20px;
+		}
 	}
 }

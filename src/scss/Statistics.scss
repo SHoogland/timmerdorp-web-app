@@ -36,100 +36,92 @@
 	}
 
 	.stats-table {
-		width: auto;
-		min-width: 100%;
+		table-layout: fixed;
 		border-radius: 0;
-		overflow: visible;
-		white-space: nowrap;
+		font-size: 1rem;
 		font-variant-numeric: tabular-nums;
 
+		th,
 		td {
-			padding: var(--s-3) var(--s-4);
-			border-bottom: 1px solid var(--c-border);
-		}
-
-		// Numbers read as a column, labels stay left aligned.
-		td:not(:first-of-type) {
+			padding: var(--s-3) 2px;
 			text-align: center;
 			color: var(--c-text);
+			border-bottom: 1px solid var(--c-border);
 		}
-
-		tr:last-child td {
-			border-bottom: none;
+		th:first-child {
+			width: 36%;
+			padding-left: var(--s-4);
+			text-align: left;
+			white-space: nowrap;
 		}
-
-		// Header row. Needs an opaque fill: it is sticky and data
-		// scrolls underneath it.
-		tr:first-of-type td {
-			background: var(--wijk-soft);
-			color: var(--wijk-ink);
-			font-weight: 700;
-			border-bottom: 1px solid var(--c-border-strong);
+		td:last-child,
+		th:last-child {
+			padding-right: var(--s-3);
+			color: var(--c-text-2);
 		}
-
-		// Frozen label column. Also opaque, for the same reason.
-		td:first-of-type {
-			min-width: 168px;
-			font-weight: 600;
-			color: var(--c-text);
-			background: var(--c-surface);
-			// Hairline instead of a border so it does not shift the layout.
-			box-shadow: 1px 0 0 var(--c-border);
+		.is-own > * {
+			background: var(--c-surface-sunken);
 		}
-
-		// The corner cell belongs to the header, not to the label column.
-		tr:first-of-type td:first-of-type {
-			background: var(--wijk-soft);
-			box-shadow: 1px 0 0 var(--c-border-strong);
+		tfoot > tr > * {
+			font-weight: 750;
+			border: 0;
 		}
+	}
+	.wijk-swatch {
+		display: inline-block;
+		width: 16px;
+		height: 16px;
+		margin-right: var(--s-2);
+		vertical-align: -2px;
+		background: var(--hut, var(--n-200));
+		clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%);
+	}
+	.stats-note {
+		margin: var(--s-4) 0 0;
 	}
 
 	// ---- Aanwezigheidsstrijd leaderboard -------------------------
 
 	.leaderboard {
-		// A dot carries the wijk instead of tinted text: four hues as
-		// body copy on white cannot all clear contrast in sunlight.
-		// The admin's name is set in their own wijk colour. The -deep tokens
-		// rather than the raw hues, so yellow and green still clear contrast
-		// as body text on white.
-		td.blue {
-			color: var(--blue-deep);
-		}
-		td.red {
-			color: var(--red-deep);
-		}
-		td.green {
-			color: var(--green-deep);
-		}
-		td.yellow {
-			color: var(--yellow-deep);
-		}
-		td.white {
-			color: var(--c-text);
-		}
-		td.fuchsia {
-			color: var(--fuchsia-deep);
-		}
+		margin: 0;
+		padding: 0;
+		list-style: none;
 
-		td.blue,
-		td.red,
-		td.green,
-		td.yellow,
-		td.white,
-		td.fuchsia {
+		li {
+			display: flex;
+			align-items: center;
+			gap: var(--s-3);
+			padding: var(--s-3) 0;
+		}
+		.leader-rank {
+			flex: 0 0 26px;
+			font-family: var(--font-display);
+			font-size: 1.375rem;
+			text-align: center;
+		}
+		.leader-main {
+			flex: 1;
+			min-width: 0;
+		}
+		.leader-name {
+			display: block;
 			font-weight: 700;
 		}
-
-		tr.isYou td {
-			background: var(--wijk-soft);
-			font-weight: 700;
+		.leader-bar {
+			display: block;
+			height: 20px;
+			margin: 4px 0;
+			background: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0 3px, transparent 3px), var(--grain), var(--hut, var(--n-200));
+			clip-path: polygon(0 0, calc(100% - 3px) 1px, 100% 100%, 0 100%);
 		}
-
-		tr.isYou td:first-of-type {
-			background: var(--wijk-soft);
-			box-shadow:
-				inset 3px 0 0 var(--wijk),
-				1px 0 0 var(--c-border);
+		.leader-days {
+			font-size: var(--t-small);
+			color: var(--c-text-2);
+		}
+		.leader-total {
+			flex: 0 0 auto;
+			font-family: var(--font-display);
+			font-size: 1.625rem;
 		}
 	}
 
@@ -157,19 +149,7 @@
 
 	// ---- Narrow phones -------------------------------------------
 
-	@media (max-width: 420px) {
-		padding: 0 var(--s-3);
 
-		.stats-table {
-			td {
-				padding: var(--s-3);
-			}
-
-			td:first-of-type {
-				min-width: 144px;
-			}
-		}
-	}
 }
 
 .village {

@@ -9,7 +9,7 @@
 	.def-list {
 		.def-row {
 			display: flex;
-			align-items: baseline;
+			align-items: center;
 			justify-content: space-between;
 			gap: var(--s-4);
 			padding: var(--s-3) var(--s-4);
@@ -36,6 +36,10 @@
 			color: var(--c-text);
 			// Long e-mail addresses must not push the row sideways.
 			overflow-wrap: anywhere;
+
+			button {
+				margin-left: var(--s-3);
+			}
 
 			a {
 				font-weight: 600;
@@ -195,21 +199,26 @@
 .scanner-page {
 	position: fixed;
 	inset: 0;
-	z-index: 2;
 	display: flex;
+	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	// The camera feed needs a true black surround, not a themed surface.
+	gap: var(--s-6);
 	background: #000;
-	color: #fff;
 
 	.scanner-stage {
 		width: 100%;
-		text-align: center;
 	}
-
 	#qrscanner {
 		width: 100%;
+	}
+	p {
+		margin: 0;
+		padding: 0 var(--s-8);
+		text-align: center;
+		font-size: 1.125rem;
+		font-weight: 600;
+		color: #fff;
 	}
 }
 

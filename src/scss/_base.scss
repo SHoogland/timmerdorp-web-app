@@ -1,3 +1,4 @@
+@use "wood";
 @use "vars";
 
 // =============================================================
@@ -199,31 +200,43 @@ button {
 	}
 
 	&.green {
+		--paint: var(--green);
 		background: var(--green);
 		color: #fff;
 	}
 	&.red,
 	&.btn-danger {
+		--paint: var(--red);
 		background: var(--red);
 		color: #fff;
 	}
 	&.yellow {
+		--paint: var(--yellow);
 		background: var(--yellow);
 		color: var(--yellow-ink);
 	}
 	&.blue {
+		--paint: var(--blue);
 		background: var(--blue);
 		color: #fff;
 	}
 
 	// --- sizes
+	// The one main action on a page is a board, like the menu on Home.
 	&.big {
-		min-height: 54px;
-		padding: 0 var(--s-6);
-		font-family: var(--font-display);
-		font-size: 1.1875rem;
-		border-radius: var(--r-lg);
+		--btn-edge: none;
 		width: 100%;
+		min-height: 62px;
+		padding: 0 var(--s-8) 4px;
+		border-radius: 0;
+		font-family: var(--font-display);
+		font-size: 1.3125rem;
+		@include wood.plank(var(--paint, var(--wijk)), 2px, 3px, 3);
+
+		&:focus-visible {
+			outline-color: currentColor;
+			outline-offset: -7px;
+		}
 	}
 
 	&.btn-sm {

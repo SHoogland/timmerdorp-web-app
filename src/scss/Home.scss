@@ -40,6 +40,7 @@
 		color: var(--c-text);
 		font-size: 0.9375rem;
 		font-weight: 600;
+		white-space: nowrap;
 	}
 	.home-info-lead {
 		display: flex;
@@ -54,11 +55,17 @@
 		font-size: 24px;
 	}
 
-	@media (max-width: 359px) {
+	@media (max-width: 385px) {
 		button {
 			gap: var(--s-1);
 			padding: 0;
-			font-size: 0.8125rem;
+			font-size: 0.875rem;
+		}
+	}
+
+	@media (max-width: 335px) {
+		button {
+			font-size: 0.75rem;
 		}
 	}
 }
@@ -69,6 +76,8 @@
 	gap: 5px;
 	// Room for the boards that stick out.
 	padding: 0 6px;
+	// On the group: a shadow on a clipped board would be cut off.
+	filter: drop-shadow(0 3px 2px color-mix(in srgb, var(--wijk-ink) 28%, transparent));
 }
 
 .home-plank {
@@ -91,17 +100,17 @@
 	&:nth-child(2) {
 		width: calc(100% + 8px);
 		margin-left: -3px;
-		@include wood.plank(color-mix(in srgb, var(--wijk) 90%, #000), 0px, 1px);
+		@include wood.plank(color-mix(in srgb, var(--wijk) 90%, var(--wijk-ink)), 0px, 1px, 1);
 	}
 	&:nth-child(3) {
 		width: calc(100% + 17px);
 		margin-left: -9px;
-		@include wood.plank(color-mix(in srgb, var(--wijk) 95%, #fff), 1px, 4px);
+		@include wood.plank(color-mix(in srgb, var(--wijk) 95%, #fff), 1px, 4px, 4);
 	}
 	&:nth-child(4) {
 		width: calc(100% + 11px);
 		margin-left: -6px;
-		@include wood.plank(color-mix(in srgb, var(--wijk) 93%, #000), 3px, 0px);
+		@include wood.plank(color-mix(in srgb, var(--wijk) 93%, var(--wijk-ink)), 3px, 0px, 3);
 	}
 
 	// The right-hand nail lets go and the board drops on the left one.
@@ -130,5 +139,14 @@
 		@media (max-width: 359px) {
 			display: none;
 		}
+	}
+}
+
+// White boards need the page behind them to be darker than they are.
+.home.theme-white {
+	background: #d3dbe5;
+
+	.home-plank:nth-child(2n) {
+		background-color: #f3f5f8;
 	}
 }

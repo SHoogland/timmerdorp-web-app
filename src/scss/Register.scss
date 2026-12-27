@@ -1,3 +1,4 @@
+@use "wood";
 @use "vars";
 
 // =============================================================
@@ -92,17 +93,16 @@
 // The wordmark is the brand moment on these pages. The bitmap logo is
 // black line art on transparent, so it cannot be used on a saturated
 // background; this matches the Home hero treatment instead.
+// The same pine sign as on Home, small.
 .auth-brand {
-	margin: 0;
+	padding: 6px 30px 10px;
 	font-family: var(--font-display);
-	font-weight: 700;
 	font-size: 1.25rem;
-	line-height: 1;
-	letter-spacing: 0.03em;
-	// Brand chrome, not a heading. Display-sized it competed with the page
-	// title and stacked three headings on the funnel steps, but it still has
-	// to be comfortably readable.
-	color: rgba(255, 255, 255, 0.9);
+	line-height: 1.2;
+	color: var(--pine-ink);
+	margin-bottom: var(--s-4);
+	transform: rotate(-1.6deg);
+	@include wood.plank(var(--pine-light), 3px, 1px, 1);
 }
 
 // What this particular screen is. Quieter than the wordmark above it.
@@ -293,6 +293,8 @@ body.page-with-red-background {
 	.auth-page .form > button.auth-secondary {
 		--btn-edge: inset 0 0 0 2px #fff;
 		background: transparent;
+		clip-path: none;
+		border-radius: var(--r-md);
 		color: #fff;
 	}
 

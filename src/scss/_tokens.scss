@@ -117,7 +117,7 @@
 
 	// ---- Wood --------------------------------------------------
 	// Grain is transparent black, so it works on any paint colour.
-	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='80' fill='none' stroke='%23000' stroke-opacity='.1' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 12c90-7 150 6 250 1s190-7 270-1M0 28c60 4 104-5 160-3s60 12 104 12 60-12 110-12 90 5 146 3M150 40c40-8 60-4 110-4s80-4 118 4c-38 10-70 7-118 7s-76 3-110-7zM196 41c30-4 90-4 132 0M0 54c70-4 120 6 200 6s190-10 320-6M0 70c120 4 190-6 290-2s150 6 230 2'/%3E%3C/svg%3E");
+	--grain: url("../assets/grain.svg");
 	--nail: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.5) 0 2.4px, rgba(255, 255, 255, 0.45) 2.6px 3.3px, transparent 3.8px);
 
 	// ---- Motion -----------------------------------------------
@@ -226,3 +226,5 @@
 .hut-blue { --hut: var(--blue); --hut-soft: var(--blue-soft); --hut-ink: var(--blue-ink); --on-hut: #fff; }
 .hut-green { --hut: var(--green); --hut-soft: var(--green-soft); --hut-ink: var(--green-ink); --on-hut: #fff; }
 .hut-onbekend { --hut: var(--n-200); --hut-soft: var(--n-50); --hut-ink: var(--n-700); --on-hut: var(--n-700); }
+.hut-white { --hut: #fff; }
+.hut-fuchsia { --hut: var(--fuchsia); }

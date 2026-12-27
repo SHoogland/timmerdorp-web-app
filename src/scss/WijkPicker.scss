@@ -89,3 +89,10 @@
 	// On the dark overlay the "current" ring would be invisible against
 	// white tiles, and nothing is selected yet anyway.
 }
+
+// A different stretch of grain per board (grain is the last background layer).
+@for $i from 2 through 6 {
+	.wijk-grid .wijk-option:nth-child(#{$i}) {
+		background-position: 0 0, 0 0, 9px 50%, calc(100% - 9px) 50%, #{$i * -173px} #{$i * -61px};
+	}
+}

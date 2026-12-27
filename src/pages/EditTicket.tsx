@@ -53,11 +53,11 @@ function EditTicket() {
 	// headings in both directions.
 	const tableCategories = [
 		{
-			name: 'Gegevens Kind',
+			name: 'Kind',
 			props: ['birthdate', 'wristband', 'hutNr', 'opmerkingen']
 		},
 		{
-			name: 'Gegevens huisarts',
+			name: 'Huisarts',
 			props: ['naam_huisarts', 'tel_huisarts']
 		},
 		{

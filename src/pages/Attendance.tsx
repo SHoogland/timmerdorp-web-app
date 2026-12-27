@@ -23,6 +23,8 @@ function Attendance() {
 	const [weekday, setWeekday] = useState('');
 	const [weekdayDisplayname, setWeekdayDisplayname] = useState('');
 	const [outsideEventDays, setOutsideEventDays] = useState(false);
+	// So a volunteer at the gate can see that the last few really went through.
+	const [recent, setRecent] = useState<{ name: string; hutNr: string; present: boolean }[]>([]);
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -84,6 +86,7 @@ function Attendance() {
 				alert((foundChildIsAlreadyPresent ? 'Afwezig' : 'Aanwezig') + ' melden niet gelukt! Vraag na bij Stan of Stephan wat er mis ging...');
 			} else {
 				foundChild['aanwezig_' + weekday] = result.newPresence;
+				setRecent((list) => [{ name: `${foundChild.firstName} ${foundChild.lastName}`, hutNr: foundChild.hutNr, present: !!result.newPresence }, ...list].slice(0, 5));
 				setHasSearched(false);
 				setHasFoundChild(false);
 				setFoundChild({});
@@ -213,6 +216,24 @@ function Attendance() {
 									{isPresentToday ? 'Is vandaag aanwezig' : 'Nog niet aangemeld'}
 								</p>
 							</div>
+						</div>
+					)}
+
+					{!searchIsLoading && !hasSearched && recent.length > 0 && (
+						<div className="attendance-recent">
+							<h2 className="section-title">Zojuist gemeld</h2>
+							<ul>
+								{recent.map((child, index) => (
+									<li key={recent.length - index}>
+										<HutBadge nr={child.hutNr} />
+										<span className="attendance-recent-name">{child.name}</span>
+										<span className={child.present ? 'is-present' : 'is-absent'}>
+											{child.present ? <MdCheckCircle aria-hidden="true" /> : <MdRemoveCircleOutline aria-hidden="true" />}
+											{child.present ? 'Aanwezig' : 'Afwezig'}
+										</span>
+									</li>
+								))}
+							</ul>
 						</div>
 					)}
 

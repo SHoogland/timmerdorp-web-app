@@ -94,10 +94,8 @@ body.page-with-red-background {
 	}
 
 	// The main action becomes white-on-colour — highest possible contrast.
-	.form > button,
 	button.big {
-		--btn-edge: inset 0 -5px 0 var(--pine-deep);
-		background: var(--pine-light);
+		--paint: var(--pine-light);
 		color: var(--pine-ink);
 	}
 

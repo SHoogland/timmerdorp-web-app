@@ -1,3 +1,5 @@
+@use "wood";
+
 .team-photo {
 	position: relative;
 	background: url("../assets/header_bg.jpg") center 58% / cover;
@@ -14,12 +16,6 @@
 	line-height: 1.1;
 	// The coloured login pages paint every h1 white.
 	color: var(--pine-ink) !important;
-	background:
-		var(--nail) 10px 50% / 12px 12px no-repeat,
-		var(--nail) calc(100% - 10px) 50% / 12px 12px no-repeat,
-		linear-gradient(to top, var(--pine-deep) 0 5px, transparent 5px),
-		var(--grain),
-		var(--pine-light);
-	clip-path: polygon(4px 0, 100% 2px, calc(100% - 3px) 100%, 0 calc(100% - 2px));
+	@include wood.plank(var(--pine-light), 4px, 1px, 1);
 	transform: translateX(-50%) rotate(-1.6deg);
 }

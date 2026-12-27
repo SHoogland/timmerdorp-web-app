@@ -195,7 +195,7 @@ function Settings() {
 						<h2 className="section-title">Account</h2>
 						<div className="panel def-list">
 							<div className="def-row">
-								<span className="def-label">Email</span>
+								<span className="def-label">E-mail</span>
 								<span className="def-value selectable">{Parse.User.current()?.get('username')}</span>
 							</div>
 							<div className="def-row">
@@ -205,7 +205,8 @@ function Settings() {
 							<div className="def-row">
 								<span className="def-label">Wijk</span>
 								<span className="def-value">
-									{wijkName} <a onClick={() => navigate('/wijzig-wijk')}>(aanpassen)</a>
+									{wijkName}
+									<button type="button" className="btn-neutral" onClick={() => navigate('/wijzig-wijk')}>Wijzigen</button>
 								</span>
 							</div>
 						</div>
@@ -262,7 +263,7 @@ function Settings() {
 							</section>
 
 							<section className="section">
-								<h2 className="section-title">Event history (0-{shownEvents.length} van {historyLength})</h2>
+								<h2 className="section-title">Gebeurtenissen ({shownEvents.length} van {historyLength})</h2>
 
 								<div className="chip-row">
 									{eventCategories.map((category) => (
