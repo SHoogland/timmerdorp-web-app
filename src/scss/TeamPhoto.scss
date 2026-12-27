@@ -2,7 +2,18 @@
 
 .team-photo {
 	position: relative;
-	background: url("../assets/header_bg.jpg") center 100% / cover;
+	z-index: 0;
+	overflow: hidden;
+
+	// The photo runs on below its frame: that cuts off the empty grass and
+	// moves the group down, clear of the sign.
+	&::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 -9%;
+		background: url("../assets/header_bg.jpg") center 70% / cover;
+	}
 
 	// The two ropes the sign hangs from.
 	&::before {
@@ -12,7 +23,7 @@
 		top: 0;
 		left: 50%;
 		width: min(52vw, 280px);
-		height: calc(var(--safe-top) + 26px);
+		height: calc(var(--safe-top) + 18px);
 		border: solid var(--pine-deep);
 		border-width: 0 3px;
 		transform: translateX(-50%);
@@ -48,7 +59,7 @@
 	left: 50%;
 	z-index: 1;
 	// High up, over the trees, so the people below stay in view.
-	top: calc(var(--safe-top) + 18px);
+	top: calc(var(--safe-top) + 9px);
 	padding: 8px min(6.5vw, 34px) 12px;
 	color: var(--pine-ink);
 	@include wood.plank(var(--pine-light), 4px, 1px, 4, var(--nail)); // a stretch without knots behind the text
