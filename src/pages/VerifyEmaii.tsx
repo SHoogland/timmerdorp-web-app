@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import Layout from '../layouts/layout';
+import AuthSign from '../components/AuthSign';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
 import { useNavigate } from 'react-router-dom';
@@ -52,7 +53,7 @@ function VerifyEmail() {
 		<Layout noHeader={true} backgroundColor='blue'>
 			<div className="auth-page">
 				<div className="auth-head">
-					<div className="auth-brand">Timmerdorp</div>
+					<AuthSign />
 					<div className="funnel-step">
 						<div className="funnel-progress" role="img" aria-label="Stap 2 van 3">
 							<span className="dot is-done" />

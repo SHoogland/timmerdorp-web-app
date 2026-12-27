@@ -37,7 +37,6 @@
 
 	// Only the display-ish bits are centred. Centring the whole column
 	// would also centre input text and placeholders, which looks broken.
-	.auth-brand,
 	.auth-title,
 	h2,
 	.funnel-progress,
@@ -91,21 +90,6 @@
 	padding-bottom: var(--s-1);
 }
 
-// The wordmark is the brand moment on these pages. The bitmap logo is
-// black line art on transparent, so it cannot be used on a saturated
-// background; this matches the Home hero treatment instead.
-// The same pine sign as on Home, small.
-.auth-brand {
-	padding: calc(6px + 2 * var(--display-drop)) 30px 10px;
-	font-family: var(--font-display);
-	font-size: 1.25rem;
-	line-height: 1.2;
-	color: var(--pine-ink);
-	margin-bottom: var(--s-4);
-	transform: rotate(-1.6deg);
-	@include wood.plank(var(--pine-light), 3px, 1px, 1, var(--nail));
-}
-
 // What this particular screen is. Quieter than the wordmark above it.
 // The page heading, and the largest thing on the screen.
 .auth-title {
@@ -116,6 +100,13 @@
 	line-height: 1.05;
 	letter-spacing: 0.005em;
 	color: var(--n-0);
+}
+
+// Who this page is for. Centred, as part of the heading.
+.auth-intro {
+	max-width: 24em;
+	text-align: center;
+	line-height: 1.45;
 }
 
 // ---- Secondary account path ------------------------------------
@@ -362,7 +353,7 @@ body.page-with-red-background {
 }
 
 // The Timmerdorp face looking over its own sign.
-.login-sign {
+.auth-sign {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -377,12 +368,14 @@ body.page-with-red-background {
 			display: none;
 		}
 	}
-	h1 {
+	.auth-sign-name {
 		position: relative;
 		top: 0;
 		margin: 0;
 		padding: calc(8px + 2 * var(--display-drop)) min(6.5vw, 34px) 12px;
 		white-space: nowrap;
+		font-family: var(--font-display);
+		font-weight: 700;
 		font-size: min(11.5vw, 54px);
 		line-height: 1.05;
 		// The coloured pages paint every h1 white.

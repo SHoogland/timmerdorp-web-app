@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import Layout from '../layouts/layout';
+import AuthSign from '../components/AuthSign';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
 import { useNavigate } from 'react-router-dom';
@@ -53,7 +54,7 @@ function NewPassword() {
 		<Layout noHeader={true} backgroundColor='blue'>
 			<div className="auth-page">
 				<div className="auth-head">
-					<div className="auth-brand">Timmerdorp</div>
+					<AuthSign />
 					<h1 className="auth-title">Nieuw Wachtwoord</h1>
 				</div>
 

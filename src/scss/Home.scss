@@ -115,8 +115,8 @@
 	justify-content: flex-start;
 	gap: var(--s-4);
 	width: 100%;
-	min-height: clamp(58px, 9.6vh, 84px);
-	min-height: clamp(58px, 9.6dvh, 84px);
+	min-height: clamp(62px, 11vh, 96px);
+	min-height: clamp(62px, 11dvh, 96px);
 	// The 4px lower edge does not count: contents sit in the middle of
 	// the face above it.
 	padding: 8px calc(var(--inset) + 22px) 12px;

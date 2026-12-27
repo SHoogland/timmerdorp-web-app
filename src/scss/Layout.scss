@@ -42,10 +42,9 @@
 // the registration funnel). The wijk colour becomes the page itself.
 body.page-with-blue-background,
 body.page-with-red-background {
-	// A wall of painted planks, two shades taking turns.
+	// Wood grain, painted over until it only just shows.
 	background:
-		linear-gradient(to top, rgba(0, 0, 0, 0.2) 0 3px, transparent 3px) 0 0 / 100% 84px,
-		linear-gradient(rgba(0, 0, 0, 0.07) 50%, transparent 50%) 0 0 / 100% 168px,
+		linear-gradient(var(--page-veil), var(--page-veil)),
 		var(--grain),
 		var(--page-bg);
 	color: #fff;
@@ -117,11 +116,13 @@ body.page-with-red-background {
 
 body.page-with-blue-background {
 	--page-bg: #2459c9;
+	--page-veil: rgba(36, 89, 201, 0.65);
 	--page-bg-ink: #123a91;
 }
 
 body.page-with-red-background {
 	--page-bg: #b32e20;
+	--page-veil: rgba(179, 46, 32, 0.65);
 	--page-bg-ink: #8a2115;
 }
 
