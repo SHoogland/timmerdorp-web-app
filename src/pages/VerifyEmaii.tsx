@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import Layout from '../layouts/layout';
+import AuthSign from '../components/AuthSign';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
 import { useNavigate } from 'react-router-dom';
@@ -18,14 +19,14 @@ function VerifyEmail() {
 
 		if (!email || !code) {
 			alert('Er is iets misgegaan. Probeer het later opnieuw.');
-			navigate('/email-niet-bevestigd');
+			navigate('/email-niet-bevestigd', { replace: true });
 		} else {
 			try {
 				email = atob(email);
 				code = atob(code);
 			} catch (e) {
 				alert('Er is iets misgegaan. Probeer het later opnieuw.');
-				navigate('/email-niet-bevestigd');
+				navigate('/email-niet-bevestigd', { replace: true });
 				return;
 			}
 			setLoading(true);
@@ -33,16 +34,16 @@ function VerifyEmail() {
 				setLoading(false);
 				if (result === 'not-signed-in') {
 					logOut().then(() => {
-						navigate('/login');
+						navigate('/login', { replace: true });
 					});
 				} else if (result === 'success' || result === 'already_verified') {
 					setSuccess(true);
 					setTimeout(() => {
-						navigate('/is-geen-beheerder');
+						navigate('/is-geen-beheerder', { replace: true });
 					}, 5000);
 				} else {
 					alert('Er is iets misgegaan. Probeer het later opnieuw. ' + JSON.stringify(result));
-					navigate('/email-niet-bevestigd');
+					navigate('/email-niet-bevestigd', { replace: true });
 				}
 			});
 		}
@@ -52,7 +53,7 @@ function VerifyEmail() {
 		<Layout noHeader={true} backgroundColor='blue'>
 			<div className="auth-page">
 				<div className="auth-head">
-					<div className="auth-brand">Timmerdorp</div>
+					<AuthSign />
 					<div className="funnel-step">
 						<div className="funnel-progress" role="img" aria-label="Stap 2 van 3">
 							<span className="dot is-done" />

@@ -1,5 +1,6 @@
 import Parse from 'parse';
 import Layout from '../layouts/layout.tsx';
+import AuthSign from '../components/AuthSign';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaExclamationTriangle } from 'react-icons/fa';
@@ -20,7 +21,7 @@ function Register() {
 
 	useEffect(() => {
 		if (Parse.User.current()) {
-			navigate('/');
+			navigate('/', { replace: true });
 		}
 	}, []);
 
@@ -58,7 +59,7 @@ function Register() {
 		}).then(async function (result) {
 			if (result === 'success') {
 				await Parse.User.logIn(email.toLowerCase().replace(' ', ''), password)
-				navigate('/email-niet-bevestigd')
+				navigate('/email-niet-bevestigd', { replace: true })
 			}
 			setLoading(false)
 		})
@@ -68,15 +69,18 @@ function Register() {
 		<Layout noHeader={true} backgroundColor='blue'>
 			<div className="auth-page">
 				<div className="auth-head">
-					<div className="auth-brand">Timmerdorp App</div>
-					<h1 className="auth-title">Registreren</h1>
+					<AuthSign />
+					<h1 className="auth-title">Registreren als vrijwilliger</h1>
+					<p className="auth-intro">
+						Deze app is <strong>alleen voor vrijwilligers</strong> van Timmerdorp. Kaartjes voor je kinderen koop je in de Timmerdorp-webshop.
+					</p>
 					<div className="funnel-step">
 						<div className="funnel-progress" role="img" aria-label="Stap 1 van 3">
 							<span className="dot is-active" />
 							<span className="dot" />
 							<span className="dot" />
 						</div>
-						<span>Registreren, stap 1 van 3</span>
+						<span>Stap 1 van 3</span>
 					</div>
 				</div>
 

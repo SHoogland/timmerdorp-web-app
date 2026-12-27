@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "staging": "vite --mode staging",
+    "demo": "vite --mode demo",
     "build": "tsc -b && vite build",
     "test-build": "tsc -b && vite build --mode staging",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
@@ -17,6 +18,7 @@
   },
   "dependencies": {
     "@amcharts/amcharts4": "^4.10.39",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
     "@sentry/react": "^10.39.0",
     "@sentry/vite-plugin": "^4.6.0",
     "bootstrap": "^5.3.8",

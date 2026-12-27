@@ -5,9 +5,12 @@ import * as am4core from '@amcharts/amcharts4/core';
 import * as am4charts from '@amcharts/amcharts4/charts';
 import am4themes_animated from '@amcharts/amcharts4/themes/animated';
 import am4themes_kelly from '@amcharts/amcharts4/themes/kelly';
+import Village from '../components/Village';
 import LoadingIcon from '../components/LoadingIcon';
 import { FaSyncAlt } from 'react-icons/fa';
 import '../scss/Statistics.scss';
+
+const DAYS = ['di', 'wo', 'do', 'vr'];
 
 function Statistics() {
 	const [statistieken, setStatistieken] = useState<any>({});
@@ -29,26 +32,13 @@ function Statistics() {
 	}
 	const toSentenceCase = (str: string) => str[0].toUpperCase() + str.slice(1);
 
-	const wijkprops = [
-		{ title: "Totaal aantal kinderen", prop: "count" },
-		{ title: "Aanwezig di", prop: "aanwezig_di" },
-		{ title: "Aanwezig wo", prop: "aanwezig_wo" },
-		{ title: "Aanwezig do", prop: "aanwezig_do" },
-		{ title: "Aanwezig vr", prop: "aanwezig_vr" },
-	];
-
-	const allprops = [
-		{ title: "Totaal aantal kinderen", prop: "count" },
-		{ title: "Kinderen met hutnummer", prop: "haveHutnr" },
-		{ title: "Kinderen met armbandje", prop: "haveWristband" }
-	];
-
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
 				const wijk = await localStorage.getItem('wijkName') || 'yellow';
 				setCurrentWijk(wijk);
-				const sortedWijken = ['yellow', 'red', 'blue', 'green', 'hutlozen'].sort((w) => (wijk === w ? -1 : 1));
+				const sortedWijken = ['yellow', 'red', 'blue', 'green', 'hutlozen'];
+				sortedWijken.sort((a, b) => Number(b === wijk) - Number(a === wijk));
 				setWijken(sortedWijken);
 				await updateData();
 			} catch (error) {
@@ -285,43 +275,40 @@ function Statistics() {
 
 				<section className={`section ${(isLoadingStats && !isRefreshing) ? 'hidden' : ''}`}>
 					<h2 className="section-title">Aanwezigheid per wijk</h2>
+					<Village quarters={statistieken.quarters} />
 					<div className="table-wrap">
-						<table className="stats-table left-column-fixed withHeader">
-							<tbody>
+						<table className="stats-table">
+							<thead>
 								<tr>
-									<td></td>
-									<td>Totaal</td>
-									{wijken.map((wijk, index) => (
-										<td key={index}>
-											{toSentenceCase(wijkNameMap[wijk] || wijk)}
-										</td>
-									))}
+									<th scope="col">Aanwezig</th>
+									{DAYS.map((d) => <th scope="col" key={d}>{d}</th>)}
+									<th scope="col">totaal</th>
 								</tr>
-								{wijkprops.map((p, index) => (
-									<tr key={index}>
-										<td>{p.title}</td>
-										<td>{statistieken[p.prop] || ' – '}</td>
-										{wijken.map((w) => (
-											<td key={w}>
-												{statistieken?.quarters?.[w]?.[p.prop] || ' – '}
-											</td>
-										))}
-									</tr>
-								))}
-								{allprops.map((p, index) => (
-									<tr key={index}>
-										<td>{p.title}</td>
-										<td>{statistieken[p.prop] || ' – '}</td>
-										{wijken.map((w) => (
-											<td key={w}>
-												–
-											</td>
-										))}
-									</tr>
-								))}
+							</thead>
+							<tbody>
+								{wijken.map((w) => {
+									const row = statistieken?.quarters?.[w];
+									return (
+										<tr key={w} className={`hut-${w}${w === currentWijk ? ' is-own' : ''}`}>
+											<th scope="row"><span className="wijk-swatch" />{w === 'hutlozen' ? 'Geen hut' : toSentenceCase(wijkNameMap[w])}</th>
+											{DAYS.map((d) => <td key={d}>{row?.['aanwezig_' + d] || '–'}</td>)}
+											<td>{row?.count || '–'}</td>
+										</tr>
+									);
+								})}
 							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Totaal</th>
+									{DAYS.map((d) => <td key={d}>{statistieken['aanwezig_' + d] || '–'}</td>)}
+									<td>{statistieken.count || '–'}</td>
+								</tr>
+							</tfoot>
 						</table>
 					</div>
+					<p className="stats-note">
+						Van de {statistieken.count || 0} kinderen hebben er {statistieken.haveHutnr || 0} een hutnummer en {statistieken.haveWristband || 0} een polsbandje.
+					</p>
 				</section>
 
 				<section className={`section ${((isLoadingGraphData && !isRefreshing) || !showChildCountGraph) ? 'hidden' : ''}`}>
@@ -334,39 +321,23 @@ function Statistics() {
 				<section className={`section ${((isLoadingStats && !isRefreshing) || !hasAnyPresence) ? 'hidden' : ''}`}>
 					<h2 className="section-title">Aanwezigheidsstrijd</h2>
 					<p className="section-intro">
-						Hieronder zie je wie er de meeste kinderen aanwezig heeft gemeld.
+						Wie heeft de meeste kinderen aanwezig gemeld?
 					</p>
 					<div className="table-wrap">
-						<table className="stats-table leaderboard withHeader top-column-fixed left-column-fixed">
-							<tbody>
+						<table className="stats-table leaderboard">
+							<thead>
 								<tr>
-									<td>
-										Naam
-									</td>
-									<td>
-										Dinsdag
-									</td>
-									<td>
-										Woensdag
-									</td>
-									<td>
-										Donderdag
-									</td>
-									<td>
-										Vrijdag
-									</td>
-									<td>
-										Totaal
-									</td>
+									<th scope="col">Naam</th>
+									{DAYS.map((d) => <th scope="col" key={d}>{d}</th>)}
+									<th scope="col">totaal</th>
 								</tr>
+							</thead>
+							<tbody>
 								{admins.map((admin, index) => (
-									<tr key={index} className={admin.isYou ? 'isYou' : ''}>
-										<td className={admin.wijk}>{admin.naam}</td>
-										<td>{admin.di || 0}</td>
-										<td>{admin.wo || 0}</td>
-										<td>{admin.do || 0}</td>
-										<td>{admin.vr || 0}</td>
-										<td>{admin.total || 0}</td>
+									<tr key={index} className={`hut-${admin.wijk || 'onbekend'}${admin.isYou ? ' is-own' : ''}`}>
+										<th scope="row"><span>{admin.naam}{admin.isYou && ' (jij)'}</span></th>
+										{DAYS.map((d) => <td key={d}>{admin[d] || 0}</td>)}
+										<td>{admin.total}</td>
 									</tr>
 								))}
 							</tbody>
@@ -374,7 +345,7 @@ function Statistics() {
 					</div>
 				</section>
 
-				<button type="button" title="verversen" className="fab sticky bottom-right" onClick={refreshData}>
+				<button type="button" title="Verversen" aria-label="Verversen" className="fab sticky bottom-right" onClick={refreshData}>
 					<FaSyncAlt className={isRefreshing ? 'isRotating' : ''} />
 				</button>
 			</div>

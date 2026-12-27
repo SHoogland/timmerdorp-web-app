@@ -1,0 +1,85 @@
+@use "wood";
+
+.team-photo {
+	position: relative;
+	z-index: 0;
+	overflow: hidden;
+
+	// The photo runs on below its frame: that cuts off the empty grass and
+	// moves the group down, clear of the sign.
+	&::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 -9%;
+		background: url("../assets/header_bg.jpg") center 70% / cover;
+	}
+
+	// The two ropes the sign hangs from.
+	&::before {
+		content: "";
+		position: absolute;
+		z-index: 1;
+		top: 0;
+		left: 50%;
+		width: min(52vw, 280px);
+		height: calc(var(--safe-top) + 18px);
+		border: solid var(--pine-deep);
+		border-width: 0 3px;
+		transform: translateX(-50%);
+		pointer-events: none;
+	}
+}
+
+.team-photo-shade {
+	--btn-edge: none;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	border-radius: 0;
+	background: rgba(8, 12, 22, 0.4);
+	transition: opacity var(--d-3) var(--ease);
+
+	.is-lit & {
+		opacity: 0;
+	}
+	&:active {
+		transform: none;
+	}
+	&:focus-visible {
+		outline-color: #fff;
+		outline-offset: -6px;
+	}
+}
+
+.team-sign {
+	// A tap on the sign counts as a tap on the photo behind it.
+	pointer-events: none;
+	position: absolute;
+	left: 50%;
+	z-index: 1;
+	// High up, over the trees, so the people below stay in view.
+	top: calc(var(--safe-top) + 9px);
+	padding: 8px min(6.5vw, 34px) 12px;
+	color: var(--pine-ink);
+	@include wood.plank(var(--pine-light), 4px, 1px, 4, var(--nail)); // a stretch without knots behind the text
+	transform: translateX(-50%) rotate(-1.6deg);
+
+	h1 {
+		margin: 0;
+		// Moved down by padding here, so the sign grows along.
+		top: 0;
+		padding-top: calc(2 * var(--display-drop));
+		white-space: nowrap;
+		text-align: center;
+		// With the padding this just fills a phone, from the narrowest up.
+		font-size: min(10vw, 54px);
+		line-height: 1.05;
+		// The coloured login pages paint every h1 white.
+		color: inherit !important;
+
+		@media (max-height: 480px) {
+			font-size: min(10vw, 32px);
+		}
+	}
+}

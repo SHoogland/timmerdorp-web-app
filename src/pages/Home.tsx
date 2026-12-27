@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import apiCall from '../utils/apiCall';
 import logOut from '../utils/logOut';
 import getCurrentWijk from '../utils/getCurrentWijk';
-import { FaChevronRight } from 'react-icons/fa';
+import TeamPhoto from '../components/TeamPhoto';
 import WijkPicker from '../components/WijkPicker';
 import '../scss/Home.scss';
 
@@ -28,6 +28,7 @@ const WIJK_LABELS: Record<string, string> = {
 	green: 'Groen',
 	yellow: 'Geel',
 	white: 'Wit / EHBO',
+	fuchsia: 'Fuchsia',
 };
 
 
@@ -80,12 +81,12 @@ function Home() {
 		apiCall('checkIfLoggedIn', { wantsToBecomeAdmin: wantsAdmin }).then((response) => {
 			if (!response.result) {
 				logOut().then(() => {
-					navigate('/login');
+					navigate('/login', { replace: true });
 				});
 			}
 			if (!response.admin) {
 				localStorage.setItem('isAdmin', 'false');
-				navigate('/is-geen-beheerder');
+				navigate('/is-geen-beheerder', { replace: true });
 			}
 
 			if (!response.wijk) {
@@ -94,7 +95,7 @@ function Home() {
 		}).catch((error) => {
 			if (error.message == 'Invalid session token') {
 				logOut().then(() => {
-					navigate('/login');
+					navigate('/login', { replace: true });
 				});
 			}
 		});
@@ -193,8 +194,10 @@ function Home() {
 
 	const openPage = (page: PageItem) => {
 		if (page.component === 'login') {
+			// Sits right next to Instellingen, so an accidental tap is likely.
+			if (!confirm('Wil je uitloggen?')) return;
 			logOut().then(() => {
-				navigate('/login');
+				navigate('/login', { replace: true });
 			});
 			return;
 		}
@@ -241,62 +244,46 @@ function Home() {
 	const bottomBarButtons = menuButtons.map(page => ({
 		icon: page.icon,
 		label: page.title,
+		count: page.component === 'birthdays' ? birthdays : 0,
 		onClick: () => openPage(page)
 	}));
 
 	return (
 		<div className={`home theme-${wijk}`}>
-			<header className="home-hero">
-				<h1 className="home-title">
-					Timmerdorp
-					<span className="home-year">{currentYear}</span>
-				</h1>
-
-			</header>
-
-			<div className="home-info">
+			<TeamPhoto sign={`Timmerdorp ${currentYear}`} dimmed>
+				<div className="home-info">
 					<button
-						className="home-info-card"
+						type="button"
 						onClick={() => window.open('https://buienradar.nl/weer/heiloo/nl/2754516', '_blank')}
 					>
-						<Icon name={weather?.icon || 'partly-sunny'} />
-						<span className="home-info-text">
-							<span className="home-info-lead">{weather ? `${weather.temp}°C` : '—'}</span>
-							<span className="home-info-sub">{weather?.msg || 'Weer laden…'}</span>
+						<span className="home-info-lead">
+							<Icon name={weather?.icon || 'partly-sunny'} />
+							{weather ? `${weather.temp}°` : '–'}
 						</span>
+						<span>{weather?.msg || 'Weer laden…'}</span>
 					</button>
-
-					<button
-						className="home-info-card"
-						onClick={() => navigate('statistieken')}
-					>
-						<Icon name="insert_chart" />
-						<span className="home-info-text">
-							<span className="home-info-lead">{childrenCount} kinderen</span>
-							<span className="home-info-sub">
-								{wijkCount} in wijk {WIJK_LABELS[wijk]?.toLowerCase() || 'blauw'}, {birthdays} {birthdays === 1 ? 'jarige' : 'jarigen'}
-							</span>
-						</span>
+					<button type="button" onClick={() => navigate('statistieken')} aria-label={`${childrenCount} kinderen vandaag aanwezig, bekijk statistieken`}>
+						<span className="home-info-lead">{childrenCount}</span>
+						<span>{childrenCount === 1 ? 'kind' : 'kinderen'}<span className="home-info-extra"> vandaag</span></span>
 					</button>
 				</div>
+			</TeamPhoto>
 
-			<div className="home-rows">
-				{mainButtons.map((page) => (
-					<button
-						key={page.component}
-						onClick={() => openPage(page)}
-						className="home-row"
-					>
-						<Icon name={page.icon} />
-						<span className="home-row-label">{page.title}</span>
-						<span className="home-row-chevron">
-							<FaChevronRight />
-						</span>
-					</button>
-				))}
-			</div>
+			<main className="home-main">
+				<div className="home-planks">
+					{mainButtons.map((page) => (
+						<button type="button" key={page.component} onClick={() => openPage(page)} className="home-plank">
+							<Icon name={page.icon} />
+							<span className="home-plank-label">{page.title}</span>
+							{page.component === 'presence' && wijkCount > 0 && (
+								<span className="home-plank-note">{wijkCount} in {(WIJK_LABELS[wijk === 'white' || wijk === 'fuchsia' ? 'blue' : wijk] || 'Blauw').toLowerCase()}</span>
+							)}
+						</button>
+					))}
+				</div>
+			</main>
 
-			<BottomBar buttons={bottomBarButtons} wijk={wijk} />
+			<BottomBar buttons={bottomBarButtons} />
 
 			{showWijkChoice && (
 				<div className={`wijk-choice${finishedWijkChoice ? ' fadedOut' : ''}`}>

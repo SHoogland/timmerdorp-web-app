@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaExclamationTriangle } from 'react-icons/fa';
 import Card from '../components/Card';
+import AuthSign from '../components/AuthSign';
 import LoadingIcon from '../components/LoadingIcon.tsx';
 import * as Sentry from "@sentry/react";
 
@@ -17,7 +18,7 @@ function Login() {
 
 	useEffect(() => {
 		if (Parse.User.current()) {
-			navigate('/');
+			navigate('/', { replace: true });
 		}
 	}, []);
 
@@ -42,9 +43,9 @@ function Login() {
 					}
 					if (location.href.includes('redirect-to')) {
 						const redirect = location.href.split('redirect-to=')[1].split('&')[0];
-						navigate(decodeURIComponent(redirect));
+						navigate(decodeURIComponent(redirect), { replace: true });
 					} else {
-						navigate('/');
+						navigate('/', { replace: true });
 					}
 				} else {
 					setErrorTitle('Inloggen mislukt');
@@ -56,11 +57,8 @@ function Login() {
 
 	return (
 		<Layout noHeader={true} backgroundColor='blue'>
-			<div className="auth-page">
-				<div className="auth-head">
-					<div className="auth-brand">Timmerdorp App</div>
-					<h1 className="auth-title">Inloggen</h1>
-				</div>
+			<div className="auth-page auth-login">
+				<AuthSign isHeading />
 
 				{errorText && <Card
 					icon={FaExclamationTriangle}
@@ -71,22 +69,24 @@ function Login() {
 				</Card>}
 
 				<div className="form">
+					<label htmlFor="login-email">E-mailadres</label>
 					<input
+						id="login-email"
 						name="email"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 						onKeyUp={(e) => e.key == 'Enter' ? login() : null}
 						type="email"
-						placeholder="E-mailadres"
 						autoComplete="email"
 					/>
+					<label htmlFor="login-password">Wachtwoord</label>
 					<input
+						id="login-password"
 						name="password"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						onKeyUp={(e) => e.key == 'Enter' ? login() : null}
 						type="password"
-						placeholder="Wachtwoord"
 						autoComplete="current-password"
 					/>
 					<button className='big' onClick={() => login()}>Inloggen</button>

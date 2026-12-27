@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
+import { BandBadge, HutBadge } from '../components/Badges';
 import { useNavigate } from 'react-router-dom';
+import useBack from '../utils/useBack';
 
 interface Ticket {
 	[key: string]: any;
@@ -47,16 +49,17 @@ function EditTicket() {
 	const [ticket, setTicket] = useState<Ticket>({});
 	const [ticketPropertiesMap, setTicketPropertiesMap] = useState<TicketPropertiesMap>({});
 	const navigate = useNavigate();
+	const goBack = useBack('/bekijk-ticket' + window.location.search);
 
 	// Mirrors the view page's groups, so the same fields sit under the same
 	// headings in both directions.
 	const tableCategories = [
 		{
-			name: 'Gegevens Kind',
+			name: 'Kind',
 			props: ['birthdate', 'wristband', 'hutNr', 'opmerkingen']
 		},
 		{
-			name: 'Gegevens huisarts',
+			name: 'Huisarts',
 			props: ['naam_huisarts', 'tel_huisarts']
 		},
 		{
@@ -70,14 +73,14 @@ function EditTicket() {
 		const ticketId = urlParams.get('ticket-id');
 
 		if (!ticketId) {
-			navigate('/zoek');
+			navigate('/zoek', { replace: true });
 		} else {
 			apiCall('findChildById', { id: ticketId }).then((result) => {
 				setLoading(false);
 
 				if (!result || result.response !== 'success' || !result.ticket) {
 					alert('Ticket niet gevonden');
-					navigate('/zoek');
+					navigate('/zoek', { replace: true });
 					return;
 				}
 
@@ -93,10 +96,8 @@ function EditTicket() {
 		const result = await apiCall('saveTicketEdit', { ticket, reason })
 		if (!result || result.message != 'success') alert('hmmmm (geen response)')
 		setLoading(false);
-		navigate('/bekijk-ticket?ticket-id=' + ticket.id, { replace: true });
+		goBack();
 	};
-
-	const cancel = () => navigate('/bekijk-ticket?ticket-id=' + ticket.id, { replace: true });
 
 	const getLabel = (prop: string) =>
 		(ticketPropertiesMap[prop] || {}).appLabel || (ticketPropertiesMap[prop] || {}).label || prop;
@@ -104,20 +105,16 @@ function EditTicket() {
 	const displayName = [ticket.firstName, ticket.lastName].filter(Boolean).join(' ');
 
 	return (
-		<Layout title="" noPadding={true} onBack={cancel} theme={getWijkThemeClass(ticket.hutNr).replace('theme-', '')}>
+		<Layout title="Ticket bewerken" noPadding={true} onBack={goBack} theme={getWijkThemeClass(ticket.hutNr).replace('theme-', '')}>
 			<LoadingIcon shown={loading} />
 			{!loading &&
 				<div className={'ticketCard ticket-edit ' + getWijkThemeClass(ticket.hutNr)}>
-					<h1 className="ticket-name">{displayName || 'Ticket bewerken'}</h1>
-
-					{/* Same identity chips as the view page; they track what you type. */}
-					<div className="ticket-subline">
-						{ticket.wristband
-							? <span className="ticket-chip">Bandje {ticket.wristband}</span>
-							: <span className="ticket-chip neutral">Nog geen bandje</span>}
-						{ticket.hutNr
-							? <span className="ticket-chip">Hutje {ticket.hutNr}</span>
-							: <span className="ticket-chip neutral">Nog geen hutje</span>}
+					<div className="ticket-head">
+						<HutBadge nr={ticket.hutNr} large />
+						<div>
+							<h1 className="ticket-name">{displayName || 'Ticket bewerken'}</h1>
+							<BandBadge nr={ticket.wristband} />
+						</div>
 					</div>
 
 					<div className="ticket-group">
@@ -181,7 +178,7 @@ function EditTicket() {
 					))}
 
 					<div className="ticket-form-bar">
-						<button className="btn-neutral" onClick={cancel}>Annuleren</button>
+						<button className="btn-neutral" onClick={goBack}>Annuleren</button>
 						<button onClick={save}>Opslaan</button>
 					</div>
 				</div>}

@@ -1,3 +1,5 @@
+@use "numberplate";
+@use "responsive";
 @use "vars";
 
 // =============================================================
@@ -10,47 +12,48 @@
 	width: 100%;
 	max-width: 680px;
 	margin: 0 auto;
+	min-height: 100vh;
 	min-height: 100dvh;
 	background: var(--c-bg);
 	padding: 0 var(--gutter) calc(var(--s-10) + var(--safe-bottom));
 }
 
-.ticket-name {
-	margin: var(--s-2) 0 var(--s-1);
-	font-family: var(--font-display);
-	font-size: 1.875rem;
-	line-height: 1.1;
-	letter-spacing: 0.005em;
-}
-
-.ticket-subline {
+.ticket-head {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--s-2);
-	margin-bottom: var(--s-6);
+	gap: var(--s-5);
+	margin: var(--s-1) 0 var(--s-5);
 }
 
-.ticket-chip {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--s-1);
-	height: 30px;
-	padding: 0 var(--s-3);
-	border-radius: var(--r-full);
-	background: var(--wijk-soft);
-	color: var(--wijk-ink);
-	font-size: var(--t-micro);
-	font-weight: 700;
-	font-variant-numeric: tabular-nums;
+.ticket-name {
+	margin: 0 0 var(--s-2);
+	font-size: min(1.875rem, 8.4vw);
+	line-height: 1.08;
+	overflow-wrap: anywhere;
+}
 
-	&.neutral {
-		background: var(--c-surface-sunken);
-		color: var(--c-text-2);
+// An allergy must not be something you scroll past.
+.ticket-remark {
+	margin: 0 0 var(--s-6);
+	padding: var(--s-4);
+	border-radius: var(--r-md);
+	background: var(--yellow);
+	color: var(--n-900);
+	font-size: 1.0625rem;
+}
+
+.ticket-actions,
+.ticket-edit-btn {
+	svg {
+		flex: 0 0 auto;
+		width: 1.375em;
+		height: 1.375em;
 	}
 }
 
-// ---- Property groups ------------------------------------------
+.ticket-edit-btn {
+	margin-bottom: var(--s-8);
+}
 
 .ticket-group {
 	margin-bottom: var(--s-6);
@@ -67,45 +70,60 @@
 	}
 }
 
-.ticket-table {
+// Label beside value, or above it when there is no room for both: a small
+// phone, large text, or a zoomed page.
+@mixin label-value-rows {
+	display: block;
 	width: 100%;
 	background: var(--c-surface);
 	border-radius: var(--r-lg);
 	box-shadow: var(--e-1);
 	overflow: hidden;
-	font-size: var(--t-small);
+	font-size: 0.9375rem;
+	text-align: left;
 
-	td {
+	tbody {
+		display: block;
+	}
+	tr {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--s-3);
 		padding: var(--s-3) var(--s-4);
-		border-bottom: 1px solid var(--c-border);
-		vertical-align: top;
-	}
 
-	tr:last-child td {
-		border-bottom: none;
+		& + tr {
+			border-top: 1px solid var(--c-border);
+		}
 	}
-
-	// Label column stays narrow and quiet; the value is what matters.
+	td {
+		min-width: 0;
+		padding: 0;
+		border: 0;
+		overflow-wrap: anywhere;
+	}
 	td:first-child {
-		width: 42%;
-		color: var(--c-text-3);
-		font-weight: 600;
+		flex: 0.7 1 7.6em;
+		color: var(--c-text-2);
+		font-weight: 500;
 	}
-
 	td:last-child {
+		flex: 1 1 8em;
 		color: var(--c-text);
 		font-weight: 550;
 	}
+}
+
+.ticket-table {
+	@include label-value-rows;
 
 	.is-empty {
-		color: var(--c-text-3);
-		font-style: italic;
+		color: var(--c-text-2);
 		font-weight: 400;
 	}
-
 	a {
-		color: var(--wijk);
-		font-weight: 650;
+		display: inline-block;
+		padding: 4px 0;
 	}
 }
 
@@ -135,9 +153,9 @@
 	label {
 		display: block;
 		margin-bottom: var(--s-1);
-		font-size: var(--t-micro);
+		font-size: var(--t-small);
 		font-weight: 600;
-		color: var(--c-text-3);
+		color: var(--c-text-2);
 	}
 
 	input,
@@ -145,7 +163,8 @@
 		width: 100%;
 		background: var(--c-surface-sunken);
 		border-color: transparent;
-		font-size: var(--t-small);
+		// Below 16px iOS zooms the page in when the field gets focus.
+		font-size: max(16px, 1rem);
 		font-weight: 550;
 
 		&:focus {
@@ -177,23 +196,27 @@
 
 .ticket-form-bar {
 	position: sticky;
-	bottom: 0;
+	bottom: var(--kb);
 	z-index: 20;
 	display: flex;
 	gap: var(--s-2);
 	margin: var(--s-8) calc(var(--gutter) * -1) 0;
 	padding: var(--s-3) var(--gutter);
 	padding-bottom: calc(var(--s-3) + var(--safe-bottom));
+
+	@include responsive.short {
+		padding-top: 6px;
+		padding-bottom: 6px;
+	}
 	border-top: 1px solid var(--c-border);
-	background: color-mix(in srgb, var(--c-bg) 88%, transparent);
-	backdrop-filter: blur(12px);
+	background: var(--c-bg-veil);
 	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
 
 	// Same button metrics as .ticket-actions on the view page.
 	button {
 		flex: 1 1 auto;
 		min-height: 50px;
-		font-size: var(--t-small);
 	}
 
 	// Cancel is the smaller escape hatch; save owns the width.
@@ -228,7 +251,8 @@
 			content: "";
 			position: absolute;
 			left: var(--s-4);
-			top: 1.15em;
+			// Level with the middle of the first line.
+			top: calc(var(--s-3) + 0.725em - 3px);
 			width: 7px;
 			height: 7px;
 			border-radius: var(--r-full);
@@ -241,17 +265,35 @@
 
 .ticket-actions {
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: var(--s-2);
-	margin-top: var(--s-8);
+	// Two by two, or one below the other when the words would not fit.
+	// Two by two, or one below the other when the text needs the width.
+	grid-template-columns: repeat(auto-fit, minmax(max(9.75em, 40%), 1fr));
+	gap: var(--s-3);
+	margin-bottom: var(--s-6);
 
-	button {
-		min-height: 50px;
-		font-size: var(--t-small);
+	button,
+	.ticket-call {
+		min-height: 56px;
+		padding: 4px var(--s-1);
+		text-align: center;
+		line-height: 1.15;
 	}
-
-	.span-2 {
-		grid-column: span 2;
+	svg {
+		width: 22px;
+		height: 22px;
+	}
+	.material-icons {
+		display: flex;
+	}
+	.ticket-call {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--s-2);
+		border-radius: var(--r-md);
+		background: var(--wijk-ink);
+		color: #fff;
+		text-decoration: none;
 	}
 }
 
@@ -269,11 +311,21 @@
 	}
 
 	.wristband-suggestions {
-		max-width: 480px;
-		margin: 0 auto var(--s-4);
-		text-align: center;
-		font-size: var(--t-small);
-		color: var(--c-text-2);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s-2);
+		margin-bottom: var(--s-4);
+
+		span {
+			flex: 1 1 7em;
+			font-weight: 650;
+		}
+		button {
+			padding-top: calc(2 * var(--display-drop));
+			font-family: var(--font-display);
+			font-size: 1.25rem;
+		}
 	}
 
 	.wristband-saving {
@@ -284,18 +336,13 @@
 	}
 }
 
-// Zooltjes row: the whole value cell is one tap target.
-.ticketTable td.sole-cell {
-	padding: 0;
-}
-
 .sole-toggle {
 	display: flex;
 	align-items: center;
 	gap: var(--s-3);
 	min-height: var(--tap);
-	margin: 0;
-	padding: 0 var(--s-4);
+	margin: -10px 0;
+	padding: 0;
 	font-size: var(--t-small);
 	font-weight: 600;
 	color: var(--c-text);
@@ -322,52 +369,23 @@
 }
 
 .ticketTable {
-	width: 100%;
+	@include label-value-rows;
 	max-width: 480px;
 	margin: 0 auto var(--s-6);
-	background: var(--c-surface);
-	border-radius: var(--r-lg);
-	box-shadow: var(--e-1);
-	overflow: hidden;
-	font-size: var(--t-small);
-	text-align: left;
-
-	td {
-		padding: var(--s-3) var(--s-4);
-		border-bottom: 1px solid var(--c-border);
-	}
-
-	tr:last-child td {
-		border-bottom: none;
-	}
-
-	td:first-child {
-		width: 44%;
-		color: var(--c-text-3);
-		font-weight: 600;
-	}
 }
 
 .wristband-entry {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--s-3);
 	max-width: 480px;
 	margin: 0 auto;
 
-	.wristband-number {
-		width: 108px;
-		min-width: 108px;
-		height: 60px;
-		min-height: 60px;
-		font-size: 1.75rem;
-		border-radius: var(--r-lg);
+	.wristband-number[type="number"] {
+		@include numberplate.field;
+		min-width: 0;
+		margin: 0;
 	}
-
 	button.big {
-		width: auto;
-		flex: 1;
-		min-height: 60px;
+		min-height: 66px;
+		margin-top: var(--s-4);
+		font-size: 1.375rem;
 	}
 }

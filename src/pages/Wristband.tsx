@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import Layout from '../layouts/layout';
 import { useNavigate } from 'react-router-dom';
+import useBack from '../utils/useBack';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
+import { BandBadge, HutBadge } from '../components/Badges';
 import { useIsMounted } from '../utils/useIsMounted';
 
 interface Ticket {
@@ -19,6 +21,7 @@ function Wristband() {
 	const [errorHelp, setErrorHelp] = useState('');
 	const [ticket, setTicket] = useState<Ticket>({});
 	const navigate = useNavigate();
+	const goBack = useBack();
 	const isMountedRef = useIsMounted();
 
 	const formatWristbandNr = (num: number | string) => {
@@ -45,7 +48,7 @@ function Wristband() {
 					if (result.response === 'unauthorized') {
 						// one of two reasons: either the user is not logged in, or the user is not an admin
 						// at /is-geen-beheerder both cases are handled
-						navigate('/is-geen-beheerder');
+						navigate('/is-geen-beheerder', { replace: true });
 						return;
 					}
 					setErrorTitle(result.error || result.response);
@@ -60,7 +63,8 @@ function Wristband() {
 				const cameFromExplicitAction = new URLSearchParams(window.location.search).has('origin');
 				if (result.ticket.wristband) {
 					if (!cameFromExplicitAction && !confirm('Dit kind heeft al een polsbandje. Wil je een nieuw polsbandje toewijzen?')) {
-						navigate('/');
+						goBack();
+						return;
 					}
 					// Prefill de textbox met het bestaande polsbandnummer
 					setWristbandNumber(result.ticket.wristband);
@@ -92,7 +96,7 @@ function Wristband() {
 				}
 			});
 		} else {
-			navigate('/');
+			navigate('/', { replace: true });
 		}
 	}, []);
 
@@ -128,7 +132,7 @@ function Wristband() {
 			}
 			localStorage.setItem('lastWristbandAssignmentDate', '' + +new Date()); // save unix timestamp as string
 			localStorage.setItem('lastAssignedWristband', newWristbandNumber);
-			navigate('/');
+			goBack();
 		}).catch((error) => {
 			// Handle any errors that might occur
 			console.error('Error saving wristband:', error);
@@ -173,33 +177,31 @@ function Wristband() {
 
 				{errorTitle && <p className="wristband-error"><b>{errorTitle}</b><br />{errorHelp}</p>}
 				{!loading && ticket.id && (
+					<>
+					<div className="ticket-head">
+						<HutBadge nr={ticket.hutNr} large />
+						<div>
+							<h2 className="ticket-name">{ticket.firstName + ' ' + ticket.lastName}</h2>
+							<BandBadge nr={ticket.wristband} />
+						</div>
+					</div>
 					<table className="ticketTable">
 						<tbody>
 							<tr>
-								<td><b>Naam:</b></td>
-								<td>{ticket.firstName + ' ' + ticket.lastName}</td>
+								<td>Geboortedatum</td>
+								<td>{ticket.birthdate}</td>
 							</tr>
 							<tr>
-								<td><b>Ticketnummer:</b></td>
+								<td>Ticketnummer</td>
 								<td>{ticket.id}</td>
 							</tr>
 							<tr>
-								<td><b>Geboortedatum:</b></td>
-								<td>{ticket.birthdate}</td>
-							</tr>
-							{ticket.hutNr && (
-								<tr>
-									<td><b>Hutnummer:</b></td>
-									<td>{ticket.hutNr}</td>
-								</tr>
-							)}
-							<tr>
-								<td><b>Zooltjes besteld:</b></td>
+								<td>Zooltjes besteld</td>
 								<td>{ticket.hasSole ? 'Ja' : 'Nee'}</td>
 							</tr>
 							{ticket.hasSole && (
 								<tr>
-									<td><b>Zooltjes opgehaald:</b></td>
+									<td>Zooltjes opgehaald</td>
 									<td className="sole-cell">
 										<label className="sole-toggle" htmlFor="collectedSole">
 											<input
@@ -217,10 +219,19 @@ function Wristband() {
 							)}
 						</tbody>
 					</table>
+					</>
 				)}
 
-				{wristbandSuggestions[0] != '' && <p className="wristband-suggestions"><b>Wil je soms <a onClick={() => saveWristband(wristbandSuggestions[0])}>bandje {wristbandSuggestions[0]}</a> of <a onClick={() => saveWristband(wristbandSuggestions[1])}>bandje {wristbandSuggestions[1]}</a> toewijzen?</b></p>}
+				{wristbandSuggestions[0] != '' && (
+					<div className="wristband-suggestions">
+						<span>Volgende bandje?</span>
+						{wristbandSuggestions.map((nr) => (
+							<button key={nr} type="button" className="btn-neutral" onClick={() => saveWristband(nr)}>{nr}</button>
+						))}
+					</div>
+				)}
 				<div className="wristband-entry">
+					<label htmlFor="wristbandInput" className="section-title">Polsbandnummer</label>
 					<input
 						type="number"
 						maxLength={3}

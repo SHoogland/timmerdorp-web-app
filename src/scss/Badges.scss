@@ -1,0 +1,51 @@
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.hut-badge-house {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: flex-end;
+	justify-content: center;
+	// Sized in em, so the house grows with its number.
+	width: 2.84em;
+	height: 2.84em;
+	padding-bottom: 0.42em;
+	font-family: var(--font-display);
+	font-size: min(1.1875rem, 6.6vw);
+	line-height: 1;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.2) 0 4px, transparent 4px), var(--hut);
+	color: var(--on-hut);
+	clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%);
+
+	&.is-large {
+		font-size: min(2.125rem, 9.4vw);
+	}
+}
+
+.band-badge {
+	flex: 0 0 auto;
+	font-size: min(0.9375rem, 5vw);
+	font-weight: 500;
+	line-height: 1.3;
+	color: var(--c-text-2);
+	white-space: nowrap;
+
+	b {
+		font-weight: 750;
+		color: var(--c-text);
+	}
+}
+
+// Says that a card opens something.
+.card-chevron {
+	flex: 0 0 auto;
+	width: 14px;
+	height: 14px;
+	color: var(--c-text-2);
+}

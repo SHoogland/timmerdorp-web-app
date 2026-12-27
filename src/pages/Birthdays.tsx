@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiCall from '../utils/apiCall';
-import { FaShareAlt, FaSearch, FaBirthdayCake } from 'react-icons/fa';
+import { FaChevronRight, FaShareAlt } from 'react-icons/fa';
+import { HutBadge } from '../components/Badges';
+import hutWijk from '../utils/hutWijk';
 import Layout from '../layouts/layout';
 import '../scss/Birthdays.scss';
 
@@ -26,7 +28,7 @@ const Birthdays: React.FC = () => {
 					if (result.response === 'unauthorized') {
 						// one of two reasons: either the user is not logged in, or the user is not an admin
 						// at /is-geen-beheerder both cases are handled
-						navigate('/is-geen-beheerder');
+						navigate('/is-geen-beheerder', { replace: true });
 						return;
 					}
 					setError(true);
@@ -40,24 +42,6 @@ const Birthdays: React.FC = () => {
 
 		fetchData();
 	}, []);
-
-	// Function to get wijk color based on hut number
-	const getWijkColor = (hutNr: string): string => {
-		if (!hutNr) return 'onbekend';
-		const firstDigit = hutNr[0];
-		switch (firstDigit) {
-			case '0': return 'yellow';
-			case '1': return 'red';
-			case '2': return 'blue';
-			case '3': return 'green';
-			default: return 'onbekend';
-		}
-	};
-
-	// Function to get CSS class for wijk color
-	const getWijkClass = (hutNr: string): string => {
-		return getWijkColor(hutNr);
-	};
 
 	const shareDate = (d: string) => {
 		const bdays = data[d].kids;
@@ -85,7 +69,7 @@ const Birthdays: React.FC = () => {
 			<div className={`birthdays-page wijk-${currentWijk}`}>
 				{error && (
 					<div className="empty-state">
-						<p>Er is iets fout gegaan...</p>
+						<p>De verjaardagen konden niet worden geladen. Controleer je internetverbinding en open de pagina opnieuw.</p>
 					</div>
 				)}
 
@@ -119,7 +103,7 @@ const Birthdays: React.FC = () => {
 								</div>
 							) : day.kids.length === 0 ? (
 								<div className="empty-state">
-									<p>Geen kinderen jarig</p>
+									<p>Niemand jarig</p>
 								</div>
 							) : (
 								<div className="birthday-list">
@@ -127,20 +111,16 @@ const Birthdays: React.FC = () => {
 										<button
 											type="button"
 											key={idx}
-											className={`birthday-card wijk-${getWijkClass(bday.hutNr)}`}
+											className={`birthday-card hut-${hutWijk(bday.hutNr)}`}
 											onClick={() => zoekKind(bday)}
 										>
-											<span className="cake-chip" aria-hidden="true">
-												<FaBirthdayCake />
+											<HutBadge nr={bday.hutNr} />
+											<span className="birthday-name">{bday.name}</span>
+											<span className="birthday-age">
+												<span className="birthday-age-label">wordt</span>
+												{bday.newAge}
 											</span>
-											<span className="birthday-main">
-												<span className="birthday-name">{bday.name}</span>
-												<span className="birthday-sub">Wordt {bday.newAge}!</span>
-												<span className="birthday-sub">Hutje: {bday.hutNr}</span>
-											</span>
-											<span className="birthday-search" aria-hidden="true">
-												<FaSearch />
-											</span>
+											<FaChevronRight className="card-chevron" aria-hidden="true" />
 										</button>
 									))}
 								</div>

@@ -1,5 +1,6 @@
 import { useRouteError } from 'react-router-dom';
 import Layout from '../layouts/layout';
+import AuthSign from '../components/AuthSign';
 
 export default function ErrorPage() {
     const error: any = useRouteError();
@@ -15,7 +16,7 @@ export default function ErrorPage() {
         <Layout noHeader={true} backgroundColor='red'>
             <div className="auth-page error-page">
                 <div className="auth-head">
-                    <div className="auth-brand">Timmerdorp</div>
+                    <AuthSign />
                 </div>
 
                 <h2>Sorry, er is iets fout gegaan.</h2>

@@ -9,9 +9,10 @@
 	.def-list {
 		.def-row {
 			display: flex;
-			align-items: baseline;
+			flex-wrap: wrap;
+			align-items: center;
 			justify-content: space-between;
-			gap: var(--s-4);
+			gap: 0 var(--s-4);
 			padding: var(--s-3) var(--s-4);
 			border-bottom: 1px solid var(--c-border);
 			min-height: var(--tap);
@@ -29,13 +30,17 @@
 		}
 
 		.def-value {
-			flex: 1 1 auto;
+			flex: 1 1 10em;
 			min-width: 0;
 			text-align: right;
 			font-weight: 600;
 			color: var(--c-text);
 			// Long e-mail addresses must not push the row sideways.
 			overflow-wrap: anywhere;
+
+			button {
+				margin-left: var(--s-3);
+			}
 
 			a {
 				font-weight: 600;
@@ -64,13 +69,12 @@
 			}
 		}
 
-		// Shares the row with the actions. The address truncates rather than
-		// wrapping to its own line, which was making every row two-storey.
+		// Shares the row with the actions.
 		.person {
 			display: flex;
 			flex-direction: column;
 			min-width: 0;
-			flex: 1 1 auto;
+			flex: 1 1 9em;
 		}
 
 		.person-name {
@@ -83,9 +87,7 @@
 			font-size: var(--t-small);
 			color: var(--c-text-3);
 			line-height: 1.35;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
+			overflow-wrap: anywhere;
 		}
 
 		.person-actions {
@@ -104,25 +106,19 @@
 	}
 
 	// ---- Event category filter ---------------------------------
-	// Scrolls inside itself; the page never moves sideways.
+	// Wraps, because options scrolled out of sight are options nobody finds.
 	.chip-row {
 		display: flex;
+		flex-wrap: wrap;
 		gap: var(--s-2);
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		-webkit-overflow-scrolling: touch;
-		scrollbar-width: none;
 		padding-bottom: var(--s-2);
 		margin-bottom: var(--s-3);
-
-		&::-webkit-scrollbar {
-			display: none;
-		}
 	}
 
 	.chip {
+		--btn-edge: none;
 		flex: 0 0 auto;
-		min-height: 36px;
+		min-height: var(--tap);
 		padding: 0 var(--s-4);
 		border-radius: var(--r-full);
 		font-size: var(--t-small);
@@ -194,21 +190,37 @@
 .scanner-page {
 	position: fixed;
 	inset: 0;
-	z-index: 2;
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	justify-content: center;
-	// The camera feed needs a true black surround, not a themed surface.
+	gap: var(--s-6);
+	overflow-y: auto;
 	background: #000;
-	color: #fff;
+
+	// Centred, but never cut off at the top when it is taller than the screen.
+	> :first-child {
+		margin-top: auto;
+	}
+	> :last-child {
+		margin-bottom: auto;
+	}
 
 	.scanner-stage {
 		width: 100%;
-		text-align: center;
+		// On its side the camera image would be taller than the screen.
+		max-width: max(300px, 110vh);
+		max-width: max(300px, 110dvh);
 	}
-
 	#qrscanner {
 		width: 100%;
+	}
+	p {
+		margin: 0;
+		padding: 0 var(--s-8);
+		text-align: center;
+		font-size: 1.125rem;
+		font-weight: 600;
+		color: #fff;
 	}
 }
 
@@ -224,8 +236,6 @@
 	border-radius: var(--r-full);
 	background: rgba(255, 255, 255, 0.18);
 	color: #fff;
-	backdrop-filter: blur(8px);
-	-webkit-backdrop-filter: blur(8px);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 
 	svg {

@@ -5,27 +5,28 @@ import '../scss/BottomBar.scss';
 interface BottomBarButton {
 	icon: string;
 	label?: string;
+	/** Shown as a small counter on the icon when above zero. */
+	count?: number;
 	onClick: () => void;
-	active?: boolean;
 }
 
 interface BottomBarProps {
 	buttons: BottomBarButton[];
-	wijk?: string;
 }
 
-const BottomBar: React.FC<BottomBarProps> = ({ buttons, wijk }) => {
+const BottomBar: React.FC<BottomBarProps> = ({ buttons }) => {
 	return (
-		<nav className={`bottom-bar ${wijk || ''}`}>
+		<nav className="bottom-bar">
 			{buttons.map((btn, idx) => (
 				<button
 					key={idx}
 					type="button"
-					className={`bottom-bar-btn${btn.active ? ' active' : ''}`}
+					className="bottom-bar-btn"
 					onClick={btn.onClick}
-					aria-label={btn.label}
+					aria-label={btn.count ? `${btn.label} (${btn.count})` : btn.label}
 				>
 					<Icon name={btn.icon} />
+					{!!btn.count && <span className="bottom-bar-count" aria-hidden="true">{btn.count}</span>}
 					{btn.label && <span className="bottom-bar-label">{btn.label}</span>}
 				</button>
 			))}

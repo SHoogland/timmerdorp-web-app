@@ -10,42 +10,47 @@ interface QrCodeProps {
 
 const QrCode = (props: QrCodeProps) => {
     const [loading, setLoading] = useState(true);
+    const [failed, setFailed] = useState(false);
 
-    let htmlScanner: Html5Qrcode | null = null;
-
-    const render = async () => {
-        // Success callback is required.
-        if (!(props.qrCodeSuccessCallback)) {
-            throw "qrCodeSuccessCallback is required callback.";
-        }
-    
-        if (!htmlScanner) {
-            htmlScanner = new Html5Qrcode("qrscanner", false);
-        }
-
-        const config = { fps: props.fps, qrbox: props.qrbox };
-        setLoading(true);
-        await htmlScanner.start({ facingMode: "environment" }, config, props.qrCodeSuccessCallback, props.qrCodeErrorCallback);
-        setLoading(false);
-    };
-
-    const stop = async () => {
-        if (htmlScanner?.getState() === Html5QrcodeScannerState.SCANNING) {
-            await htmlScanner?.stop();
-        }
-    };
-    
     useEffect(() => {
-        render();
-        // cleanup function when component will unmount
+        const scanner = new Html5Qrcode('qrscanner', false);
+        let started: Promise<unknown> | null = null;
+        let unmounted = false;
+
+        // Deferred, so a mount that is undone at once (React's strict mode)
+        // never touches the camera.
+        const timer = setTimeout(() => {
+            started = scanner
+                .start(
+                    { facingMode: 'environment' },
+                    { fps: props.fps, qrbox: props.qrbox },
+                    props.qrCodeSuccessCallback,
+                    props.qrCodeErrorCallback,
+                )
+                .catch((error) => {
+                    console.error('Camera could not start', error);
+                    if (!unmounted) setFailed(true);
+                })
+                .finally(() => {
+                    if (!unmounted) setLoading(false);
+                });
+        });
+
         return () => {
-            stop();
+            unmounted = true;
+            clearTimeout(timer);
+            // Wait for a start that is still under way, or the camera stays on.
+            started?.then(() => {
+                if (scanner.getState() === Html5QrcodeScannerState.SCANNING) return scanner.stop();
+            });
         };
     }, []);
 
     return (
         <>
-        {loading && <div>Loading...</div>}
+        {loading && <p>Camera starten…</p>}
+        {!loading && !failed && <p>Richt de camera op de QR-code van het ticket.</p>}
+        {failed && <p role="alert">De camera kan niet starten. Geef deze site toegang tot je camera in de instellingen van je browser en probeer het opnieuw.</p>}
         <div id="qrscanner" />
         </>
     );

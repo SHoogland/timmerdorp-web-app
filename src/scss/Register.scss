@@ -1,3 +1,4 @@
+@use "wood";
 @use "vars";
 
 // =============================================================
@@ -12,7 +13,8 @@
 
 // These pages drop the app bar, so the shell's min-height (which subtracts
 // the app bar) would leave the sticky footer floating above the bottom edge.
-.main-content.has-footer:has(.auth-page) {
+.main-content.no-header.has-footer {
+	min-height: 100vh;
 	min-height: 100dvh;
 }
 
@@ -35,7 +37,6 @@
 
 	// Only the display-ish bits are centred. Centring the whole column
 	// would also centre input text and placeholders, which looks broken.
-	.auth-brand,
 	.auth-title,
 	h2,
 	.funnel-progress,
@@ -47,7 +48,7 @@
 	// .auth-title), so it matches that size exactly.
 	h2 {
 		font-family: var(--font-display);
-		font-size: clamp(1.75rem, 8vw, 2.25rem);
+		font-size: min(2.25rem, 8vw);
 		font-weight: 700;
 		line-height: 1.05;
 		letter-spacing: 0.005em;
@@ -89,32 +90,23 @@
 	padding-bottom: var(--s-1);
 }
 
-// The wordmark is the brand moment on these pages. The bitmap logo is
-// black line art on transparent, so it cannot be used on a saturated
-// background; this matches the Home hero treatment instead.
-.auth-brand {
-	margin: 0;
-	font-family: var(--font-display);
-	font-weight: 700;
-	font-size: 1.25rem;
-	line-height: 1;
-	letter-spacing: 0.03em;
-	// Brand chrome, not a heading. Display-sized it competed with the page
-	// title and stacked three headings on the funnel steps, but it still has
-	// to be comfortably readable.
-	color: rgba(255, 255, 255, 0.9);
-}
-
 // What this particular screen is. Quieter than the wordmark above it.
 // The page heading, and the largest thing on the screen.
 .auth-title {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: clamp(1.75rem, 8vw, 2.25rem);
+	font-size: min(2.25rem, 8vw);
 	font-weight: 700;
 	line-height: 1.05;
 	letter-spacing: 0.005em;
 	color: var(--n-0);
+}
+
+// Who this page is for. Centred, as part of the heading.
+.auth-intro {
+	max-width: 24em;
+	text-align: center;
+	line-height: 1.45;
 }
 
 // ---- Secondary account path ------------------------------------
@@ -192,10 +184,11 @@
 // ---- Error page ------------------------------------------------
 // A routing failure should read as a small, calm notice you can walk
 // away from, not a full screen of empty red.
-.main-content:has(.error-page) {
+.main-content.is-error {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+	min-height: 100vh;
 	min-height: 100dvh;
 }
 
@@ -273,7 +266,7 @@
 // Sized by class, not by input id, so it cannot leak into other forms.
 .name-row {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5em), 1fr));
 	gap: var(--s-3);
 	margin-bottom: var(--s-4);
 
@@ -291,9 +284,11 @@ body.page-with-blue-background,
 body.page-with-red-background {
 	.auth-page button.big.auth-secondary,
 	.auth-page .form > button.auth-secondary {
-		background: rgba(255, 255, 255, 0.16);
-		color: var(--n-0);
-		box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+		--btn-edge: inset 0 0 0 2px #fff;
+		background: transparent;
+		clip-path: none;
+		border-radius: var(--r-md);
+		color: #fff;
 	}
 
 	.auth-page .auth-copy {
@@ -323,5 +318,69 @@ body.page-with-red-background {
 		.card-text {
 			color: rgba(255, 255, 255, 0.86);
 		}
+	}
+}
+
+.auth-login {
+	padding-top: calc(var(--safe-top) + clamp(0px, 5vh, 56px));
+
+	.card {
+		max-width: none;
+	}
+	label {
+		display: block;
+		margin-bottom: var(--s-1);
+		font-weight: 650;
+		color: #fff;
+	}
+	button.big {
+		margin-top: var(--s-2);
+	}
+
+	// Help stays a line of text until it is opened.
+	.auth-note {
+		border-color: transparent;
+		background: none;
+		transition: background-color var(--d-2) var(--ease);
+
+		summary {
+			justify-content: center;
+		}
+		&[open] {
+			background: rgba(0, 0, 0, 0.26);
+		}
+	}
+}
+
+// The Timmerdorp face looking over its own sign.
+.auth-sign {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-bottom: var(--s-3);
+
+	img {
+		width: clamp(84px, 17vh, 148px);
+		margin-bottom: -10px;
+
+		// On its side the fields matter more.
+		@media (max-height: 400px) {
+			display: none;
+		}
+	}
+	.auth-sign-name {
+		position: relative;
+		top: 0;
+		margin: 0;
+		padding: calc(8px + 2 * var(--display-drop)) min(6.5vw, 34px) 12px;
+		white-space: nowrap;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: min(11.5vw, 54px);
+		line-height: 1.05;
+		// The coloured pages paint every h1 white.
+		color: var(--pine-ink) !important;
+		transform: rotate(-1.6deg);
+		@include wood.plank(var(--pine-light), 4px, 1px, 4, var(--nail));
 	}
 }

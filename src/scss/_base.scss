@@ -1,3 +1,4 @@
+@use "wood";
 @use "vars";
 
 // =============================================================
@@ -14,6 +15,13 @@ html {
 	// Stops iOS bumping font sizes when the phone is rotated.
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+}
+
+// Follow the text size set in iOS Settings; everything is sized in rem.
+@supports (-webkit-touch-callout: none) {
+	html {
+		font: -apple-system-body;
+	}
 }
 
 html,
@@ -63,11 +71,6 @@ select,
 	font-display: swap;
 }
 
-@font-face {
-	font-family: "Montserrat";
-	src: url("../assets/fonts/Montserrat.woff") format("woff");
-	font-display: swap;
-}
 
 // ---- Typography ---------------------------------------------
 
@@ -78,15 +81,18 @@ h4,
 h5,
 h6 {
 	margin: 0 0 var(--s-3);
+	font-family: var(--font-display);
 	font-weight: 700;
-	line-height: 1.25;
-	letter-spacing: -0.011em;
+	line-height: 1.2;
 	color: var(--c-text);
+	// The face sits high in its line; this puts capitals in the middle, so a
+	// heading lines up with the icon or button beside it.
+	position: relative;
+	top: var(--display-drop);
 }
 
 h1 {
 	font-size: var(--t-h1);
-	letter-spacing: -0.02em;
 }
 h2 {
 	font-size: var(--t-h2);
@@ -109,14 +115,14 @@ p {
 }
 
 a {
-	color: var(--wijk);
-	font-weight: 600;
-	text-decoration: none;
+	// The ink tone, not the wijk colour: yellow links are unreadable on white.
+	color: var(--wijk-ink);
+	font-weight: 700;
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-decoration-color: var(--wijk);
+	text-underline-offset: 3px;
 	cursor: pointer;
-
-	&:hover {
-		text-decoration: underline;
-	}
 }
 
 hr {
@@ -137,11 +143,11 @@ button {
 	font-size: var(--t-body);
 	font-weight: 650;
 	line-height: 1.2;
-	letter-spacing: 0.005em;
 	color: var(--on-wijk);
 	background: var(--wijk);
 	border-radius: var(--r-md);
-	padding: 0 var(--s-5);
+	box-shadow: var(--btn-edge, inset 0 -4px 0 rgba(0, 0, 0, 0.2));
+	padding: 6px var(--s-5);
 	min-height: var(--tap);
 	display: inline-flex;
 	align-items: center;
@@ -156,12 +162,13 @@ button {
 	-webkit-tap-highlight-color: transparent;
 
 	&:active {
-		// A small, fast squish reads as physical without feeling laggy.
-		transform: scale(0.972);
+		// Pressed in like a board: it moves down onto its own edge.
+		transform: translateY(2px);
+		box-shadow: var(--btn-edge, inset 0 -2px 0 rgba(0, 0, 0, 0.2));
 	}
 
 	&:focus-visible {
-		outline: 3px solid color-mix(in srgb, var(--wijk) 45%, transparent);
+		outline: 3px solid var(--wijk-ink);
 		outline-offset: 2px;
 	}
 
@@ -178,8 +185,9 @@ button {
 	}
 
 	&.btn-ghost {
+		--btn-edge: none;
 		background: transparent;
-		color: var(--wijk);
+		color: var(--wijk-ink);
 
 		&:hover {
 			background: var(--wijk-soft);
@@ -189,7 +197,7 @@ button {
 	&.btn-neutral {
 		background: var(--c-surface);
 		color: var(--c-text);
-		box-shadow: inset 0 0 0 1px var(--c-border);
+		--btn-edge: inset 0 0 0 2px var(--c-border), inset 0 -4px 0 var(--c-border);
 
 		&:hover {
 			background: var(--c-surface-2);
@@ -197,39 +205,53 @@ button {
 	}
 
 	&.btn-quiet {
+		--btn-edge: none;
 		background: var(--c-surface-sunken);
 		color: var(--c-text-2);
 	}
 
 	&.green {
+		--paint: var(--green);
 		background: var(--green);
 		color: #fff;
 	}
 	&.red,
 	&.btn-danger {
+		--paint: var(--red);
 		background: var(--red);
 		color: #fff;
 	}
 	&.yellow {
+		--paint: var(--yellow);
 		background: var(--yellow);
 		color: var(--yellow-ink);
 	}
 	&.blue {
+		--paint: var(--blue);
 		background: var(--blue);
 		color: #fff;
 	}
 
 	// --- sizes
+	// The one main action on a page is a board, like the menu on Home.
 	&.big {
-		min-height: 54px;
-		padding: 0 var(--s-6);
-		font-size: 1.0625rem;
-		border-radius: var(--r-lg);
+		--btn-edge: none;
 		width: 100%;
+		min-height: 62px;
+		padding: calc(8px + 2 * var(--display-drop)) var(--s-8) 12px;
+		border-radius: 0;
+		font-family: var(--font-display);
+		font-size: 1.3125rem;
+		@include wood.plank(var(--paint, var(--wijk)), 2px, 3px, 3);
+
+		&:focus-visible {
+			outline-color: currentColor;
+			outline-offset: -7px;
+		}
 	}
 
 	&.btn-sm {
-		min-height: 36px;
+		min-height: var(--tap);
 		padding: 0 var(--s-4);
 		font-size: var(--t-small);
 		border-radius: var(--r-sm);
@@ -284,7 +306,7 @@ button.fab {
 		// last row of content can always scroll clear of the button.
 		&.bottom-right {
 			right: var(--gutter);
-			bottom: calc(var(--gutter) + var(--safe-bottom));
+			bottom: calc(var(--gutter) + var(--safe-bottom) + var(--kb));
 		}
 	}
 }
@@ -311,7 +333,7 @@ select {
 	min-height: 52px;
 	padding: 0 var(--s-4);
 	background: var(--c-surface);
-	border: 1.5px solid var(--c-border);
+	border: 2px solid var(--c-border-strong);
 	border-radius: var(--r-md);
 	transition:
 		border-color var(--d-2) var(--ease),
@@ -324,8 +346,8 @@ select {
 
 	&:focus {
 		outline: none;
-		border-color: var(--wijk);
-		box-shadow: 0 0 0 4px color-mix(in srgb, var(--wijk) 16%, transparent);
+		border-color: var(--wijk-ink);
+		box-shadow: 0 0 0 4px var(--wijk-ring);
 	}
 }
 
@@ -464,7 +486,7 @@ p.helper-link,
 
 p.link,
 .link {
-	color: var(--wijk);
+	color: var(--wijk-ink);
 	font-weight: 600;
 	cursor: pointer;
 

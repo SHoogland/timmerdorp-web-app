@@ -61,7 +61,7 @@
 	// Error / warning variant.
 	&.bg-red {
 		background: var(--red-soft);
-		border-color: color-mix(in srgb, var(--red) 30%, transparent);
+		border-color: var(--red-line);
 
 		.icon {
 			color: var(--red);
@@ -72,7 +72,7 @@
 		}
 
 		.card-text {
-			color: color-mix(in srgb, var(--red-ink) 82%, transparent);
+			color: var(--red-text);
 		}
 	}
 }
