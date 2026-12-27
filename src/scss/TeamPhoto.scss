@@ -32,13 +32,24 @@
 	position: absolute;
 	left: 50%;
 	bottom: -20px;
-	margin: 0;
-	padding: calc(7px + 2 * var(--display-drop)) 34px 11px;
-	white-space: nowrap;
-	font-size: min(2.125rem, 7.8vw, 44px);
-	line-height: 1.1;
-	// The coloured login pages paint every h1 white.
-	color: var(--pine-ink) !important;
-	@include wood.plank(var(--pine-light), 4px, 1px, 1);
+	padding: 8px min(6.5vw, 34px) 12px;
+	color: var(--pine-ink);
+	@include wood.plank(var(--pine-light), 4px, 1px, 4); // a stretch without knots behind the text
 	transform: translateX(-50%) rotate(-1.6deg);
+
+	h1 {
+		margin: 0;
+		padding-top: calc(2 * var(--display-drop));
+		white-space: nowrap;
+		text-align: center;
+		// With the padding this just fills a phone, from the narrowest up.
+		font-size: min(10vw, 54px);
+		line-height: 1.05;
+		// The coloured login pages paint every h1 white.
+		color: inherit !important;
+
+		@media (max-height: 480px) {
+			font-size: min(10vw, 32px);
+		}
+	}
 }

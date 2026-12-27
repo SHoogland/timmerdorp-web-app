@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 interface TeamPhotoProps {
 	sign: string;
 	/** Darkens the photo until it is tapped, so the menu stands out. */
 	dimmed?: boolean;
+	/** Extra line on the sign, under its title. */
+	children?: ReactNode;
 }
 
 /** The team photo, edge to edge, with a wooden sign nailed over its lower edge. */
-const TeamPhoto = ({ sign, dimmed }: TeamPhotoProps) => {
+const TeamPhoto = ({ sign, dimmed, children }: TeamPhotoProps) => {
 	const [lit, setLit] = useState(false);
 
 	return (
@@ -21,7 +23,10 @@ const TeamPhoto = ({ sign, dimmed }: TeamPhotoProps) => {
 					onClick={() => setLit(!lit)}
 				/>
 			)}
-			<h1 className="team-sign">{sign}</h1>
+			<div className="team-sign">
+				<h1>{sign}</h1>
+				{children}
+			</div>
 		</header>
 	);
 };

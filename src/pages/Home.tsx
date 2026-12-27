@@ -250,9 +250,7 @@ function Home() {
 
 	return (
 		<div className={`home theme-${wijk}`}>
-			<TeamPhoto sign={`Timmerdorp ${currentYear}`} dimmed />
-
-			<main className="home-main">
+			<TeamPhoto sign={`Timmerdorp ${currentYear}`} dimmed>
 				<div className="home-info">
 					<button
 						type="button"
@@ -269,7 +267,9 @@ function Home() {
 						<span>{childrenCount === 1 ? 'kind' : 'kinderen'}<span className="home-info-extra"> vandaag</span></span>
 					</button>
 				</div>
+			</TeamPhoto>
 
+			<main className="home-main">
 				<div className="home-planks">
 					{mainButtons.map((page) => (
 						<button type="button" key={page.component} onClick={() => openPage(page)} className="home-plank">
