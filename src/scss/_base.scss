@@ -234,7 +234,7 @@ button {
 		--btn-edge: none;
 		width: 100%;
 		min-height: 62px;
-		padding: 8px var(--s-8) 12px;
+		padding: calc(8px + 2 * var(--display-drop)) var(--s-8) 12px;
 		border-radius: 0;
 		font-family: var(--font-display);
 		font-size: 1.3125rem;

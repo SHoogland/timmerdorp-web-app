@@ -20,7 +20,7 @@
 	justify-content: space-between;
 	width: 100%;
 	min-height: 72px;
-	padding: 0 40px 4px 36px;
+	padding: calc(2 * var(--display-drop)) 40px 4px 36px;
 	border-radius: 0;
 	font-family: var(--font-display);
 	font-size: 1.375rem;
@@ -94,6 +94,6 @@
 // A different stretch of grain per board (grain is the last background layer).
 @for $i from 2 through 6 {
 	.wijk-grid .wijk-option:nth-child(#{$i}) {
-		background-position: 0 0, 0 0, 9px 50%, calc(100% - 9px) 50%, #{$i * -173px} #{$i * -61px};
+		background-position: 0 0, 0 0, 9px calc(50% - 2px), calc(100% - 9px) calc(50% - 2px), #{$i * -173px} #{$i * -61px};
 	}
 }

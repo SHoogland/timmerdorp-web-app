@@ -92,7 +92,7 @@
 
 		@include responsive.short {
 			min-height: 54px;
-			padding-top: 4px;
+			padding-top: calc(4px + 2 * var(--display-drop));
 			padding-bottom: 8px;
 			font-size: min(1.25rem, 8vw);
 		}

@@ -250,10 +250,8 @@ function Home() {
 
 	return (
 		<div className={`home theme-${wijk}`}>
-			<TeamPhoto sign={`Timmerdorp ${currentYear}`} />
-
-			<main className="home-main">
-				<div className="home-board home-info">
+			<TeamPhoto sign={`Timmerdorp ${currentYear}`}>
+				<div className="home-info">
 					<button
 						type="button"
 						onClick={() => window.open('https://buienradar.nl/weer/heiloo/nl/2754516', '_blank')}
@@ -262,14 +260,16 @@ function Home() {
 							<Icon name={weather?.icon || 'partly-sunny'} />
 							{weather ? `${weather.temp}°` : '–'}
 						</span>
-						{weather?.msg || 'Weer laden…'}
+						<span>{weather?.msg || 'Weer laden…'}</span>
 					</button>
 					<button type="button" onClick={() => navigate('statistieken')} aria-label={`${childrenCount} kinderen vandaag aanwezig, bekijk statistieken`}>
 						<span className="home-info-lead">{childrenCount}</span>
-						aanwezig
+						<span>aanwezig</span>
 					</button>
 				</div>
+			</TeamPhoto>
 
+			<main className="home-main">
 				<div className="home-planks">
 					{mainButtons.map((page) => (
 						<button type="button" key={page.component} onClick={() => openPage(page)} className="home-plank">

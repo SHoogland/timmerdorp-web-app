@@ -6,9 +6,8 @@
 // All boards share one nail line, one icon column and one text column.
 
 .home {
-	--board-0: var(--wijk);
-	--board-1: color-mix(in srgb, var(--wijk) 94%, var(--wijk-ink));
-	--board-2: color-mix(in srgb, var(--wijk) 87%, var(--wijk-ink));
+	--board-1: var(--wijk);
+	--board-2: color-mix(in srgb, var(--wijk) 93%, var(--wijk-ink));
 	--board-3: color-mix(in srgb, var(--wijk) 80%, var(--wijk-ink));
 	--board-4: color-mix(in srgb, var(--wijk) 72%, var(--wijk-ink));
 	// Lines the text up in the middle on a tablet, while boards stay full width.
@@ -20,7 +19,6 @@
 	background: var(--wijk-ink);
 
 	&.theme-white {
-		--board-1: #f3f5f8;
 		--board-2: #e9edf2;
 		--board-3: #dfe5ec;
 		--board-4: #d5dce5;
@@ -36,7 +34,7 @@
 		min-height: clamp(84px, 24dvh, 220px);
 	}
 	.team-sign {
-		bottom: -14px;
+		bottom: -9px;
 		z-index: 1;
 	}
 }
@@ -45,7 +43,6 @@
 	flex: 0 0 auto;
 }
 
-.home-board,
 .home-plank {
 	color: var(--on-wijk);
 	background-color: var(--board);
@@ -55,59 +52,55 @@
 		var(--nail), var(--nail), var(--grain);
 	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
 	background-size: 100% 100%, 100% 100%, 12px 12px, 12px 12px, 640px 168px;
-	background-position: 0 0, 0 0, 8px 50%, calc(100% - 8px) 50%, var(--slice, 0 0);
+	background-position: 0 0, 0 0, 8px calc(50% - 2px), calc(100% - 8px) calc(50% - 2px), var(--slice, 0 0);
 }
 
+// Today at a glance, in the two top corners of the photo.
 .home-info {
-	--board: var(--board-0);
-	--slice: -60px -92px;
+	position: absolute;
+	inset: 0 0 auto;
 	display: flex;
-	flex-wrap: wrap;
 	justify-content: space-between;
-	// Clears the sign that hangs over the top edge.
-	padding: 22px calc(var(--inset) + 28px) 6px;
+	padding: 10px 14px;
+	// Taps between the two go to the photo.
+	pointer-events: none;
+	transition: opacity var(--d-3) var(--ease), visibility var(--d-3);
+
+	.is-lit & {
+		opacity: 0;
+		visibility: hidden;
+	}
 
 	button {
 		--btn-edge: none;
-		gap: 7px;
-		padding: 0;
+		pointer-events: auto;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 3px;
+		padding: 4px 6px;
 		background: transparent;
-		color: inherit;
-		font-size: 0.9375rem;
+		color: #fff;
+		font-size: min(0.9375rem, 5vw);
 		font-weight: 650;
 
+		&:last-child {
+			align-items: flex-end;
+		}
 		&:focus-visible {
-			outline-color: currentColor;
+			outline-color: #fff;
 		}
 	}
 	.home-info-lead {
 		display: flex;
 		align-items: center;
-		gap: var(--s-1);
+		gap: 5px;
 		font-family: var(--font-display);
-		font-size: 1.375rem;
+		font-size: min(1.875rem, 10vw);
 		line-height: 1;
 	}
 	.material-icons {
 		display: flex;
-		font-size: 24px;
-	}
-
-	@media (max-width: 359px) {
-		column-gap: var(--s-3);
-		padding-left: 24px;
-		padding-right: 24px;
-
-		button {
-			gap: 5px;
-			font-size: 0.8125rem;
-		}
-		.home-info-lead {
-			font-size: 1.125rem;
-		}
-		.material-icons {
-			font-size: 20px;
-		}
+		font-size: 0.87em;
 	}
 }
 
@@ -130,6 +123,8 @@
 	gap: var(--s-4);
 	width: 100%;
 	min-height: clamp(58px, 9.6dvh, 84px);
+	// The 4px lower edge does not count: contents and nails share the middle
+	// of the face above it.
 	padding: 8px calc(var(--inset) + 28px) 12px;
 	border-radius: 0;
 	text-align: left;
@@ -165,6 +160,8 @@
 		font-size: 28px;
 	}
 	.home-plank-label {
+		position: relative;
+		top: var(--display-drop);
 		flex: 1 1 auto;
 		min-width: 0;
 	}

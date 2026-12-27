@@ -5,12 +5,36 @@
 	background: url("../assets/header_bg.jpg") center 58% / cover;
 }
 
+.team-photo-shade {
+	--btn-edge: none;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	border-radius: 0;
+	// Darkest at the top, where white text sits on a pale sky.
+	background: linear-gradient(rgba(8, 12, 22, 0.4), transparent 130px), rgba(8, 12, 22, 0.4);
+	transition: opacity var(--d-3) var(--ease);
+
+	.is-lit & {
+		opacity: 0;
+	}
+	&:active {
+		transform: none;
+	}
+	&:focus-visible {
+		outline-color: #fff;
+		outline-offset: -6px;
+	}
+}
+
 .team-sign {
+	// A tap on the sign counts as a tap on the photo behind it.
+	pointer-events: none;
 	position: absolute;
 	left: 50%;
 	bottom: -20px;
 	margin: 0;
-	padding: 7px 34px 12px;
+	padding: calc(7px + 2 * var(--display-drop)) 34px 11px;
 	white-space: nowrap;
 	font-size: min(2.125rem, 7.8vw, 44px);
 	line-height: 1.1;

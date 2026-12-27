@@ -80,6 +80,8 @@
 		BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	--font-display: "Mikado-Bold", var(--font-ui);
 	--font-num: var(--font-ui);
+	// Mikado sits this far above the middle of its line. Measured, not guessed.
+	--display-drop: 0.084em;
 
 	--t-display: clamp(2rem, 9vw, 2.75rem);
 	--t-h1: 1.625rem;
