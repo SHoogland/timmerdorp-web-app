@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import apiCall from '../utils/apiCall';
 import logOut from '../utils/logOut';
 import getCurrentWijk from '../utils/getCurrentWijk';
-import Gable from '../components/Gable';
+import TeamPhoto from '../components/TeamPhoto';
 import WijkPicker from '../components/WijkPicker';
 import '../scss/Home.scss';
 
@@ -41,10 +41,6 @@ function Home() {
 	const [currentWijkChoice, setCurrentWijkChoice] = useState('');
 	const [finishedWijkChoice, setFinishedWijkChoice] = useState(false);
 	const navigate = useNavigate();
-	// The hut builds itself on the first visit of a session, not every time
-	// someone returns to the menu.
-	const [isBuilding] = useState(() => !sessionStorage.getItem('hutBuilt'));
-	useEffect(() => sessionStorage.setItem('hutBuilt', '1'), []);
 
 	const currentYear = new Date().getFullYear();
 	const [wijk, setWijk] = useState(getCurrentWijk());
@@ -253,30 +249,28 @@ function Home() {
 	}));
 
 	return (
-		<div className={`home theme-${wijk}${isBuilding ? ' is-building' : ''}`}>
-			<main className="home-hut">
-				<button
-					type="button"
-					className="home-sky is-left"
-					onClick={() => window.open('https://buienradar.nl/weer/heiloo/nl/2754516', '_blank')}
-				>
-					<span className="home-sky-lead">
-						<Icon name={weather?.icon || 'partly-sunny'} />
-						{weather ? `${weather.temp}°` : '–'}
-					</span>
-					<span className="home-sky-sub">{weather?.msg || 'Weer laden…'}</span>
-				</button>
+		<div className={`home theme-${wijk}`}>
+			<TeamPhoto sign={`Timmerdorp ${currentYear}`} />
 
-				<button type="button" className="home-sky is-right" onClick={() => navigate('statistieken')}>
-					<span className="home-sky-lead">{childrenCount}</span>
-					<span className="home-sky-sub">{childrenCount === 1 ? 'kind' : 'kinderen'} vandaag</span>
-				</button>
-
-				<div className="home-roof">
-					<Gable sign={`Timmerdorp ${currentYear}`} />
+			<main className="home-main">
+				<div className="home-info">
+					<button
+						type="button"
+						onClick={() => window.open('https://buienradar.nl/weer/heiloo/nl/2754516', '_blank')}
+					>
+						<span className="home-info-lead">
+							<Icon name={weather?.icon || 'partly-sunny'} />
+							{weather ? `${weather.temp}°` : '–'}
+						</span>
+						{weather?.msg || 'Weer laden…'}
+					</button>
+					<button type="button" onClick={() => navigate('statistieken')}>
+						<span className="home-info-lead">{childrenCount}</span>
+						{childrenCount === 1 ? 'kind' : 'kinderen'} vandaag
+					</button>
 				</div>
 
-				<div className="home-wall">
+				<div className="home-planks">
 					{mainButtons.map((page) => (
 						<button type="button" key={page.component} onClick={() => openPage(page)} className="home-plank">
 							<Icon name={page.icon} />

@@ -1,100 +1,74 @@
 @use "wood";
 
-// =============================================================
-//  Home is a hut. The team photo sits in the gable, the menu is the
-//  wall of planks below it, and the tab bar is the ground.
-// =============================================================
+// The team photo, then today at a glance, then the menu as a stack of
+// painted planks within thumb reach.
 
 .home {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
 	height: 100dvh;
 	min-height: 540px;
 	overflow: hidden;
-	background: linear-gradient(color-mix(in srgb, var(--wijk) 48%, #fff), color-mix(in srgb, var(--wijk) 12%, #fff) 60%);
+	background: var(--c-bg);
+
+	// Takes whatever height the menu leaves over.
+	.team-photo {
+		flex: 1;
+		min-height: 0;
+	}
 }
 
-.theme-white .home {
-	background: linear-gradient(#b9d3ea, #eef4f9 60%);
-}
-
-// Everything that is the building. The width follows the height too, so the
-// roof keeps its pitch on short phones instead of being squashed.
-.home-hut {
-	position: relative;
-	flex: 1;
-	min-height: 0;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
+.home-main {
+	flex: 0 0 auto;
 	width: 100%;
-	max-width: 520px;
-	padding-top: calc(var(--safe-top) + var(--s-4));
+	max-width: 560px;
+	margin: 0 auto;
+	padding: 26px var(--s-4) var(--s-4);
 }
 
-.home-roof {
-	position: relative;
-	// Short phones give up some of the lower photo, never the menu.
-	flex: 0 1 auto;
-	min-height: 0;
-	z-index: 1;
-}
+.home-info {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: var(--s-2);
 
-// The two corners of sky beside the gable.
-.home-sky {
-	--btn-edge: none;
-	position: absolute;
-	top: calc(var(--safe-top) + var(--s-3));
-	z-index: 2;
-	flex-direction: column;
-	gap: 0;
-	min-height: var(--tap);
-	padding: var(--s-1) var(--s-2);
-	background: transparent;
-	color: var(--c-text);
-	font-size: 0.8125rem;
-	font-weight: 600;
-	line-height: 1.15;
-
-	&.is-left {
-		left: var(--s-3);
-		align-items: flex-start;
-		text-align: left;
+	button {
+		--btn-edge: none;
+		gap: var(--s-2);
+		min-height: 48px;
+		padding: 0 var(--s-2);
+		background: transparent;
+		color: var(--c-text);
+		font-size: 0.9375rem;
+		font-weight: 600;
 	}
-	&.is-right {
-		right: var(--s-3);
-		align-items: flex-end;
-		text-align: right;
-	}
-
-	.home-sky-lead {
+	.home-info-lead {
 		display: flex;
 		align-items: center;
 		gap: var(--s-1);
 		font-family: var(--font-display);
-		font-size: 1.75rem;
-		line-height: 1.1;
+		font-size: 1.5rem;
+		line-height: 1;
 	}
 	.material-icons {
 		display: flex;
 		font-size: 24px;
 	}
-	.home-sky-sub {
-		max-width: 92px;
+
+	@media (max-width: 359px) {
+		button {
+			gap: var(--s-1);
+			padding: 0;
+			font-size: 0.8125rem;
+		}
 	}
 }
 
-.home-wall {
-	position: relative;
-	flex: 0 0 auto;
+.home-planks {
 	display: flex;
 	flex-direction: column;
-	gap: 3px;
-	// Lines up with the wall edges drawn in the gable.
-	margin: -2px 6.4% 0;
-	padding: 3px 0 0;
-	background: var(--wijk-ink);
+	gap: 5px;
+	// Room for the boards that stick out.
+	padding: 0 6px;
 }
 
 .home-plank {
@@ -156,33 +130,5 @@
 		@media (max-width: 359px) {
 			display: none;
 		}
-	}
-}
-
-// Once per session the hut is built: boards drop into place, then the roof.
-.home.is-building {
-	.home-plank {
-		animation: plankDrop 260ms cubic-bezier(0.3, 0, 0.3, 1.25) both;
-	}
-	@for $i from 1 through 4 {
-		.home-plank:nth-child(#{$i}) {
-			animation-delay: #{(4 - $i) * 45}ms;
-		}
-	}
-	.home-roof {
-		animation: roofDrop 300ms 160ms cubic-bezier(0.3, 0, 0.3, 1.15) both;
-	}
-}
-
-@keyframes plankDrop {
-	from {
-		opacity: 0;
-		transform: translateY(-70px) rotate(-5deg);
-	}
-}
-@keyframes roofDrop {
-	from {
-		opacity: 0;
-		transform: translateY(-120px);
 	}
 }

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaExclamationTriangle } from 'react-icons/fa';
 import Card from '../components/Card';
-import Gable from '../components/Gable';
+import TeamPhoto from '../components/TeamPhoto';
 import LoadingIcon from '../components/LoadingIcon.tsx';
 import * as Sentry from "@sentry/react";
 
@@ -58,7 +58,7 @@ function Login() {
 	return (
 		<Layout noHeader={true} backgroundColor='blue'>
 			<div className="auth-page auth-login">
-				<Gable sign="Timmerdorp" />
+				<TeamPhoto sign="Timmerdorp" />
 
 				{errorText && <Card
 					icon={FaExclamationTriangle}

@@ -5,7 +5,7 @@ import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import Layout from '../layouts/layout';
 import apiCall from '../utils/apiCall';
 import LoadingIcon from '../components/LoadingIcon';
-import { Roof } from '../components/Gable';
+import Roof from '../components/Roof';
 import { BandBadge, HutBadge } from '../components/Badges';
 import hutWijk from '../utils/hutWijk';
 import generateGebeurtenisDescription from '../utils/generateGebeurtenisDescription';

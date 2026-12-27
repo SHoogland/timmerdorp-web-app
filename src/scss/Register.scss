@@ -327,12 +327,10 @@ body.page-with-red-background {
 }
 
 .auth-login {
-	padding-top: var(--safe-top);
-
-	.gable {
-		// Shows roof, faces and sign; leaves the form above the keyboard.
-		height: auto;
-		aspect-ratio: 406 / 262;
+	.team-photo {
+		// Bleeds past the page padding to the edges of the screen.
+		margin: calc(var(--s-5) * -1) calc(var(--gutter) * -1) var(--s-6);
+		height: calc(min(30dvh, 260px) + var(--safe-top));
 	}
 	.card {
 		max-width: none;

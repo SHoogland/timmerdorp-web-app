@@ -1,36 +1,12 @@
-.gable {
+.team-photo {
 	position: relative;
-	height: 100%;
-	// Cuts the bottom only: the beams stick out at the sides on purpose.
-	clip-path: inset(-60px -60px 0 -60px);
+	background: url("../assets/header_bg.jpg") center 58% / cover;
 }
 
-.gable svg,
-.roof {
-	display: block;
-	width: 100%;
-	overflow: visible;
-
-	.beam,
-	.beam-edge {
-		fill: none;
-		stroke-width: 17;
-	}
-	.beam {
-		stroke: var(--pine);
-	}
-	.beam-edge {
-		stroke: var(--pine-deep);
-	}
-	.roof-wall {
-		fill: var(--wijk);
-	}
-}
-
-.gable .gable-sign {
+.team-sign {
 	position: absolute;
 	left: 50%;
-	bottom: 12px;
+	bottom: -20px;
 	margin: 0;
 	padding: 7px 34px 12px;
 	white-space: nowrap;
