@@ -27,6 +27,7 @@
 	&.has-footer {
 		display: flex;
 		flex-direction: column;
+		min-height: calc(100vh - var(--appbar-h) - var(--safe-top));
 		min-height: calc(100dvh - var(--appbar-h) - var(--safe-top));
 		padding: 0;
 
@@ -41,7 +42,12 @@
 // the registration funnel). The wijk colour becomes the page itself.
 body.page-with-blue-background,
 body.page-with-red-background {
-	background: var(--page-bg);
+	// A wall of painted planks, two shades taking turns.
+	background:
+		linear-gradient(to top, rgba(0, 0, 0, 0.2) 0 3px, transparent 3px) 0 0 / 100% 84px,
+		linear-gradient(rgba(0, 0, 0, 0.07) 50%, transparent 50%) 0 0 / 100% 168px,
+		var(--grain),
+		var(--page-bg);
 	color: #fff;
 
 	// The app bar has to belong to the page it sits on. Without this it

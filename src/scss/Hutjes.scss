@@ -20,12 +20,12 @@
 		&::before {
 			content: "";
 			display: block;
-			aspect-ratio: 406 / 146;
+			padding-top: 35.96%;
 		}
 		&.is-painted {
 			--on-wall: var(--on-wijk);
-			--plate: color-mix(in srgb, var(--wijk) 12%, #fff);
-			--plate-edge: color-mix(in srgb, var(--wijk) 45%, #fff);
+			--plate: var(--wijk-tint);
+			--plate-edge: var(--wijk-pale);
 			--plate-ink: var(--wijk-ink);
 		}
 	}
@@ -58,7 +58,9 @@
 		// afresh on the wall, so it runs on without a seam.
 		.front-gable {
 			flex: 0 0 auto;
-			aspect-ratio: 354 / 146;
+			// 146 / 406 of the width. Not aspect-ratio: Safari works that out before
+			// taking off the margins, which pushed the gable out from under the roof.
+			padding-top: 35.96%;
 			margin: 0 6.4%;
 			background: var(--grain) 0 100% var(--wall);
 			clip-path: polygon(50% 13.7%, 100% 93.8%, 100% 100%, 0 100%, 0 93.8%);
@@ -75,7 +77,7 @@
 		&.is-paint {
 			--wall: var(--wijk);
 			--beam: var(--wijk-ink);
-			--beam-edge: color-mix(in srgb, var(--wijk-ink) 65%, #000);
+			--beam-edge: var(--wijk-ink-deep);
 			clip-path: polygon(-5% -5%, 105% -5%, 105% -9%, 82% -5%, 64% -10%, 45% -6%, 24% -11%, 8% -6%, -5% -10%);
 			transition: clip-path 0.5s ease-in-out;
 		}
@@ -126,7 +128,8 @@
 		clip-path: polygon(3px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 2px));
 
 		&::placeholder {
-			color: color-mix(in srgb, var(--plate-ink) 40%, var(--plate));
+			color: var(--plate-ink);
+			opacity: 0.4;
 		}
 		// The only field on the page, and the plate itself shows the cursor.
 		&:focus {
@@ -215,13 +218,15 @@
 		display: flex;
 		align-items: flex-end;
 		justify-content: center;
-		background: color-mix(in srgb, var(--wijk-ink) 72%, transparent);
+		background: var(--scrim);
 	}
 	.modal-sheet {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
 		max-width: 560px;
+		// Older phones without dvh: up to just under the app bar.
+		height: calc(100% - var(--appbar-h) - var(--safe-top) - 12px);
 		height: min(88dvh, calc(100dvh - var(--kb) - 8px));
 		background: var(--c-bg);
 		border-radius: var(--r-xl) var(--r-xl) 0 0;

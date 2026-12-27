@@ -27,6 +27,7 @@
 @mixin field {
 	@include digits(min(3.25rem, 17vw));
 	box-sizing: border-box;
+	height: clamp(72px, 12vh, 100px);
 	height: clamp(72px, 12dvh, 100px);
 	// Centres the figures, which sit high in their line.
 	padding-top: calc(2 * var(--display-drop));
@@ -37,6 +38,6 @@
 
 	&:focus {
 		border-color: var(--wijk-ink);
-		box-shadow: 0 0 0 4px color-mix(in srgb, var(--wijk) 35%, transparent);
+		box-shadow: 0 0 0 4px var(--wijk-ring);
 	}
 }

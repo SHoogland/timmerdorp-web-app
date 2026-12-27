@@ -193,14 +193,22 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: safe center;
 	gap: var(--s-6);
 	overflow-y: auto;
 	background: #000;
 
+	// Centred, but never cut off at the top when it is taller than the screen.
+	> :first-child {
+		margin-top: auto;
+	}
+	> :last-child {
+		margin-bottom: auto;
+	}
+
 	.scanner-stage {
 		width: 100%;
 		// On its side the camera image would be taller than the screen.
+		max-width: max(300px, 110vh);
 		max-width: max(300px, 110dvh);
 	}
 	#qrscanner {

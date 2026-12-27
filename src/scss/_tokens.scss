@@ -1,3 +1,7 @@
+@use "sass:color";
+@use "sass:list";
+@use "sass:math";
+
 // =============================================================
 //  Timmerdorp design tokens
 //  Everything visual resolves to a custom property defined here.
@@ -5,40 +9,63 @@
 //  so components never need to know which wijk they are in.
 // =============================================================
 
+$blue: #2f6fed;
+$blue-deep: #1b4fbf;
+$blue-soft: #e9f0fe;
+$blue-ink: #12377f;
+$red: #d93a2a;
+$red-deep: #b32e20;
+$red-soft: #fdeceb;
+$red-ink: #7e2016;
+$green: #16874a;
+$green-deep: #0f6636;
+$green-soft: #e6f6ed;
+$green-ink: #0c4a29;
+$yellow: #ffd60a;
+$yellow-deep: #bd8f00;
+$yellow-soft: #fffade;
+$yellow-ink: #6a4d00;
+$fuchsia: #cc2d8c;
+$fuchsia-deep: #9c1e69;
+$fuchsia-soft: #fce9f3;
+$fuchsia-ink: #6e1350;
+
 :root {
 	// ---- Wijk palette -----------------------------------------
 	// Retuned from the old material defaults: warmer, deeper, and
 	// balanced so no single wijk shouts louder than the others.
-	--blue: #2f6fed;
-	--blue-deep: #1b4fbf;
-	--blue-soft: #e9f0fe;
-	--blue-ink: #12377f;
+	--blue: #{$blue};
+	--blue-deep: #{$blue-deep};
+	--blue-soft: #{$blue-soft};
+	--blue-ink: #{$blue-ink};
 
-	--red: #d93a2a;
-	--red-deep: #b32e20;
-	--red-soft: #fdeceb;
-	--red-ink: #7e2016;
+	--red: #{$red};
+	--red-deep: #{$red-deep};
+	--red-soft: #{$red-soft};
+	--red-ink: #{$red-ink};
+	--red-line: #{rgba($red, 0.3)};
+	--red-text: #{rgba($red-ink, 0.82)};
 
-	--green: #16874a;
-	--green-deep: #0f6636;
-	--green-soft: #e6f6ed;
-	--green-ink: #0c4a29;
+	--green: #{$green};
+	--green-deep: #{$green-deep};
+	--green-soft: #{$green-soft};
+	--green-ink: #{$green-ink};
 
 	// Brighter and less amber than the other three: the hue sits around
 	// 50deg so it reads as yellow rather than gold. --yellow-deep stays
 	// dark because it is the text tone on light surfaces, and it cannot
 	// follow the hue all the way up without turning olive.
-	--yellow: #ffd60a;
-	--yellow-deep: #bd8f00;
-	--yellow-soft: #fffade;
-	--yellow-ink: #6a4d00;
+	--yellow: #{$yellow};
+	--yellow-deep: #{$yellow-deep};
+	--yellow-soft: #{$yellow-soft};
+	--yellow-ink: #{$yellow-ink};
 
 	// Fuchsia: a non-hut wijk, same treatment as white/EHBO — a badge
 	// colour for admins, not a hut-number-backed district.
-	--fuchsia: #cc2d8c;
-	--fuchsia-deep: #9c1e69;
-	--fuchsia-soft: #fce9f3;
-	--fuchsia-ink: #6e1350;
+	--fuchsia: #{$fuchsia};
+	--fuchsia-deep: #{$fuchsia-deep};
+	--fuchsia-soft: #{$fuchsia-soft};
+	--fuchsia-ink: #{$fuchsia-ink};
 
 	// ---- Neutrals ----------------------------------------------
 	// Plain greys with a trace of blue. Page tints come from the wijk
@@ -152,82 +179,79 @@
 
 // ---- Wijk themes ---------------------------------------------
 // Applied high in the tree; every component below inherits.
-.theme-blue {
-	--wijk: var(--blue);
-	--wijk-deep: var(--blue-deep);
-	--wijk-soft: var(--blue-soft);
-	--wijk-ink: var(--blue-ink);
-	--on-wijk: #ffffff;
+//
+// Shades are mixed here, by Sass, and not with color-mix() in the browser: phones
+// from before 2023 do not know color-mix() and would show no colour at all.
+@function mix($a, $b, $part) {
+	$c: color.mix($a, $b, $part);
+	@return rgb(
+		math.round(color.channel($c, "red", $space: rgb)),
+		math.round(color.channel($c, "green", $space: rgb)),
+		math.round(color.channel($c, "blue", $space: rgb))
+	);
 }
 
-.theme-red {
-	--wijk: var(--red);
-	--wijk-deep: var(--red-deep);
-	--wijk-soft: var(--red-soft);
-	--wijk-ink: var(--red-ink);
-	--on-wijk: #ffffff;
-}
+// $boards: how much of the wijk colour the second, third and fourth board on Home keep.
+@mixin wijk($c, $deep, $soft, $ink, $on: #fff, $boards: (93%, 80%, 72%)) {
+	--wijk: #{$c};
+	--wijk-deep: #{$deep};
+	--wijk-soft: #{$soft};
+	--wijk-ink: #{$ink};
+	--on-wijk: #{$on};
 
-.theme-green {
-	--wijk: var(--green);
-	--wijk-deep: var(--green-deep);
-	--wijk-soft: var(--green-soft);
-	--wijk-ink: var(--green-ink);
-	--on-wijk: #ffffff;
-}
+	--wijk-tint: #{mix($c, #fff, 12%)};
+	--wijk-pale: #{mix($c, #fff, 45%)};
+	--wijk-ring: #{rgba($c, 0.35)};
+	--wijk-ink-deep: #{mix($ink, #000, 65%)};
+	--scrim: #{rgba($ink, 0.72)};
+	--board-2: #{mix($c, $ink, list.nth($boards, 1))};
+	--board-3: #{mix($c, $ink, list.nth($boards, 2))};
+	--board-4: #{mix($c, $ink, list.nth($boards, 3))};
 
-// Yellow is inherently light — it always takes dark ink on top,
-// otherwise contrast collapses in sunlight.
-.theme-yellow {
-	--wijk: var(--yellow);
-	--wijk-deep: var(--yellow-deep);
-	--wijk-soft: var(--yellow-soft);
-	--wijk-ink: var(--yellow-ink);
-	--on-wijk: #3a2a03;
-}
-
-// White / EHBO.
-.theme-white {
-	--wijk: #ffffff;
-	--wijk-deep: var(--n-300);
-	--wijk-soft: var(--n-100);
-	--wijk-ink: var(--n-800);
-	--on-wijk: var(--n-900);
-}
-
-// Fuchsia: another non-hut badge wijk, alongside white/EHBO.
-.theme-fuchsia {
-	--wijk: var(--fuchsia);
-	--wijk-deep: var(--fuchsia-deep);
-	--wijk-soft: var(--fuchsia-soft);
-	--wijk-ink: var(--fuchsia-ink);
-	--on-wijk: #ffffff;
-}
-
-// ---- Derived from the wijk -----------------------------------
-// Declared on the theme classes as well as :root, because a custom property
-// that references --wijk is resolved where it is declared.
-:root,
-[class*="theme-"] {
-	--c-bg: color-mix(in srgb, var(--wijk) 15%, #fff);
+	--c-bg: #{mix($c, #fff, 15%)};
+	--c-bg-veil: #{rgba(mix($c, #fff, 15%), 0.88)};
 	--c-surface: #ffffff;
-	--c-surface-2: color-mix(in srgb, var(--wijk) 5%, #fff);
-	--c-surface-sunken: color-mix(in srgb, var(--wijk) 11%, #fff);
-	--c-border: color-mix(in srgb, var(--wijk-ink) 16%, #fff);
-	--c-border-strong: color-mix(in srgb, var(--wijk-ink) 38%, #fff);
+	--c-surface-2: #{mix($c, #fff, 5%)};
+	--c-surface-sunken: #{mix($c, #fff, 11%)};
+	--c-border: #{mix($ink, #fff, 16%)};
+	--c-border-strong: #{mix($ink, #fff, 38%)};
 
-	--c-text: color-mix(in srgb, var(--wijk-ink) 45%, #0b0d12);
-	--c-text-2: color-mix(in srgb, var(--wijk-ink) 40%, #434a57);
-	--c-text-3: color-mix(in srgb, var(--wijk-ink) 30%, #5b6371);
+	--c-text: #{mix($ink, #0b0d12, 45%)};
+	--c-text-2: #{mix($ink, #434a57, 40%)};
+	--c-text-3: #{mix($ink, #5b6371, 30%)};
 	--c-text-inverse: #ffffff;
 
-	--e-1: 0 3px 0 color-mix(in srgb, var(--wijk-ink) 20%, transparent);
-	--e-2: 0 4px 0 color-mix(in srgb, var(--wijk-ink) 28%, transparent);
-	--e-3: 0 5px 0 color-mix(in srgb, var(--wijk-ink) 40%, transparent);
+	--e-1: 0 3px 0 #{rgba($ink, 0.2)};
+	--e-2: 0 4px 0 #{rgba($ink, 0.28)};
+	--e-3: 0 5px 0 #{rgba($ink, 0.4)};
 }
 
+.theme-blue {
+	@include wijk($blue, $blue-deep, $blue-soft, $blue-ink);
+}
+.theme-red {
+	@include wijk($red, $red-deep, $red-soft, $red-ink);
+}
+.theme-green {
+	@include wijk($green, $green-deep, $green-soft, $green-ink);
+}
+// Yellow is inherently light: it always takes dark ink on top,
+// otherwise contrast collapses in sunlight.
+.theme-yellow {
+	@include wijk($yellow, $yellow-deep, $yellow-soft, $yellow-ink, #3a2a03, (93%, 84%, 78%));
+}
+// Fuchsia: a non-hut badge wijk, alongside white/EHBO.
+.theme-fuchsia {
+	@include wijk($fuchsia, $fuchsia-deep, $fuchsia-soft, $fuchsia-ink);
+}
+// White / EHBO: greys instead of tints.
 .theme-white {
+	@include wijk(#fff, #b9c0cb, #e6e9ee, #242933, #161a22);
+	--board-2: #e9edf2;
+	--board-3: #dfe5ec;
+	--board-4: #d5dce5;
 	--c-bg: var(--n-100);
+	--c-bg-veil: #{rgba(#e6e9ee, 0.88)};
 	--c-surface-2: var(--n-25);
 	--c-surface-sunken: var(--n-50);
 }

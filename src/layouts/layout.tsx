@@ -56,7 +56,7 @@ const Layout: React.FC<LayoutProps> = ({ title, children, disableBackButton, noP
 		return (
 			<>
 				{header}
-				<div className={"main-content has-footer " + wijkName + (noPadding ? " no-padding" : "")}>
+				<div className={"main-content has-footer " + wijkName + (noPadding ? " no-padding" : "") + (noHeader ? " no-header" : "")}>
 					<div className="content-excluding-footer">
 						{children}
 					</div>
@@ -69,7 +69,7 @@ const Layout: React.FC<LayoutProps> = ({ title, children, disableBackButton, noP
 		return (
 			<>
 				{header}
-				<div className={"main-content " + wijkName + (noPadding ? " no-padding" : "")}>
+				<div className={"main-content " + wijkName + (noPadding ? " no-padding" : "") + (backgroundColor === "red" ? " is-error" : "")}>
 					{children}
 				</div>
 			</>

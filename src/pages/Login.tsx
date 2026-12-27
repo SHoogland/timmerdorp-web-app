@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaExclamationTriangle } from 'react-icons/fa';
 import Card from '../components/Card';
-import TeamPhoto from '../components/TeamPhoto';
+import logo from '../assets/logo.png';
 import LoadingIcon from '../components/LoadingIcon.tsx';
 import * as Sentry from "@sentry/react";
 
@@ -58,7 +58,10 @@ function Login() {
 	return (
 		<Layout noHeader={true} backgroundColor='blue'>
 			<div className="auth-page auth-login">
-				<TeamPhoto sign="Timmerdorp" />
+				<header className="login-sign">
+					<img src={logo} alt="" />
+					<h1>Timmerdorp</h1>
+				</header>
 
 				{errorText && <Card
 					icon={FaExclamationTriangle}
@@ -69,22 +72,24 @@ function Login() {
 				</Card>}
 
 				<div className="form">
+					<label htmlFor="login-email">E-mailadres</label>
 					<input
+						id="login-email"
 						name="email"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 						onKeyUp={(e) => e.key == 'Enter' ? login() : null}
 						type="email"
-						placeholder="E-mailadres"
 						autoComplete="email"
 					/>
+					<label htmlFor="login-password">Wachtwoord</label>
 					<input
+						id="login-password"
 						name="password"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						onKeyUp={(e) => e.key == 'Enter' ? login() : null}
 						type="password"
-						placeholder="Wachtwoord"
 						autoComplete="current-password"
 					/>
 					<button className='big' onClick={() => login()}>Inloggen</button>

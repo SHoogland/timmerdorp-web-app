@@ -60,13 +60,20 @@
 	z-index: 200;
 	display: flex;
 	flex-direction: column;
-	justify-content: safe center;
 	overflow-y: auto;
 	padding: var(--s-8) var(--gutter);
 	padding-bottom: calc(var(--s-8) + var(--safe-bottom));
 	background: #17336b;
 	color: #fff;
 	transition: opacity var(--d-3) var(--ease);
+
+	// Centred, but never cut off at the top when it is taller than the screen.
+	> :first-child {
+		margin-top: auto;
+	}
+	> :last-child {
+		margin-bottom: auto;
+	}
 
 	&.fadedOut {
 		opacity: 0;

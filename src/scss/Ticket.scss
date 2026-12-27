@@ -12,6 +12,7 @@
 	width: 100%;
 	max-width: 680px;
 	margin: 0 auto;
+	min-height: 100vh;
 	min-height: 100dvh;
 	background: var(--c-bg);
 	padding: 0 var(--gutter) calc(var(--s-10) + var(--safe-bottom));
@@ -208,9 +209,9 @@
 		padding-bottom: 6px;
 	}
 	border-top: 1px solid var(--c-border);
-	background: color-mix(in srgb, var(--c-bg) 88%, transparent);
-	backdrop-filter: blur(12px);
+	background: var(--c-bg-veil);
 	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
 
 	// Same button metrics as .ticket-actions on the view page.
 	button {

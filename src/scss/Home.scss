@@ -7,30 +7,19 @@
 
 .home {
 	--board-1: var(--wijk);
-	--board-2: color-mix(in srgb, var(--wijk) 93%, var(--wijk-ink));
-	--board-3: color-mix(in srgb, var(--wijk) 80%, var(--wijk-ink));
-	--board-4: color-mix(in srgb, var(--wijk) 72%, var(--wijk-ink));
 	// Lines the text up in the middle on a tablet, while boards stay full width.
 	--inset: max(0px, (100% - 560px) / 2);
 
 	display: flex;
 	flex-direction: column;
+	min-height: 100vh;
 	min-height: 100dvh;
 	background: var(--wijk-ink);
-
-	&.theme-white {
-		--board-2: #e9edf2;
-		--board-3: #dfe5ec;
-		--board-4: #d5dce5;
-	}
-	&.theme-yellow {
-		--board-3: color-mix(in srgb, var(--wijk) 84%, var(--wijk-ink));
-		--board-4: color-mix(in srgb, var(--wijk) 78%, var(--wijk-ink));
-	}
 
 	// Takes whatever height the wall leaves over.
 	.team-photo {
 		flex: 1 0 auto;
+		min-height: clamp(124px, 24vh, 220px);
 		min-height: clamp(124px, 24dvh, 220px);
 	}
 	.team-sign {
@@ -130,6 +119,7 @@
 	justify-content: flex-start;
 	gap: var(--s-4);
 	width: 100%;
+	min-height: clamp(58px, 9.6vh, 84px);
 	min-height: clamp(58px, 9.6dvh, 84px);
 	// The 4px lower edge does not count: contents sit in the middle of
 	// the face above it.
@@ -167,7 +157,7 @@
 	// Pushed in.
 	&:active {
 		transform: none;
-		background-color: color-mix(in srgb, var(--board) 85%, #000);
+		filter: brightness(0.85);
 	}
 	&:focus-visible {
 		outline: 3px solid currentColor;

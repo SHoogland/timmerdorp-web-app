@@ -21,6 +21,8 @@ export default defineConfig(({ mode }) => ({
     : {},
 
   build: {
-    sourcemap: true
+    sourcemap: true,
+    // Phones from about 2021 on. Newer CSS needs a fallback line above it.
+    target: ['chrome87', 'edge88', 'firefox78', 'safari14.1', 'ios14.5'],
   }
 }))
